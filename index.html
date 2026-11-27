@@ -1,0 +1,1545 @@
+<!doctype html>
+<html lang="de">
+<title>Haushaltsmonitor Bad Münstereifel</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+/* Layout: feste Navigationsleiste links (Desktop) bzw. Tab-Leiste oben (Phone); Inhalt als Arbeitsfläche mit Steuerleiste je Ansicht */
+:root{
+  --bg:#f4f6f5; --surface:#ffffff; --surface-2:#eef1f0; --line:#d9dfdd; --line-strong:#b9c3c0;
+  --ink:#14201e; --ink-2:#4a5654; --ink-3:#6f7b78;
+  --accent:#1d5f63; --accent-ink:#ffffff; --accent-soft:#dcebea;
+  --s1:#2a78d6; --s2:#eb6834; --s3:#1baf7a; --s4:#eda100; --s5:#e87ba4; --s6:#008300; --s7:#6250d6; --s8:#e34948;
+  --good:#0ca30c; --good-ink:#0b6e0b; --warn:#fab219; --warn-ink:#8a5a00; --serious:#ec835a; --crit:#d03b3b; --crit-ink:#a52828;
+  --pos:#2a78d6; --neg:#e34948; --neutral:#a7b0ae;
+  --f-display:"Archivo","Segoe UI",system-ui,sans-serif;
+  --f-body:"Public Sans","Segoe UI",system-ui,sans-serif;
+  --r:6px;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#121816; --surface:#1a2120; --surface-2:#222b29; --line:#2f3a38; --line-strong:#45524f;
+  --ink:#eef2f1; --ink-2:#bcc6c3; --ink-3:#8f9b98;
+  --accent:#6fb8b5; --accent-ink:#0d1716; --accent-soft:#1f3634;
+  --s1:#3987e5; --s2:#d95926; --s3:#199e70; --s4:#c98500; --s5:#d55181; --s6:#0ca30c; --s7:#9085e9; --s8:#e66767;
+  --good-ink:#5fd35f; --warn-ink:#fab219; --crit-ink:#ff8a8a; --pos:#3987e5; --neg:#e66767; --neutral:#5d6866;
+  color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#121816; --surface:#1a2120; --surface-2:#222b29; --line:#2f3a38; --line-strong:#45524f;
+  --ink:#eef2f1; --ink-2:#bcc6c3; --ink-3:#8f9b98;
+  --accent:#6fb8b5; --accent-ink:#0d1716; --accent-soft:#1f3634;
+  --s1:#3987e5; --s2:#d95926; --s3:#199e70; --s4:#c98500; --s5:#d55181; --s6:#0ca30c; --s7:#9085e9; --s8:#e66767;
+  --good-ink:#5fd35f; --warn-ink:#fab219; --crit-ink:#ff8a8a; --pos:#3987e5; --neg:#e66767; --neutral:#5d6866;
+  color-scheme:dark}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 var(--f-body);font-variant-numeric:tabular-nums}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--surface)}
+h1,h2,h3{font-family:var(--f-display);text-wrap:balance;margin:0;line-height:1.2}
+h1{font-size:1.15rem;font-weight:700;letter-spacing:.01em}
+h2{font-size:1.45rem;font-weight:700}
+h3{font-size:1rem;font-weight:600}
+a{color:var(--accent)}
+button,select,input{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.app{display:grid;grid-template-columns:232px minmax(0,1fr);min-height:100%}
+.nav{position:sticky;top:env(safe-area-inset-top,0px);height:100vh;overflow:auto;background:var(--surface);border-right:1px solid var(--line);padding:20px 14px;display:flex;flex-direction:column;gap:18px}
+.brand{display:flex;flex-direction:column;gap:2px;padding:0 8px}
+.brand small{color:var(--ink-3);font-size:.75rem;letter-spacing:.06em;text-transform:uppercase}
+.nav ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px}
+.nav a{display:flex;flex-direction:column;gap:0;padding:7px 10px;border-radius:var(--r);text-decoration:none;color:var(--ink-2);font-weight:500}
+.nav a:hover{background:var(--surface-2);color:var(--ink)}
+.nav a[aria-current="page"]{background:var(--accent-soft);color:var(--ink);font-weight:600}
+.nav a .k{font-size:.72rem;color:var(--ink-3);font-weight:400}
+.nav .grp{font-size:.7rem;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3);padding:12px 10px 4px;font-weight:600}
+.nav .foot{margin-top:auto;font-size:.75rem;color:var(--ink-3);padding:0 8px;display:flex;flex-direction:column;gap:8px}
+.theme-btn{border:1px solid var(--line);background:var(--surface);border-radius:var(--r);padding:6px 10px;cursor:pointer;text-align:left}
+main{min-width:0;padding-block:24px 64px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto;display:flex;flex-direction:column;gap:20px}
+.view-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px}
+.view-head p{margin:4px 0 0;color:var(--ink-2);max-width:72ch}
+.eyebrow{font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);font-weight:600}
+.controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.ctl{display:flex;flex-direction:column;gap:3px;font-size:.75rem;color:var(--ink-3);min-width:0;max-width:100%}
+.ctl select,.ctl input{min-width:0;max-width:100%;padding:7px 10px;border:1px solid var(--line-strong);border-radius:var(--r);background:var(--surface);font-size:.9rem;color:var(--ink)}
+.seg{display:inline-flex;border:1px solid var(--line-strong);border-radius:var(--r);overflow:hidden}
+.seg button{border:0;background:var(--surface);padding:7px 12px;cursor:pointer;font-size:.85rem;color:var(--ink-2)}
+.seg button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:18px;min-width:0}
+.panel>header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:12px}
+.panel>header p{margin:2px 0 0;color:var(--ink-3);font-size:.85rem;max-width:80ch}
+.grid{display:grid;gap:16px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.g-73{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)}
+.kpis{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.kpis.k4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.controls{max-width:100%}
+.kpi{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:14px 14px 12px;display:flex;flex-direction:column;gap:4px;min-width:0}
+.kpi .l{font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3);font-weight:600;overflow-wrap:anywhere;hyphens:auto}
+.kpi .v{font-family:var(--f-display);font-size:1.6rem;font-weight:700;line-height:1.1}
+.kpi .s{font-size:.8rem;color:var(--ink-2);overflow-wrap:break-word;hyphens:auto}
+.chip{display:inline-flex;align-items:center;gap:5px;font-size:.72rem;font-weight:600;padding:2px 8px;border-radius:999px;border:1px solid var(--line-strong);white-space:nowrap;color:var(--ink-2);background:var(--surface)}
+.chip::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--neutral)}
+.chip.crit{color:var(--crit-ink)} .chip.crit::before{background:var(--crit)}
+.chip.warn{color:var(--warn-ink)} .chip.warn::before{background:var(--warn)}
+.chip.good{color:var(--good-ink)} .chip.good::before{background:var(--good)}
+.chip.info::before{background:var(--s1)}
+.chart{position:relative;height:300px}
+.chart.tall{height:380px}
+.chart.short{height:230px}
+.findings{display:flex;flex-direction:column;gap:0}
+.finding{display:grid;grid-template-columns:110px minmax(0,1fr) auto;gap:12px;align-items:start;padding:12px 0;border-top:1px solid var(--line)}
+.finding:first-child{border-top:0}
+.finding h3{font-size:.95rem}
+.finding p{margin:3px 0 0;color:var(--ink-2);font-size:.88rem}
+.finding .amt{font-family:var(--f-display);font-weight:600;white-space:nowrap;text-align:right}
+.tbl-wrap{overflow:auto;max-height:560px;border:1px solid var(--line);border-radius:var(--r)}
+table{border-collapse:collapse;width:100%;font-size:.85rem}
+th,td{padding:7px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th{position:sticky;top:0;background:var(--surface-2);font-weight:600;color:var(--ink-2);z-index:1;cursor:pointer;user-select:none}
+th.l,td.l{text-align:left;white-space:normal;min-width:220px}
+td.code{color:var(--ink-3);font-size:.78rem;text-align:left}
+tbody tr:hover{background:var(--surface-2)}
+tbody tr.sel{background:var(--accent-soft)}
+tbody tr.click{cursor:pointer}
+td.up{color:var(--pos)} td.down{color:var(--neg)}
+.muted{color:var(--ink-3)}
+.small{font-size:.8rem}
+.note{font-size:.8rem;color:var(--ink-3);margin:10px 0 0}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:.8rem;color:var(--ink-2);margin:0 0 8px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{width:14px;height:3px;border-radius:2px;display:inline-block}
+.legend i.sq{height:10px;width:10px;border-radius:2px}
+.prod-list{display:flex;flex-direction:column;max-height:720px;overflow:auto;border:1px solid var(--line);border-radius:var(--r)}
+.prod-list .pb{position:sticky;top:0;background:var(--surface-2);padding:6px 10px;font-size:.75rem;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--ink-2);border-bottom:1px solid var(--line)}
+.prod-list button{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;text-align:left;border:0;border-bottom:1px solid var(--line);background:var(--surface);padding:8px 10px;cursor:pointer}
+.prod-list button:hover{background:var(--surface-2)}
+.prod-list button[aria-pressed="true"]{background:var(--accent-soft)}
+.prod-list .nm{font-size:.86rem}
+.prod-list .vl{font-size:.78rem;color:var(--ink-3);text-align:right}
+.info-dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:4px 14px;font-size:.86rem;margin:0}
+.info-dl dt{color:var(--ink-3)}
+.info-dl dd{margin:0}
+.erl{display:flex;flex-direction:column;gap:10px;max-height:340px;overflow:auto}
+.erl div{border-left:3px solid var(--line-strong);padding:2px 0 2px 10px;font-size:.85rem}
+.erl b{display:block;font-weight:600;font-size:.8rem;color:var(--ink-2)}
+.prose{max-width:76ch;color:var(--ink-2)}
+.prose p{margin:0 0 10px}
+.prose h3{margin:18px 0 6px;color:var(--ink)}
+.prose ul{margin:0 0 10px;padding-left:20px}
+.loading{padding:60px 0;text-align:center;color:var(--ink-3)}
+.tablebtn{border:1px solid var(--line-strong);background:var(--surface);border-radius:var(--r);padding:5px 10px;font-size:.8rem;cursor:pointer;color:var(--ink-2)}
+/* Bürgerfunktionen */
+.bar{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.menu-btn{display:none;border:1px solid var(--line-strong);background:var(--surface);border-radius:var(--r);padding:6px 12px;cursor:pointer;font-weight:600}
+.mode{display:flex;flex-direction:column;gap:4px;font-size:.75rem;color:var(--ink-3);padding:0 8px}
+.ki-note{align-self:flex-start;max-width:320px;font-size:.82rem;line-height:1.45;color:var(--ink-2);background:var(--surface);border:1px solid var(--line-strong);border-left:4px solid var(--warn);border-radius:var(--r);padding:10px 12px}
+.ki-note b{display:block;color:var(--ink);font-size:.86rem}
+.ki-foot{color:var(--ink-3)}
+.foot-links a{color:var(--ink-2)} .foot-links a:hover{color:var(--accent)}
+.ph{background:color-mix(in srgb,var(--accent) 14%,transparent);border-radius:3px;padding:0 3px}
+.view-head.has-note{display:grid;grid-template-columns:minmax(0,1fr) minmax(220px,300px);align-items:start;gap:16px 24px}
+@media (max-width:1000px){.view-head.has-note{grid-template-columns:minmax(0,1fr)} .view-head.has-note .ki-note{order:-1;max-width:none}}
+.mode .seg{width:100%}.mode .seg button{flex:1}
+body[data-mode="einfach"] .xp{display:none!important}
+body[data-mode="einfach"] .g2:has(> .xp),body[data-mode="einfach"] .g-73:has(> .xp){grid-template-columns:minmax(0,1fr)}
+.gl{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;cursor:help;text-align:inherit;text-transform:inherit;letter-spacing:inherit;border-bottom:1px dotted var(--ink-3)}
+.gl::after{content:"ⓘ";font-size:.78em;margin-left:3px;color:var(--accent);font-weight:600;text-transform:none}
+#glpop{position:fixed;z-index:50;background:var(--surface);color:var(--ink-2);border:1px solid var(--line-strong);border-radius:var(--r);padding:10px 12px;box-shadow:0 6px 24px rgba(0,0,0,.14);font-size:.86rem;line-height:1.45;display:flex;flex-direction:column;gap:4px}
+#glpop[hidden]{display:none}
+#glpop b{color:var(--ink)} #glpop a{font-size:.8rem}
+.bars{display:flex;flex-direction:column;container-type:inline-size}
+@container (max-width:560px){ .bars .bar-row{grid-template-columns:minmax(0,1fr) auto;gap:4px 10px} .bars .bar-row .bt{grid-column:1 / -1;grid-row:2} }
+.bar-row{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr) 11.5rem;gap:12px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}
+.bars .bar-row:first-child{border-top:0}
+.bar-row .bl{font-size:.9rem;color:var(--ink);min-width:0;overflow-wrap:break-word;hyphens:auto}
+.bar-row .bs{display:block;font-size:.76rem;color:var(--ink-3)}
+.bar-row .bt i{display:block;height:12px;border-radius:0 4px 4px 0;background:var(--s1)}
+.bar-row.hl .bt i{background:var(--s2)} .bar-row.hl .bl{font-weight:600}
+.bar-row.ref .bt i{background:var(--neutral)} .bar-row.avg .bl{color:var(--ink-2);font-style:italic}
+.bar-row .bv{text-align:right;font-weight:600;font-size:.9rem;white-space:nowrap;min-width:0}
+.bar-row .bv .bs{white-space:normal;font-weight:400}
+.bar-btn{display:block;width:100%;border:0;border-top:1px solid var(--line);background:none;padding:0;text-align:left;cursor:pointer;color:inherit}
+.bar-btn:hover{background:var(--surface-2)}
+.bar-btn .bar-row{border-top:0}
+.bar-btn .bl::before{content:"▸ ";color:var(--accent)} .bar-btn[aria-expanded="true"] .bl::before{content:"▾ "}
+.sub-list{margin:0 0 8px 18px;border-left:3px solid var(--line-strong);padding-left:12px}
+.sub-row{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:4px 14px;padding:6px 0;border-top:1px solid var(--line);font-size:.86rem;align-items:baseline}
+.sub-row:first-child{border-top:0}
+.cards .card{display:flex;flex-direction:column;gap:4px;padding:16px;border:1px solid var(--line);border-radius:var(--r);background:var(--surface);text-decoration:none;color:var(--ink)}
+.cards .card:hover{border-color:var(--accent)} .cards .card b{font-family:var(--f-display);font-size:1.05rem;color:var(--accent)} .cards .card span{color:var(--ink-2);font-size:.88rem}
+.calc{display:flex;flex-direction:column;gap:14px}
+.calc-in{display:flex;flex-direction:column;gap:4px;font-size:.88rem;color:var(--ink-2)}
+.calc-in input{font-size:1.25rem;padding:10px 12px;border:1px solid var(--line-strong);border-radius:var(--r);background:var(--surface);max-width:260px}
+.calc-in small{color:var(--ink-3)}
+.calc-big{display:flex;flex-direction:column;gap:2px;padding:14px;border-radius:var(--r);background:var(--accent-soft);margin-bottom:12px}
+.calc-big b{font-family:var(--f-display);font-size:2rem;line-height:1.1}
+.calc-big span{color:var(--ink-2);font-size:.88rem}
+.gloss{margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 28px}
+.gloss div{padding:10px 0;border-top:1px solid var(--line)}
+.gloss dt{font-weight:600;font-family:var(--f-display)} .gloss dd{margin:2px 0 0;color:var(--ink-2);font-size:.9rem}
+.lead{font-size:.95rem;color:var(--ink-2);margin:0 0 10px}
+.case-tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.case-tabs button{display:flex;flex-direction:column;gap:2px;text-align:left;border:1px solid var(--line);background:var(--surface);border-radius:var(--r);padding:9px 11px;cursor:pointer;color:var(--ink);min-width:0}
+.case-tabs button b{font-family:var(--f-display);font-size:.92rem;font-weight:600}
+.case-tabs button span{font-size:.74rem;color:var(--ink-3)}
+.case-tabs button:hover{border-color:var(--line-strong)}
+.case-tabs button[aria-selected="true"]{border-color:var(--accent);background:var(--accent-soft)}
+.facts{margin:0;padding-left:18px;color:var(--ink-2);display:flex;flex-direction:column;gap:8px;font-size:.92rem}
+@media (max-width:1100px){.case-tabs{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:600px){.case-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:1100px){.kpis,.kpis.k4{grid-template-columns:repeat(3,minmax(0,1fr))}.g3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:860px){
+  .app{grid-template-columns:minmax(0,1fr)}
+  .nav{position:sticky;height:auto;max-height:100vh;gap:0;padding:8px max(16px,env(safe-area-inset-left,0px));border-right:0;border-bottom:1px solid var(--line);z-index:20}
+  .brand small{display:none}
+  .menu-btn{display:inline-flex}
+  .nav ul,.nav .foot,.nav .mode{display:none}
+  .nav.open .mode{display:flex;padding:10px 0 0}
+  .nav.open ul{display:flex;padding:8px 0}
+  .ki-note{max-width:none}
+  .nav.open .foot{display:flex;padding:8px 8px 4px}
+  .gloss{grid-template-columns:minmax(0,1fr)}
+  .bar-row{grid-template-columns:minmax(0,1fr) auto;gap:4px 10px}
+  .bar-row .bt{grid-column:1 / -1;grid-row:2}
+  .sub-row{grid-template-columns:minmax(0,1fr) auto}
+  .sub-row .muted{grid-column:1 / -1;grid-row:2}
+  .g2,.g3,.g-73{grid-template-columns:minmax(0,1fr)}
+  .kpis,.kpis.k4{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .finding{grid-template-columns:minmax(0,1fr)}
+  .finding .amt{text-align:left}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+
+<div class="app">
+  <nav class="nav" aria-label="Ansichten">
+    <div class="bar"><div class="brand"><small>Stadt Bad Münstereifel</small><h1>Haushaltsmonitor</h1></div><button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="navlist">Menü</button></div>
+    <div class="mode"><span>Ansicht</span><div class="seg" role="group" aria-label="Ansicht" id="modeSeg"><button type="button" data-m="einfach">Einfach</button><button type="button" data-m="experte">Erweitert</button></div></div>
+    <ul id="navlist"></ul>
+    <div class="foot">
+      <span class="ki-foot">KI-gestützte Analyse. Angaben ohne Gewähr; maßgeblich ist der Haushaltsplan der Stadt.</span>
+      <button class="theme-btn" id="themeBtn" type="button">Darstellung: System</button>
+      <span>Quelle: Haushaltspläne 2023–2027 (2027 = Entwurf vom 02.11.2026), Jahresabschlüsse 2022–2024</span>
+      <span class="foot-links"><a href="#impressum">Impressum</a> · <a href="#impressum">Datenschutz</a></span>
+    </div>
+  </nav>
+  <main><div class="wrap" id="view"><div class="loading">Daten werden geladen …</div></div></main>
+</div>
+
+<script src="chart.umd.js"></script>
+<script src="data.js"></script>
+<script>
+"use strict";
+/* ============ Grundlagen ============ */
+/* [id, Titel Einfach, Untertitel Einfach, Titel Erweitert, Untertitel Erweitert] */
+const VIEWS = [
+  ["start","Der Haushalt in einer Minute","Start"],
+  ["ausgaben","Wofür gibt die Stadt Geld aus?","Kosten je Bereich"],
+  ["faelle","Besondere Fälle","eifelbad, Kreisumlage, Flut …","Besondere Fälle","Zeitreihen"],
+  ["rechner","Was zahle ich?","Steuerrechner"],
+  ["cockpit","Was ist neu im Haushalt 2027?","Überblick 2027","Cockpit 2027","Überblick"],
+  ["entwicklung","Wie hat sich die Lage entwickelt?","2021 bis 2030","Entwicklung","2021–2030"],
+  ["investitionen","Was wird gebaut?","Investitionen","Investitionen","Teil B"],
+  ["hsk","Wo spart die Stadt?","Haushaltssicherung","Haushaltssicherung","HSK"],
+  ["vergleich","Wie stehen wir im Vergleich da?","andere Kommunen","Kommunalvergleich","Kennzahlen"],
+  ["glossar","Begriffe erklärt","Glossar","Begriffe","Glossar"],
+  ["quellen","Daten und Methode","Quellen","Daten & Methode","Quellen"],
+  ["versionen",null,null,"Haushalte im Vergleich","Sachkonten"],
+  ["produkte",null,null,"Produkte","Teilpläne"],
+  ["massnahmen",null,null,"Maßnahmen 2027–29","Plan & HSK"],
+  ["personal",null,null,"Personal","je Produkt"],
+  ["impressum","Impressum","Datenschutz","Impressum","Datenschutz"]
+];
+const ORDER = {
+  einfach:["start","ausgaben","faelle","rechner","cockpit","entwicklung","investitionen","hsk","vergleich","glossar","quellen"],
+  experte:["cockpit","entwicklung","versionen","produkte","faelle","investitionen","massnahmen","personal","hsk","vergleich","glossar","quellen"]
+};
+let MODE = store("hm-mode")==="experte" ? "experte" : "einfach";
+const CHIP = {crit:"Belastung",warn:"Zu beachten",good:"Entlastung",info:"Hinweis"};
+let D = null, IDX = {}, charts = [];
+const DOCS = ["2023","2024","2025","2026","2027"];
+const YRS = [2021,2022,2023,2024,2025,2026,2027,2028,2029,2030];
+const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const SER = () => ["--s1","--s2","--s3","--s4","--s5","--s6","--s7","--s8"].map(css);
+const nf0 = new Intl.NumberFormat("de-DE",{maximumFractionDigits:0});
+const nf1 = new Intl.NumberFormat("de-DE",{minimumFractionDigits:1,maximumFractionDigits:1});
+const nf2 = new Intl.NumberFormat("de-DE",{minimumFractionDigits:2,maximumFractionDigits:2});
+const mio = v => v==null||isNaN(v) ? "–" : nf2.format(v/1e6)+" Mio. €";
+const mio1 = v => v==null||isNaN(v) ? "–" : nf1.format(v/1e6);
+const teur = v => v==null||isNaN(v) ? "–" : nf0.format(Math.round(v/1e3));
+const eur = v => v==null||isNaN(v) ? "–" : nf0.format(v)+" €";
+const sgn = (v,f=teur) => v==null||isNaN(v) ? "–" : (v>0?"+":v<0?"−":"±")+f(Math.abs(v));
+const esc = s => String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const key = (p,c,k,z) => p+"|"+c+"|"+(k||("Z"+String(z).padStart(2,"0")));
+function store(k,v){try{ if(v===undefined) return localStorage.getItem(k); localStorage.setItem(k,v);}catch(e){return null}}
+
+/* Wertzugriff: E=Ergebnis (Ist), A=Ansatz, P=Planung */
+function g(it,doc,kind,y){ const v=it&&it.v&&it.v[doc]; return v && v[kind+y]!=null ? v[kind+y] : null; }
+function vAny(it,doc,y){ const v=it&&it.v&&it.v[doc]; if(!v) return null; for(const k of ["A","P","E"]) if(v[k+y]!=null) return v[k+y]; return null; }
+function ist(it,y){ return g(it,String(y+2),"E",y); }
+function ansatz(it,y){ return g(it,String(y),"A",y); }
+function cur(it,y){ // bester Stand: Ist bis 2025, danach Haushalt 2027
+  if(y<=2025){ const i=ist(it,y); if(i!=null) return i; }
+  return vAny(it,"2027",y);
+}
+const item = (p,c,kz) => IDX[p+"|"+c+"|"+kz];
+const Z = (z,c="GESAMT",p="Ergebnisplan") => item(p,c,"Z"+String(z).padStart(2,"0"));
+
+/* Vergleichsbasen für 2027 */
+const BASES = {
+  "a26":["Ansatz 2026 (Haushalt 2026)", it=>g(it,"2027","A",2026)],
+  "i25":["Ist 2025 (vorläufiges Ergebnis)", it=>g(it,"2027","E",2025)],
+  "p26":["Erwartung für 2027 im Haushalt 2026", it=>g(it,"2026","P",2027)],
+  "p25":["Erwartung für 2027 im Haushalt 2025", it=>g(it,"2025","P",2027)],
+  "p24":["Erwartung für 2027 im Haushalt 2024", it=>g(it,"2024","P",2027)]
+};
+const v27 = it => g(it,"2027","A",2027);
+
+/* ============ Charts ============ */
+function killCharts(){ charts.forEach(c=>{ try{c.destroy();}catch(e){} }); charts=[]; }
+function baseOpts(extra={}){
+  const ink2=css("--ink-2"), line=css("--line"), ink3=css("--ink-3");
+  return Object.assign({responsive:true,maintainAspectRatio:false,animation:false,
+    interaction:{mode:"index",intersect:false},
+    plugins:{legend:{display:false},tooltip:{backgroundColor:css("--surface"),titleColor:css("--ink"),bodyColor:css("--ink-2"),borderColor:css("--line-strong"),borderWidth:1,padding:10,boxPadding:4,
+      callbacks:{label:c=>` ${c.dataset.label}: ${c.raw==null?"–":(typeof c.raw==="object"&&c.raw!==null&&Array.isArray(c.raw)?sgn(c.raw[1]-c.raw[0],mio):fmtTip(c))}`}}},
+    scales:{x:{grid:{display:false},ticks:{color:ink2},border:{color:line}},
+            y:{grid:{color:line},border:{display:false},ticks:{color:ink3,callback:(v,i,t)=>yFmt(v,t)},title:{display:yUnit==="mio"||yUnit==="eur",text:yUnit==="mio"?"Mio. €":"€",color:ink3}}}},extra);
+}
+let yUnit="mio";
+function mioTick(v,i,t){ const st=t&&t.length>1?Math.abs(t[1].value-t[0].value):1e6, d=st<1e4?3:st<1e5?2:1; return new Intl.NumberFormat("de-DE",{minimumFractionDigits:d,maximumFractionDigits:d}).format(v/1e6); }
+function yFmt(v,t){ return yUnit==="mio"? mioTick(v,0,t) : yUnit==="pct"? nf0.format(v)+" %" : yUnit==="eur"? nf0.format(v)+" €" : nf0.format(v); }
+function fmtTip(c){ const v=c.raw; return yUnit==="mio"? mio(v) : yUnit==="pct"? nf1.format(v)+" %" : yUnit==="eur"? nf0.format(v)+" €" : nf0.format(v); }
+function dropChart(id){ charts=charts.filter(c=>{ if(c._hm===id){ try{c.destroy();}catch(e){} return false; } return true; }); }
+function mk(id,cfg){ const el=document.getElementById(id); if(!el||!window.Chart) return null; dropChart(id); const old=Chart.getChart(el); if(old) old.destroy(); const c=new Chart(el,cfg); c._hm=id; charts.push(c); return c; }
+function noChart(){ return !window.Chart; }
+
+/* Versionsfächer: Ist + jede Haushaltsversion als eigene Linie */
+function fanDatasets(it, emph="2027"){
+  const S=SER(), ds=[];
+  ds.push({label:"Ist (Jahresergebnis)",data:YRS.map(y=>ist(it,y)),borderColor:css("--ink"),backgroundColor:css("--ink"),borderWidth:3,pointRadius:4,pointHoverRadius:6,spanGaps:true,order:0});
+  DOCS.forEach((d,i)=>{
+    const yy=+d;
+    ds.push({label:"Haushalt "+d,data:YRS.map(y=> y>=yy-1 && y<=yy+3 ? vAny(it,d,y) : null),
+      borderColor:S[i],backgroundColor:S[i],borderWidth:d===emph?3:2,borderDash:d===emph?[]:[5,4],pointRadius:d===emph?4:2,pointHoverRadius:6,spanGaps:true,order:1});
+  });
+  return ds;
+}
+function fanLegend(){
+  const S=SER();
+  return `<div class="legend"><span><i style="background:${css("--ink")};height:4px"></i>Ist</span>${DOCS.map((d,i)=>`<span><i style="background:${S[i]}"></i>Haushalt ${d}</span>`).join("")}</div>`;
+}
+
+/* ============ Router ============ */
+function nav(){
+  const order=ORDER[MODE], def=order[0];
+  const h=(location.hash||"#"+def).slice(1);
+  const v=VIEWS.find(x=>x[0]===h)?h:def;
+  document.body.dataset.mode=MODE;
+  document.querySelectorAll("#modeSeg button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.m===MODE));
+  const lab=id=>{ const x=VIEWS.find(y=>y[0]===id); return MODE==="experte"?[x[3]||x[1],x[4]||x[2]]:[x[1]||x[3],x[2]||x[4]]; };
+  const li=id=>{ const [t,k]=lab(id); return `<li><a href="#${id}" ${id===v?'aria-current="page"':""}><span>${t}</span><span class="k">${k}</span></a></li>`; };
+  document.getElementById("navlist").innerHTML=order.map(li).join("")+(order.includes(v)?"":`<li class="grp">Aktuelle Seite</li>`+li(v));
+  document.querySelector(".nav").classList.remove("open"); document.getElementById("menuBtn").setAttribute("aria-expanded","false");
+  killCharts();
+  const el=document.getElementById("view");
+  el.innerHTML="";
+  ({start:vStart,faelle:vFaelle,ausgaben:vAusgaben,rechner:vRechner,glossar:vGlossar,cockpit:vCockpit,entwicklung:vEntwicklung,versionen:vVersionen,produkte:vProdukte,investitionen:vInvest,massnahmen:vMass,personal:vPers,hsk:vHSK,vergleich:vVergleich,quellen:vQuellen,impressum:vImpressum})[v](el);
+  if(MODE==="experte"){ const x=VIEWS.find(y=>y[0]===v), h2=el.querySelector("h2"); if(x&&x[1]&&x[3]&&h2) h2.textContent=x[3]; }
+  window.scrollTo(0,0);
+}
+
+/* ============ Cockpit 2027 ============ */
+const FINDINGS = [
+  ["crit","Schlüsselzuweisungen sinken um 2,62 Mio. €","Die Schlüsselzuweisungen vom Land sinken von 4,19 Mio. € (Ansatz 2026) auf 1,57 Mio. €. Ursache ist die hohe Steuerkraft im Referenzzeitraum (Gewerbesteuer-Ist 2025: 12,0 Mio. € inkl. Nachzahlungen). Das gleiche Muster gab es 2024 (1,66 Mio. €). Ab 2028 werden wieder rund 3,5 Mio. € erwartet. Der Ansatz beruht auf der Modellrechnung des Landes zum Gemeindefinanzierungsgesetz (GFG).",-2618],
+  ["crit","Kreisumlagen steigen um 1,79 Mio. €","Allgemeine Kreisumlage +1,26 Mio. € (auf 9,83 Mio. €), Jugendamtsumlage +0,42 Mio. €, ÖPNV-Umlage +0,11 Mio. €. Die Umlagen an Gemeindeverbände erreichen 20,41 Mio. € und entsprechen 63 % der Steuern und Schlüsselzuweisungen (2025: 50 %).",-1794],
+  ["good","Steuererträge +2,26 Mio. € gegenüber Ansatz 2026","Gewerbesteuer 9,98 Mio. € (+0,78), Einkommensteueranteil 12,19 Mio. € (+0,61), Umsatzsteueranteil 1,59 Mio. € (+0,51) und neu die Übernachtungssteuer mit 0,15 Mio. €. Die Gewerbesteuer liegt damit unter dem Ist 2025, das stark von Einmaleffekten geprägt war.",2259],
+  ["warn","Sach- und Dienstleistungen −2,34 Mio. €","Vor allem die Gebäudeinstandhaltung fällt von 2,49 auf 0,88 Mio. €, weil 2026 Einmalmaßnahmen eingeplant waren (Sporthallen 1,07 Mio. €, Brandschutztüren Realschule, Grundschulen). Dazu entfallen ISEK-Maßnahmen (−0,94 Mio. €). Diese Einmalmaßnahmen fallen 2027 weg. Im Ist 2025 lag die Gebäudeinstandhaltung bei 3,77 Mio. €.",2339],
+  ["warn","Der Fehlbetrag für 2027 wurde mit jedem Haushalt größer","Für 2027 erwartete der Haushalt 2024 noch −2,56 Mio. €, der Haushalt 2025 −3,92 Mio. €, der Haushalt 2026 −4,42 Mio. €. Jetzt sind es −5,41 Mio. €. Gegenüber dem Haushalt 2024 ist der erwartete Fehlbetrag für 2027 um 2,85 Mio. € höher.",-2850],
+  ["info","Ergebnisse 2023 bis 2025 besser als geplant","Die Jahresergebnisse fielen 2023 bis 2025 um 4,1 bis 7,6 Mio. € besser aus als geplant: Die Steuern lagen über dem Plan, der Personalaufwand darunter (Stellen nicht besetzt). Höhere Versorgungsaufwendungen glichen einen Teil davon aus. Ob sich das 2027 wiederholt, lässt sich aus dem Plan nicht ablesen.",null],
+  ["warn","Investitionen überwiegend gefördert, Fördergeld kommt später","Investitionsauszahlungen 18,35 Mio. € bei Einzahlungen von 19,76 Mio. €, vor allem durch den Hochwasserschutz (8,5 Mio. € pro Jahr 2027–2029, Gesamtkosten 39 Mio. €) und den Wiederaufbau. Für 2027 sind keine Investitionskredite eingeplant (2026: 12,1 Mio. €). Weil Fördermittel erst nach dem Verwendungsnachweis fließen, werden Liquiditätskredite von 6,2 Mio. € aufgenommen.",null],
+  ["crit","Allgemeine Rücklage sinkt auf 21,7 Mio. €","Die allgemeine Rücklage sinkt bis Ende 2027 voraussichtlich auf 21,7 Mio. € (Eröffnungsbilanz 2007: 94,2 Mio. €, also −77 %). Die Eigenkapitalquote lag 2024 bei 19,4 %; der Mittelwert vergleichbarer NRW-Kommunen liegt bei 38,0 %. Der Höchstbetrag für Liquiditätskredite wird von 60 auf 55 Mio. € gesenkt.",null],
+  ["warn","HSK: höhere Steuern geplant, vier Maßnahmen gestrichen","Vier Maßnahmen werden gestrichen (M07 Ausschussbildung, M14 Deutschlandticket-Zuschuss, M39 Grundsteuer C, M44 Konsolidierungsbeitrag Forst). Neu oder erhöht sind die Übernachtungssteuer ab 2027, die Gewerbesteuer (540 v.H. ab 2028, 560 v.H. ab 2033) und die Grundsteuer B (985 v.H. ab 2028). M17 setzt ab 2027 1,26 Mio. € weniger Aufwand für Geflüchtete an; der Betrag hängt von Entscheidungen des Bundes ab.",null]
+];
+function vCockpit(el){
+  const z28=Z(28), z18=Z(18), s27=D.satzung.find(s=>s.jahr===2027), s26=D.satzung.find(s=>s.jahr===2026);
+  const fp = (z)=>item("Finanzplan","GESAMT","Z"+String(z).padStart(2,"0"));
+  const inv27 = s27.az_inv, ein27=s27.ez_inv;
+  el.innerHTML=`
+  <div class="view-head"><div><div class="eyebrow">${gl("Entwurf","Entwurf")} Haushalt 2027 · Stand 02.11.2026</div><h2>Was ist neu im Haushalt 2027?</h2>
+  <p>Der Entwurf weist einen ${gl("Fehlbetrag")} von 5,41 Mio. € aus, 1,03 Mio. € weniger als im Plan 2026. Weniger Ausgaben für die Gebäudeinstandhaltung (2026 waren Einmalmaßnahmen geplant) und höhere Steuern verringern den Fehlbetrag. Geringere Schlüsselzuweisungen und höhere Kreisumlagen erhöhen ihn.</p></div></div>
+  <div class="kpis">
+    ${kpi(gl("Jahresergebnis","Jahresergebnis 2027"),mioA(v27(z28)),`${v27(z28)<0?"Fehlbetrag":"Überschuss"} · ${jeEW(v27(z28))}<br>Plan 2026: ${saldoW(g(z28,"2027","A",2026))} · Ist 2025: ${saldoW(g(z28,"2027","E",2025))}`)}
+    ${kpi(gl("Ordentliches Ergebnis"),mioA(v27(z18)),`${v27(z18)<0?"Fehlbetrag":"Überschuss"} im laufenden Betrieb<br>Plan 2026: ${saldoW(g(z18,"2027","A",2026))}`)}
+    ${kpi(gl("Investition","Investitionen 2027"),mioA(inv27),`davon ${mioA(ein27)} ${gl("Fördermittel","Fördermittel")} und andere Einzahlungen`)}
+    ${kpi(gl("Liquiditätskredit","Neue Liquiditätskredite"),mioA(s27.ez_fin),`Höchstbetrag ${nf0.format(s27.liquiditaetskredit_max/1e6)} Mio. € (2026: ${nf0.format(s26.liquiditaetskredit_max/1e6)} Mio. €)`)}
+    ${kpi(gl("Grundsteuer B"),nf0.format(s27.hebesatz_grundsteuer_b)+" v.H.",`${gl("Hebesatz")} · Kreis Ø ≈ 790 · NRW Ø ≈ 711 · <a href="#rechner">Rechner</a>`)}
+  </div>
+  <div class="grid g-73">
+    <section class="panel"><header><div><h3>Was den Fehlbetrag 2027 gegenüber dem Vergleichsjahr verändert</h3><p>Links der Wert des Vergleichsjahrs, rechts der Plan 2027. Blaue Balken verringern den Fehlbetrag, rote erhöhen ihn. Angaben in Mio. €.</p></div>
+      <div class="ctl xp"><label for="baseSel">Vergleichsbasis</label><select id="baseSel">${Object.entries(BASES).map(([k,[t]])=>`<option value="${k}">${t}</option>`).join("")}</select></div></header>
+      <div class="chart tall"><canvas id="cWater" aria-label="Wasserfall Jahresergebnis"></canvas></div>
+      <p class="note">Hochwasser-Erstattungen und -Aufwendungen (außerordentlich, je 18,74 Mio. €) gleichen sich aus und sind hier nicht enthalten.</p>
+    </section>
+    <section class="panel"><header><div><h3 id="shiftTitle">Für 2027 wurde mit jedem Haushalt ein höherer Fehlbetrag erwartet</h3><p>Welches ${gl("Jahresergebnis")} jeder Haushalt für das Jahr 2027 erwartet hat · Mio. €</p></div></header>
+      <div class="chart"><canvas id="cShift"></canvas></div>
+      <p class="note">Jahresergebnis nach Abzug des globalen Minderaufwands. Haushalt 2023 reichte nur bis 2026.</p>
+    </section>
+  </div>
+  <section class="panel"><header><div><h3>Was 2027 anders ist</h3><p>Die wichtigsten Veränderungen, geprüft an den Konten der Haushaltspläne. „Belastung“ erhöht den Fehlbetrag, „Entlastung“ verringert ihn.</p></div></header>
+    <div class="findings">${FINDINGS.map(([s,t,txt,a])=>`<div class="finding"><span class="chip ${s}">${CHIP[s]}</span><div><h3>${t}</h3><p>${txt}</p></div><div class="amt">${a==null?"":sgn(a*1000,mio).replace(" Mio. €","")+" Mio. €"}</div></div>`).join("")}</div>
+  </section>
+  <div class="grid g2">
+    <section class="panel xp"><header><div><h3>Größte Kontenveränderungen</h3><p id="drvSub">Wirkung auf das Ergebnis, in T€</p></div></header>
+      <div class="tbl-wrap" style="max-height:440px"><table id="tDrv"></table></div></section>
+    <section class="panel"><header><div><h3 id="piTitle">Plan und Ist im Rückblick</h3><p>${gl("Jahresergebnis")}: was im Haushalt des Jahres geplant war (${gl("Ansatz")}) und was tatsächlich herauskam (${gl("Ist")}) · Mio. €</p></div></header>
+      <div class="legend"><span><i class="sq" style="background:${css("--s1")}"></i>Ansatz</span><span><i class="sq" style="background:${css("--ink")}"></i>Ist</span></div>
+      <div class="chart"><canvas id="cPI"></canvas></div>
+      <p class="note">Ist 2025 ist das vorläufige Ergebnis aus dem Haushalt 2027. Für 2026 und 2027 gibt es noch kein Ist.</p></section>
+  </div>`;
+  const sel=document.getElementById("baseSel");
+  sel.value=MODE==="einfach"?"a26":(store("hm-base")||"a26");
+  const draw=()=>{ store("hm-base",sel.value); drawWater(sel.value); drawDrivers(sel.value); };
+  sel.onchange=()=>{ dropChart("cWater"); draw(); };
+  draw();
+  // Erwartung 2027 je Version
+  yUnit="mio";
+  const vers=["2024","2025","2026","2027"], vals=vers.map(d=>vAny(z28,d,2027));
+  mk("cShift",{type:"bar",data:{labels:vers.map(d=>"Haushalt "+d),datasets:[{label:"Erwartetes Jahresergebnis 2027",data:vals,backgroundColor:vers.map((d,i)=>i===3?css("--neg"):css("--neutral")),borderRadius:4,maxBarThickness:56}]},options:baseOpts()});
+  // Plan/Ist
+  const py=[2022,2023,2024,2025,2026,2027];
+  { const yy=py.filter(y=>ist(z28,y)!=null&&(ansatz(z28,y)??g(z28,String(y+1),"A",y))!=null), better=yy.filter(y=>ist(z28,y)>(ansatz(z28,y)??g(z28,String(y+1),"A",y)));
+    if(yy.length&&better.length===yy.length) document.getElementById("piTitle").textContent=`${yy[0]} bis ${yy[yy.length-1]} fiel das Ergebnis jedes Jahr besser aus als geplant`;
+    else if(better.length) document.getElementById("piTitle").textContent=`In ${better.length} von ${yy.length} Jahren fiel das Ergebnis besser aus als geplant`; }
+  mk("cPI",{type:"bar",data:{labels:py,datasets:[
+    {label:"Ansatz",data:py.map(y=>ansatz(z28,y)??g(z28,String(y+1),"A",y)),backgroundColor:css("--s1"),borderRadius:4,maxBarThickness:28},
+    {label:"Ist",data:py.map(y=>ist(z28,y)),backgroundColor:css("--ink"),borderRadius:4,maxBarThickness:28}]},options:baseOpts()});
+}
+function kpi(l,v,s){ return `<div class="kpi"><span class="l">${l}</span><span class="v">${v}</span><span class="s">${s}</span></div>`; }
+function drawWater(base){
+  yUnit="mio";
+  const bf=BASES[base][1];
+  const groups=[["Steuern",[1],1],["Zuwendungen/Umlagen",[2],1],["Übrige Erträge",[3,4,5,6,7,8,9],1],["Personal & Versorgung",[11,12],-1],["Sach- & Dienstleist.",[13],-1],["Abschreibungen",[14],-1],["Transferaufwand",[15],-1],["Sonst. ord. Aufwand",[16],-1],["Finanzergebnis",[21],1],["Globaler Minderaufw.",[27],-1]];
+  const start=bf(Z(28)), end=v27(Z(28));
+  let run=start; const labels=["Basis"], data=[[0,start]], colors=[css("--neutral")];
+  groups.forEach(([n,zs,s])=>{
+    const d=zs.reduce((a,z)=>{const it=Z(z); return a+((v27(it)??0)-(bf(it)??0))*s;},0);
+    labels.push(n); data.push([run,run+d]); colors.push(d>=0?css("--pos"):css("--neg")); run+=d;
+  });
+  labels.push("Plan 2027"); data.push([0,end]); colors.push(css("--ink-2"));
+  mk("cWater",{type:"bar",data:{labels,datasets:[{label:"Veränderung",data,backgroundColor:colors,borderRadius:3,maxBarThickness:46}]},
+    options:baseOpts({plugins:{legend:{display:false},tooltip:{backgroundColor:css("--surface"),titleColor:css("--ink"),bodyColor:css("--ink-2"),borderColor:css("--line-strong"),borderWidth:1,
+      callbacks:{label:c=>{const [a,b]=c.raw; return (c.dataIndex===0||c.dataIndex===labels.length-1)? " "+mio(b) : " "+sgn(b-a,mio);}}}},
+      scales:{x:{grid:{display:false},ticks:{color:css("--ink-2"),maxRotation:50,minRotation:30,autoSkip:false}},y:{grid:{color:css("--line")},ticks:{color:css("--ink-3"),callback:mioTick},title:{display:true,text:"Mio. €",color:css("--ink-3")}}}})});
+}
+function drawDrivers(base){
+  const bf=BASES[base][1];
+  const rows=D.items.filter(it=>it.p==="Ergebnisplan"&&it.c==="GESAMT"&&it.k&&!/^(49|59|91)/.test(it.k)).map(it=>{
+    const a=v27(it)??0, b=bf(it)??0, d=a-b, eff=it.k[0]==="4"?d:-d; return {it,a,b,d,eff};
+  }).filter(r=>Math.abs(r.d)>=1).sort((x,y)=>Math.abs(y.eff)-Math.abs(x.eff)).slice(0,25);
+  document.getElementById("drvSub").textContent="Ansatz 2027 gegenüber: "+BASES[base][0]+" · in T€";
+  document.getElementById("tDrv").innerHTML=`<thead><tr><th class="l">Sachkonto</th><th>Basis</th><th>2027</th><th>Wirkung</th></tr></thead><tbody>${rows.map(r=>`<tr><td class="l"><span class="muted small">${r.it.k}</span> ${esc(r.it.b)}</td><td>${teur(r.b)}</td><td>${teur(r.a)}</td><td class="${r.eff>0?"up":"down"}">${sgn(r.eff)}</td></tr>`).join("")}</tbody>`;
+}
+
+/* ============ Entwicklung ============ */
+function vEntwicklung(el){
+  const lines=D.items.filter(it=>(it.p==="Ergebnisplan"||it.p==="Finanzplan")&&it.c==="GESAMT"&&!it.k);
+  el.innerHTML=`<div class="view-head"><div><div class="eyebrow">Gesamthaushalt</div><h2>Wie hat sich die Lage entwickelt?</h2>
+    <p>Die schwarze Linie zeigt, was tatsächlich herauskam (${gl("Ist")}). Jede farbige Linie ist ein Haushalt mit seinen Planwerten. So sieht man, wie sich die Erwartungen von Haushalt zu Haushalt verschoben haben.</p></div>
+    <div class="controls"><div class="ctl xp"><label for="planSel">Plan</label><select id="planSel"><option>Ergebnisplan</option><option>Finanzplan</option></select></div>
+    <div class="ctl"><label for="lineSel">Zeile</label><select id="lineSel"></select></div></div></div>
+  <section class="panel"><header><div><h3 id="lineTitle"></h3><p id="lineSub"></p></div><button class="tablebtn" id="tblTog" type="button">Als Tabelle</button></header>
+    ${fanLegend()}<div class="chart tall"><canvas id="cFan"></canvas></div><div id="fanTbl" hidden></div></section>
+  <section class="panel xp"><header><div><h3>Ergebnisplan im Überblick</h3><p>Ist 2021–2025, Ansatz 2026–2027 und Planung 2028–2030 aus dem jeweils aktuellsten Dokument · in Mio. €</p></div></header>
+  <div class="tbl-wrap"><table id="tOv"></table></div></section>`;
+  const ps=document.getElementById("planSel"), ls=document.getElementById("lineSel");
+  const SIMPLE={28:"Jahresergebnis",1:"Steuern",2:"Zuweisungen vom Land und Bund",10:"Einnahmen (ordentliche Erträge)",17:"Ausgaben (ordentliche Aufwendungen)",11:"Personal",12:"Pensionen (Versorgung)",13:"Sach- und Dienstleistungen",14:"Abschreibungen",15:"Umlagen und Zuschüsse (Transferaufwand)",20:"Zinsen"};
+  const RES=[18,22,26,28];
+  const fill=()=>{ if(MODE==="einfach"){ ps.value="Ergebnisplan"; ls.innerHTML=Object.entries(SIMPLE).map(([z,t])=>`<option value="${z}">${t}</option>`).join(""); ls.value="28"; return; }
+    ls.innerHTML=lines.filter(it=>it.p===ps.value).sort((a,b)=>a.z-b.z).map(it=>`<option value="${it.z}">${it.z} · ${esc(it.b)}</option>`).join(""); ls.value=ps.value==="Ergebnisplan"?"28":"17"; };
+  const draw=()=>{ const it=item(ps.value,"GESAMT","Z"+String(ls.value).padStart(2,"0"));
+    const nm=MODE==="einfach"?SIMPLE[it.z]:`${ps.value}, Zeile ${it.z}: ${it.b.replace(/\s*Nachrichtlich.*$/,"").replace(/\s*\(=.*$/,"")}`;
+    const a=cur(it,2025), b=cur(it,2030), res=ps.value==="Ergebnisplan"&&RES.includes(it.z);
+    let st=nm;
+    if(a!=null&&b!=null){ if(res){ st = a<0&&b<0 ? `${nm}: Fehlbetrag ${b>a?"sinkt":"steigt"} laut Plan von ${mioA(a)} (Ist 2025) auf ${mioA(b)} (2030)` : `${nm}: ${saldoW(a)} (Ist 2025), ${saldoW(b)} (Plan 2030)`; }
+      else if(Math.abs(b-a)/Math.max(1,Math.abs(a))>0.03){ st=`${nm} ${b>a?"steigen":"sinken"} laut Plan von ${mioA(a)} (Ist 2025) auf ${mioA(b)} (2030)`; }
+      else st=`${nm} bleiben laut Plan etwa gleich: ${mioA(a)} (Ist 2025), ${mioA(b)} (2030)`; }
+    document.getElementById("lineTitle").textContent=st;
+    document.getElementById("lineSub").textContent=(MODE==="einfach"?"":nm+" · ")+"Ist schwarz, Haushalt 2027 hervorgehoben, ältere Haushalte gestrichelt · Mio. €";
+    drawFan("cFan",it,"fanTbl"); };
+  ps.onchange=()=>{fill();draw();}; ls.onchange=draw; fill(); draw();
+  document.getElementById("tblTog").onclick=()=>{const t=document.getElementById("fanTbl"); t.hidden=!t.hidden;};
+  const rows=lines.filter(it=>it.p==="Ergebnisplan").sort((a,b)=>a.z-b.z).filter(it=>YRS.some(y=>Math.abs(cur(it,y)||0)>0));
+  document.getElementById("tOv").innerHTML=`<thead><tr><th class="l">Zeile</th>${YRS.map(y=>`<th>${y}<br><span class="muted small">${y<=2025?"Ist":y<=2027?"Ansatz":"Plan"}</span></th>`).join("")}</tr></thead><tbody>${rows.map(it=>`<tr class="${[10,17,18,22,26,28].includes(it.z)?"sel":""}"><td class="l">${it.z} ${esc(it.b)}</td>${YRS.map(y=>`<td>${mio1(cur(it,y))}</td>`).join("")}</tr>`).join("")}</tbody>`;
+}
+function drawFan(id,it,tblId){
+  yUnit="mio";
+  dropChart(id);
+  mk(id,{type:"line",data:{labels:YRS,datasets:fanDatasets(it)},options:baseOpts({scales:{x:{grid:{display:false},ticks:{color:css("--ink-2")}},y:{grid:{color:css("--line")},ticks:{color:css("--ink-3"),callback:mioTick},title:{display:true,text:"Mio. €",color:css("--ink-3")}}}})});
+  if(tblId){ document.getElementById(tblId).innerHTML=`<div class="tbl-wrap" style="margin-top:12px"><table><thead><tr><th class="l">Reihe</th>${YRS.map(y=>`<th>${y}</th>`).join("")}</tr></thead><tbody>
+    <tr><td class="l">Ist</td>${YRS.map(y=>`<td>${teur(ist(it,y))}</td>`).join("")}</tr>
+    ${DOCS.map(d=>`<tr><td class="l">Haushalt ${d}</td>${YRS.map(y=>`<td>${y>=+d-1&&y<=+d+3?teur(vAny(it,d,y)):""}</td>`).join("")}</tr>`).join("")}</tbody></table></div><p class="note">Angaben in T€</p>`; }
+}
+
+/* ============ Haushalte im Vergleich (Konten) ============ */
+function vVersionen(el){
+  el.innerHTML=`<div class="view-head"><div><div class="eyebrow">Sachkonten des Gesamthaushalts</div><h2>Haushalte im Vergleich</h2>
+    <p>Für ein Zieljahr zeigt die Tabelle, welchen Betrag jeder Haushalt für jedes Sachkonto vorgesehen hat. Ein Klick auf eine Zeile zeigt den Verlauf des Kontos über alle Haushalte.</p></div>
+    <div class="controls">
+      <div class="ctl"><label for="vPlan">Plan</label><select id="vPlan"><option>Ergebnisplan</option><option>Finanzplan</option></select></div>
+      <div class="ctl"><label for="vYear">Zieljahr</label><select id="vYear">${[2023,2024,2025,2026,2027,2028,2029].map(y=>`<option ${y===2027?"selected":""}>${y}</option>`).join("")}</select></div>
+      <div class="ctl"><label for="vMin">Mindeständerung</label><select id="vMin"><option value="0">alle Konten</option><option value="10000">ab 10 T€</option><option value="50000" selected>ab 50 T€</option><option value="250000">ab 250 T€</option></select></div>
+      <div class="ctl"><label for="vQ">Suche</label><input id="vQ" type="search" placeholder="Konto oder Bezeichnung"></div>
+    </div></div>
+  <section class="panel"><header><div><h3 id="vTitle"></h3><p>Spalte „Δ“: aktuellster Haushalt gegenüber dem vorherigen für dieses Zieljahr. Klick auf eine Spaltenüberschrift sortiert. Beträge in T€.</p></div><span class="muted small" id="vCount"></span></header>
+    <div class="tbl-wrap"><table id="vTbl"></table></div></section>
+  <section class="panel" id="vDetail" hidden><header><div><h3 id="vdTitle"></h3><p>Verlauf über alle Haushalte</p></div></header>${fanLegend()}<div class="chart"><canvas id="cVd"></canvas></div><div id="vdErl"></div></section>`;
+  let sortK="d", sortDir=-1, selKey=null;
+  const draw=()=>{
+    const P=vPlan.value, Y=+vYear.value, min=+vMin.value, q=vQ.value.trim().toLowerCase();
+    const docs=DOCS.filter(d=>Y>=+d-1&&Y<=+d+3);
+    const istv=it=>Y<=2025?ist(it,Y):null;
+    let rows=D.items.filter(it=>it.p===P&&it.c==="GESAMT"&&it.k).map(it=>{
+      const vals=docs.map(d=>vAny(it,d,Y)); const last=vals[vals.length-1], prev=vals.length>1?vals[vals.length-2]:null;
+      return {it,vals,last,prev,d:(last??0)-(prev??0),i:istv(it)};
+    }).filter(r=>r.vals.some(v=>v)||r.i);
+    if(q) rows=rows.filter(r=>(r.it.k+" "+r.it.b).toLowerCase().includes(q));
+    if(min) rows=rows.filter(r=>Math.abs(r.d)>=min||Math.max(...r.vals.map(v=>Math.abs(v||0)))>=min*10&&Math.abs(r.d)>=min);
+    const sv=r=> sortK==="d"?Math.abs(r.d): sortK==="k"?r.it.k: sortK==="i"?(r.i??-1e15): typeof sortK==="number"?(r.vals[sortK]??-1e15):0;
+    rows.sort((a,b)=>{const x=sv(a),y=sv(b); return (x>y?1:x<y?-1:0)*sortDir;});
+    document.getElementById("vTitle").textContent=`${P}: Werte für ${Y} in den Haushalten ${docs[0]}–${docs[docs.length-1]}`;
+    document.getElementById("vCount").textContent=rows.length+" Konten";
+    vTbl.innerHTML=`<thead><tr><th class="l" data-s="k">Sachkonto</th>${docs.map((d,i)=>`<th data-s="${i}">HH ${d}<br><span class="muted small">${+d===Y?"Ansatz":+d-1===Y?"Ansatz Vj.":"Planung"}</span></th>`).join("")}${Y<=2025?`<th data-s="i">Ist ${Y}</th>`:""}<th data-s="d">Δ</th></tr></thead>
+      <tbody>${rows.slice(0,600).map(r=>{const k=key(r.it.p,r.it.c,r.it.k); return `<tr class="click ${k===selKey?"sel":""}" data-k="${k}"><td class="l"><span class="muted small">${r.it.k}</span> ${esc(r.it.b)}</td>${r.vals.map(v=>`<td>${teur(v)}</td>`).join("")}${Y<=2025?`<td><b>${teur(r.i)}</b></td>`:""}<td class="${r.d>0?"up":r.d<0?"down":""}">${sgn(r.d)}</td></tr>`}).join("")}</tbody>`;
+    vTbl.querySelectorAll("th").forEach(th=>th.onclick=()=>{const s=th.dataset.s; const sk=isNaN(+s)?s:+s; if(sortK===sk) sortDir*=-1; else {sortK=sk; sortDir=-1;} draw();});
+    vTbl.querySelectorAll("tr.click").forEach(tr=>tr.onclick=()=>{selKey=tr.dataset.k; vTbl.querySelectorAll("tr.sel").forEach(x=>x.classList.remove("sel")); tr.classList.add("sel"); detail(IDX[selKey]);});
+  };
+  const detail=it=>{ const box=document.getElementById("vDetail"); box.hidden=false; document.getElementById("vdTitle").textContent=`${it.k} ${it.b}`; drawFan("cVd",it);
+    const ex=(D.erl["2027"]||[]).filter(e=>e.k===it.k).slice(0,8);
+    document.getElementById("vdErl").innerHTML=ex.length?`<h3 style="margin-top:14px">Erläuterungen im Haushalt 2027</h3><div class="erl" style="margin-top:8px">${ex.map(e=>`<div><b>${esc(D.produkte[e.c]?.n||e.c)}</b>${esc(e.t)}</div>`).join("")}</div>`:"";
+    box.scrollIntoView({behavior:"smooth",block:"start"}); };
+  const vPlan=document.getElementById("vPlan"), vYear=document.getElementById("vYear"), vMin=document.getElementById("vMin"), vQ=document.getElementById("vQ"), vTbl=document.getElementById("vTbl");
+  [vPlan,vYear,vMin].forEach(x=>x.onchange=draw); vQ.oninput=draw; draw();
+}
+
+/* ============ Produkte ============ */
+function vProdukte(el){
+  const prods=Object.entries(D.produkte).filter(([c,p])=>p.e==="Produkt").map(([c,p])=>{const it=item("Teilergebnisplan",c,"Z26"); return {c,p,it,a27:v27(it),a26:it?g(it,"2027","A",2026):null};}).filter(x=>x.it);
+  const pbs=[...new Set(prods.map(x=>x.p.pb))].sort();
+  el.innerHTML=`<div class="view-head"><div><div class="eyebrow">Teilergebnispläne</div><h2>Produkte</h2>
+    <p>Ergebnis je ${gl("Produkt")} vor ${gl("Interne Leistungsverrechnung","internen Leistungsverrechnungen")} (Zeile 26). „Zuschuss“ ist der ${gl("Zuschussbedarf")}. Auswahl links, Details rechts.</p></div>
+    <div class="controls"><div class="ctl"><label for="pSort">Sortierung</label><select id="pSort"><option value="pb">nach Produktbereich</option><option value="d">größte Veränderung 2027</option><option value="v">größter Zuschussbedarf 2027</option></select></div></div></div>
+  <div class="grid" style="grid-template-columns:minmax(0,320px) minmax(0,1fr)" id="pGrid">
+    <div class="prod-list" id="pList"></div>
+    <div class="grid" id="pDet" style="align-content:start"></div>
+  </div>`;
+  if(matchMedia("(max-width:860px)").matches) document.getElementById("pGrid").style.gridTemplateColumns="minmax(0,1fr)";
+  let sel=store("hm-prod")||"V125411";
+  const list=()=>{ const s=document.getElementById("pSort").value; let html="";
+    const btn=x=>`<button type="button" data-c="${x.c}" aria-pressed="${x.c===sel}"><span class="nm">${esc(x.p.n)}<br><span class="muted small">${x.c.slice(1)}</span></span><span class="vl">${(x.a27??0)<0?"Zuschuss":"Überschuss"} ${teur(Math.abs(x.a27??0))} T€<br><span class="${(x.a27-x.a26)>=0?"up":"down"}">${sgn((x.a27??0)-(x.a26??0))}</span></span></button>`;
+    if(s==="pb") pbs.forEach(pb=>{ const xs=prods.filter(x=>x.p.pb===pb); html+=`<div class="pb">${pb.slice(1)} ${esc(xs[0].p.pbn)}</div>`+xs.map(btn).join(""); });
+    else html=[...prods].sort((a,b)=> s==="d"? Math.abs((b.a27??0)-(b.a26??0))-Math.abs((a.a27??0)-(a.a26??0)) : (a.a27??0)-(b.a27??0)).map(btn).join("");
+    const L=document.getElementById("pList"); L.innerHTML=html;
+    L.querySelectorAll("button").forEach(b=>b.onclick=()=>{sel=b.dataset.c; store("hm-prod",sel); L.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.c===sel)); det();});
+  };
+  const det=()=>{
+    killCharts();
+    const p=D.produkte[sel], inf=D.pinfo[sel]||{}, it=item("Teilergebnisplan",sel,"Z26");
+    const accts=D.items.filter(x=>x.p==="Teilergebnisplan"&&x.c===sel&&x.k).filter(x=>[2025,2026,2027,2028].some(y=>cur(x,y)));
+    const erl=(D.erl["2027"]||[]).filter(e=>e.c===sel);
+    document.getElementById("pDet").innerHTML=`
+      <section class="panel"><header><div><div class="eyebrow">${sel.slice(1)} · ${esc(p.pbn)}</div><h3 style="font-size:1.2rem">${esc(p.n)}</h3></div></header>
+        <dl class="info-dl">${inf.stellen!=null?`<dt>Stellenanteile</dt><dd>${nf2.format(inf.stellen)}</dd>`:""}
+        <dt>Ergebnis 2027</dt><dd>${saldoW(v27(it),"Zuschussbedarf","Überschuss")} (Ansatz 2026: ${saldoW(g(it,"2027","A",2026),"Zuschussbedarf","Überschuss")}, Ist 2025: ${saldoW(g(it,"2027","E",2025),"Zuschussbedarf","Überschuss")})</dd></dl>
+        ${inf.besch?`<p class="small muted" style="margin:10px 0 0;max-width:90ch">${esc(inf.besch)}</p>`:""}</section>
+      <section class="panel"><header><div><h3>Ergebnis vor interner Leistungsverrechnung</h3><p>Ist und alle Haushaltsversionen</p></div></header>${fanLegend()}<div class="chart short"><canvas id="cProd"></canvas></div></section>
+      <section class="panel"><header><div><h3>Sachkonten</h3><p>in T€ · Δ = Ansatz 2027 gegenüber Ansatz 2026</p></div></header>
+        <div class="tbl-wrap" style="max-height:420px"><table><thead><tr><th class="l">Konto</th><th>Ist 2023</th><th>Ist 2024</th><th>Ist 2025</th><th>Ans. 2026</th><th>Ans. 2027</th><th>Δ</th><th>Plan 2028</th><th>Plan 2030</th></tr></thead>
+        <tbody>${accts.map(x=>{const a=v27(x)??0,b=g(x,"2027","A",2026)??0; return `<tr><td class="l"><span class="muted small">${x.k}</span> ${esc(x.b)}</td><td>${teur(ist(x,2023))}</td><td>${teur(ist(x,2024))}</td><td>${teur(ist(x,2025))}</td><td>${teur(b)}</td><td><b>${teur(a)}</b></td><td class="${(x.k[0]==="4"?a-b:b-a)>0?"up":(a-b)?"down":""}">${sgn(a-b)}</td><td>${teur(g(x,"2027","P",2028))}</td><td>${teur(g(x,"2027","P",2030))}</td></tr>`}).join("")}</tbody></table></div>
+        <p class="note">Blau = Wirkung verbessert das Ergebnis (mehr Ertrag oder weniger Aufwand), rot = verschlechtert.</p></section>
+      ${erl.length?`<section class="panel"><header><div><h3>Erläuterungen im Haushalt 2027</h3></div></header><div class="erl">${erl.map(e=>`<div><b>${e.k} ${esc(e.kb)}</b>${esc(e.t)}</div>`).join("")}</div></section>`:""}`;
+    drawFan("cProd",it);
+  };
+  document.getElementById("pSort").onchange=list; list(); det();
+}
+
+/* ============ Investitionen ============ */
+function vInvest(el){
+  const rows=D.inv.map(m=>{
+    const a=m.v["2027"]?.aus||{}, e=m.v["2027"]?.ein||{}, p26=m.v["2026"]?.aus||{};
+    return {m,a27:a.A2027||0,e27:e.A2027||0,a28:a.P2028||0,a29:a.P2029||0,a30:a.P2030||0,ges:a.Gesamt||0,p27:(m.v["2026"]?(p26.P2027??0):null),in27:!!m.v["2027"],in26:!!m.v["2026"]};
+  }).filter(r=>r.in27);
+  const tot=k=>rows.reduce((s,r)=>s+(r[k]||0),0);
+  el.innerHTML=`<div class="view-head"><div><div class="eyebrow">Investitionen 2027 · Teilfinanzpläne</div><h2>Was wird gebaut?</h2>
+    <p>Alle ${gl("Investition","Investitionen")} über 15.000 € aus dem Haushalt 2027: was sie kosten, wie viel ${gl("Fördermittel")} es dafür gibt und was sich gegenüber dem Haushalt 2026 geändert hat.</p></div></div>
+  <div class="kpis k4">
+    ${kpi("Auszahlungen 2027",mio1(tot("a27"))+" Mio. €","Einzelmaßnahmen > 15 T€")}
+    ${kpi("Einzahlungen 2027",mio1(tot("e27"))+" Mio. €","Zuwendungen/Fördermittel")}
+    ${kpi("Hochwasserschutz",mio1(rows.find(r=>r.m.nr==="I5521005")?.a27)+" Mio. €","8,5 Mio. € pro Jahr bis 2029")}
+    ${kpi("Auszahlungen 2028–2030",mio1(tot("a28")+tot("a29")+tot("a30"))+" Mio. €","laut Haushalt 2027")}
+  </div>
+  <div class="grid g2">
+    <section class="panel"><header><div><h3 id="invTitle">Größte Maßnahmen 2027</h3><p>Auszahlungen und Fördermittel 2027 in Mio. €</p></div></header>
+      <div class="legend"><span><i class="sq" style="background:${css("--s1")}"></i>Auszahlungen</span><span><i class="sq" style="background:${css("--s3")}"></i>Einzahlungen (Förderung)</span></div>
+      <div class="chart tall"><canvas id="cInv"></canvas></div></section>
+    <section class="panel xp"><header><div><h3>Investitionstätigkeit je Haushalt</h3><p>Auszahlungen aus Investitionstätigkeit (Gesamtfinanzplan), Ist und Planungen</p></div></header>
+      ${fanLegend()}<div class="chart tall"><canvas id="cInvFan"></canvas></div></section>
+  </div>
+  <section class="panel"><header><div><h3>Maßnahmenliste</h3><p>in T€ · Status vergleicht den Ansatz 2027 mit der Planung für 2027 im Haushalt 2026</p></div>
+    <div class="ctl"><label for="iQ">Suche</label><input id="iQ" type="search" placeholder="Maßnahme oder Nummer"></div></header>
+    <div class="tbl-wrap"><table id="iTbl"></table></div></section>`;
+  yUnit="mio";
+  const top=[...rows].sort((a,b)=>b.a27-a.a27).slice(0,12);
+  if(top.length>1){ const sh=top[0].a27/tot("a27"); document.getElementById("invTitle").textContent=`${top[0].m.b.replace(/\s+/g," ")} ist die größte Maßnahme 2027: ${mioA(top[0].a27)}, ${nf0.format(sh*100)} % aller Investitionen`; }
+  mk("cInv",{type:"bar",data:{labels:top.map(r=>r.m.b.length>34?r.m.b.slice(0,33)+"…":r.m.b),datasets:[
+    {label:"Auszahlungen",data:top.map(r=>r.a27),backgroundColor:css("--s1"),borderRadius:3,barPercentage:.8,categoryPercentage:.8},
+    {label:"Einzahlungen",data:top.map(r=>r.e27),backgroundColor:css("--s3"),borderRadius:3,barPercentage:.8,categoryPercentage:.8}]},
+    options:baseOpts({indexAxis:"y",interaction:{mode:"index",axis:"y",intersect:false},scales:{x:{grid:{color:css("--line")},ticks:{color:css("--ink-3"),callback:mioTick}},y:{grid:{display:false},ticks:{color:css("--ink-2"),font:{size:11}}}}})});
+  drawFan("cInvFan",item("Finanzplan","GESAMT","Z30")||item("Finanzplan","GESAMT","Z31"));
+  const status=r=>{ if(!r.in26||r.p27==null) return ["info","neu für 2027"]; const d=r.a27-r.p27; if(Math.abs(d)<1000) return ["","wie geplant"]; return d>0?["warn","erhöht "+sgn(d)]:["good","gesenkt "+sgn(d)]; };
+  const draw=()=>{ const q=document.getElementById("iQ").value.toLowerCase();
+    const rs=rows.filter(r=>(r.m.nr+" "+r.m.b).toLowerCase().includes(q)).sort((a,b)=>b.a27-a.a27);
+    document.getElementById("iTbl").innerHTML=`<thead><tr><th class="l">Maßnahme</th><th class="l" style="min-width:120px">Produkt</th><th>Ausz. 2027</th><th>Einz. 2027</th><th>Förderquote</th><th>2028</th><th>2029</th><th>2030</th><th>Gesamtkosten</th><th class="l" style="min-width:150px">Status</th></tr></thead><tbody>${rs.map(r=>{const [c,t]=status(r);return `<tr><td class="l"><span class="muted small">${r.m.nr}</span> ${esc(r.m.b)}</td><td class="l small">${esc(D.produkte[r.m.c]?.n||r.m.c)}</td><td><b>${teur(r.a27)}</b></td><td>${teur(r.e27)}</td><td>${r.a27?nf0.format(Math.min(999,r.e27/r.a27*100))+" %":"–"}</td><td>${teur(r.a28)}</td><td>${teur(r.a29)}</td><td>${teur(r.a30)}</td><td>${teur(r.ges)}</td><td class="l"><span class="chip ${c}">${t}</span></td></tr>`}).join("")}</tbody>`; };
+  document.getElementById("iQ").oninput=draw; draw();
+}
+
+/* ============ Maßnahmen 2027–2029 ============ */
+const MASS_FINDINGS = [
+  ["info","Hochwasserschutz ist 60 % des Programms","25,9 Mio. € von 42,9 Mio. € Auszahlungen 2027–2029 entfallen auf den Hochwasserschutz (8,5 Mio. € pro Jahr, Gesamtkosten 39 Mio. €). Er ist voll gefördert; 2027 kommen 0,30 Mio. € ohne Förderung dazu. Gegenüber dem Haushalt 2026 hat sich der Plan kaum verändert, er ist nur um das Jahr 2029 verlängert."],
+  ["warn","Grunderwerb/Umlegung: 2,05 Mio. € in 2027","Neu in dieser Höhe und ohne Förderung. Der Haushalt 2024 hatte nur 45.000 € pro Jahr vorgesehen; in den Haushalten 2025/2026 war die Maßnahme nicht einzeln ausgewiesen. 2026 stehen bereits 0,55 Mio. € im Plan."],
+  ["warn","Mehr Mittel für Feuerwehrfahrzeuge","Für 2027 sind 1,31 Mio. € eingeplant (davon 0,66 Mio. € Förderung), ab 2028 dauerhaft 0,60 Mio. € pro Jahr. Für 2027 sah der Haushalt 2024 noch 0,48 Mio. € vor, der Haushalt 2025 0,51 Mio. € und der Haushalt 2026 1,01 Mio. €."],
+  ["warn","Restmittel werden neu veranschlagt","Mehrere Maßnahmen bekommen 2027 zusätzlich Geld, obwohl sie schon 2025/2026 finanziert waren: Gemeinschaftsgrundschule +0,60 Mio. € (gefördert), Gehweg Michelsbergstraße +0,60 Mio. € (Förderung 0,45 Mio. € erst 2028), Erweiterungsbau Gymnasium 0,39 Mio. € (2025 waren 1,29 Mio. € geplant, Ist 2025: 0,07 Mio. €), Schlepper erneut 0,25 Mio. €."],
+  ["info","Flut-Wiederaufbau läuft bis 2029","6,2 Mio. € in 2027–2029, davon Wiederaufbau Löschgruppe Bad Münstereifel 3,6 Mio. € (2028/2029) und Archiv 1,3 Mio. € (2027). Für das Gerätehaus plante der Haushalt 2024 noch 12,3 Mio. € insgesamt."],
+  ["good","Neue Landesmittel: NRW-Infrastrukturgesetz","1,61 Mio. € pro Jahr 2027–2030 (zusammen 6,4 Mio. €) als investive Einzahlung, bisher keiner Maßnahme zugeordnet. Mit ihr ist der Saldo aus Investitionstätigkeit ab 2027 positiv (+1,4 / +3,2 / +4,0 / +4,1 Mio. €)."],
+  ["warn","Für 2030 sind 1,16 Mio. € eingeplant","2030 stehen 1,16 Mio. € Auszahlungen im Plan, alles laufende Beschaffungen. Neue Projekte (Schulen, Straßen, Gebäude) für die Zeit nach dem Hochwasserschutz sind noch nicht veranschlagt."],
+  ["info","Gestrichen gegenüber dem Haushalt 2026","Knickschlepper (0,14 Mio. € in 2028), Mulch-/Schneidegerät (0,10 Mio. € in 2027) und eine kleine Ausstattungsposition im Gebäudemanagement (3.000 €)."]
+];
+const STATUS_CHIP = {"neu":"info","mehr Mittel":"warn","weniger Mittel":"good","zeitlich verschoben":"warn","unverändert":"","im HH 2026 nicht ausgewiesen":"info","laufend":"",
+  "höher":"good","niedriger":"warn","gestrichen":"crit","ohne Wirkung":""};
+function vMass(el){
+  const M=D.mass; if(!M){ el.innerHTML='<div class="loading">Keine Maßnahmendaten vorhanden.</div>'; return; }
+  const tab=store("hm-mass-tab")||"inv";
+  el.innerHTML=`<div class="view-head"><div><div class="eyebrow">Investitionsprogramm 2027–2030 · HSK</div><h2>Maßnahmen 2027 bis 2029</h2>
+    <p>Alle Investitionsmaßnahmen und Konsolidierungsmaßnahmen des Haushaltsentwurfs 2027 mit Kosten je Jahr. Dazu der Vergleich mit dem, was die Haushalte 2024 bis 2026 für dieselben Jahre vorgesehen hatten.</p></div>
+    <div class="seg" role="group" aria-label="Bereich"><button type="button" data-t="inv" aria-pressed="${tab==="inv"}">Investitionen</button><button type="button" data-t="hsk" aria-pressed="${tab==="hsk"}">Konsolidierung (HSK)</button></div></div>
+    <div id="massBody" style="display:flex;flex-direction:column;gap:20px"></div>`;
+  el.querySelectorAll(".seg button").forEach(b=>b.onclick=()=>{ store("hm-mass-tab",b.dataset.t); nav(); });
+  const body=document.getElementById("massBody");
+  if(tab==="hsk") massHSK(body,M); else massInv(body,M);
+}
+function massInv(body,M){
+  const rows=M.massnahmen, S=SER();
+  const fz=item("Finanzplan","GESAMT","Z30"), fe=item("Finanzplan","GESAMT","Z23");
+  const sumY=(it,d,ys)=>ys.reduce((s,y)=>s+(vAny(it,d,y)||0),0);
+  const a3=sumY(fz,"2027",[2027,2028,2029]), a3old=sumY(fz,"2026",[2027,2028,2029]), e3=sumY(fe,"2027",[2027,2028,2029]);
+  const proj=rows.filter(r=>r.art!=="Einzahlung"&&r.art!=="in Pauschale enthalten");
+  const hw=proj.filter(r=>r.thema==="Hochwasserschutz").reduce((s,r)=>s+r.summe3,0);
+  body.innerHTML=`<div class="kpis k4">
+    ${kpi("Auszahlungen 2027–2029",mio1(a3)+" Mio. €",`2027: ${mio1(vAny(fz,"2027",2027))} · 2028: ${mio1(vAny(fz,"2027",2028))} · 2029: ${mio1(vAny(fz,"2027",2029))}`)}
+    ${kpi("davon Hochwasserschutz",mio1(hw)+" Mio. €",nf0.format(hw/a3*100)+" % des Programms")}
+    ${kpi("Einzahlungen 2027–2029",mio1(e3)+" Mio. €","Förderung, Pauschalen, Landesmittel")}
+    ${kpi("Mehr als im HH 2026",sgn(a3-a3old,mio1)+" Mio. €",`HH 2026 plante für 2027–2029 ${mio1(a3old)} Mio. €`)}
+  </div>
+  <div class="grid g2">
+    <section class="panel"><header><div><h3>Wofür das Geld 2027–2029 ausgegeben wird</h3><p>Summe der Auszahlungen und zugeordneten Einzahlungen je Themenfeld, Mio. €</p></div><button class="tablebtn" id="thTblBtn" type="button">Tabelle</button></header>
+      <div class="legend"><span><i class="sq" style="background:${S[0]}"></i>Auszahlungen</span><span><i class="sq" style="background:${S[2]}"></i>Einzahlungen (Förderung)</span></div>
+      <div class="chart tall" id="thChart"><canvas id="cThema"></canvas></div><div id="thTbl" hidden></div></section>
+    <section class="panel"><header><div><h3>Plan für dasselbe Jahr, je Haushalt</h3><p>Auszahlungen aus Investitionstätigkeit (Finanzplan Zeile 30), Mio. €. Jeder Balken ist ein Haushalt.</p></div></header>
+      <div class="legend">${["2024","2025","2026","2027"].map(d=>`<span><i class="sq" style="background:${S[DOCS.indexOf(d)]}"></i>Haushalt ${d}</span>`).join("")}</div>
+      <div class="chart tall"><canvas id="cPlanJahr"></canvas></div></section>
+  </div>
+  <section class="panel"><header><div><h3>Was sich gegenüber den Vorjahren verändert hat</h3><p>Die wichtigsten Punkte, geprüft an den Maßnahmenblättern der Haushalte 2023–2027</p></div></header>
+    <div class="findings">${MASS_FINDINGS.map(([c,t,x])=>`<div class="finding"><span><span class="chip ${c}">${CHIP[c]}</span></span><div><h3>${t}</h3><p>${x}</p></div><span></span></div>`).join("")}</div></section>
+  <section class="panel"><header><div><h3>Alle Maßnahmen</h3><p>in T€ · Zeile anklicken für den Verlauf über alle Haushalte · Status vergleicht die Auszahlungen 2026–2029 mit dem Haushalt 2026</p></div>
+    <div class="controls">
+      <div class="ctl"><label for="mArt">Art</label><select id="mArt"><option value="proj">Projekte</option><option value="paus">Laufende Beschaffungen</option><option value="ein">Einzahlungen ohne Maßnahme</option><option value="detail">Kleinbeschaffungen (in Sammelposition)</option><option value="all">Alles im Programm</option></select></div>
+      <div class="ctl"><label for="mSt">Status</label><select id="mSt"><option value="">alle</option><option value="chg">nur Veränderungen</option>${["neu","mehr Mittel","weniger Mittel","zeitlich verschoben","im HH 2026 nicht ausgewiesen","unverändert"].map(s=>`<option>${s}</option>`).join("")}</select></div>
+      <div class="ctl"><label for="mTh">Themenfeld</label><select id="mTh"><option value="">alle</option>${[...new Set(rows.map(r=>r.thema))].sort().map(t=>`<option>${esc(t)}</option>`).join("")}</select></div>
+      <div class="ctl"><label for="mQ">Suche</label><input id="mQ" type="search" placeholder="Name oder Nummer"></div>
+    </div></header>
+    <div class="tbl-wrap"><table id="mTbl"></table></div>
+    <p class="note" id="mSum"></p>
+    <p class="note">Quelle: Investitionsprogramm 2027–2030 (HH 2027, S. 99–102) und Maßnahmenblätter „B. Planung einzelner Investitionsmaßnahmen“. Die Summenzeile des Programms liegt je Jahr 18.400 € über den gedruckten Einzelzeilen. Kleinbeschaffungen stecken in der Sammelposition „diverse Vermögen >< 800 €“ und dürfen nicht dazugezählt werden.</p></section>
+  <section class="panel" id="mDet" hidden></section>
+  <section class="panel"><header><div><h3>Nicht mehr enthalten</h3><p>Im Haushalt 2026 ab 2027 eingeplant, im Haushalt 2027 gestrichen (T€, Plan lt. HH 2026)</p></div></header>
+    <div class="tbl-wrap"><table><thead><tr><th class="l">Maßnahme</th><th class="l" style="min-width:140px">Produkt</th><th>2027</th><th>2028</th><th>2029</th></tr></thead><tbody>${M.entfallen.map(e=>`<tr><td class="l"><span class="muted small">${e.nr}</span> ${esc(e.name)}</td><td class="l small">${esc(e.produkt)}</td><td>${teur(e.plan26[1])}</td><td>${teur(e.plan26[2])}</td><td>${teur(e.plan26[3])}</td></tr>`).join("")}</tbody></table></div></section>`;
+  yUnit="mio";
+  // Themenfelder
+  const th={}; proj.forEach(r=>{ const t=th[r.thema]||(th[r.thema]={a:0,e:0}); t.a+=r.summe3; t.e+=r.esumme3; });
+  const tl=Object.entries(th).sort((a,b)=>b[1].a-a[1].a);
+  mk("cThema",{type:"bar",data:{labels:tl.map(x=>x[0]),datasets:[
+    {label:"Auszahlungen",data:tl.map(x=>x[1].a),backgroundColor:S[0],borderRadius:4,barPercentage:.8,categoryPercentage:.8},
+    {label:"Einzahlungen",data:tl.map(x=>x[1].e),backgroundColor:S[2],borderRadius:4,barPercentage:.8,categoryPercentage:.8}]},
+    options:baseOpts({indexAxis:"y",interaction:{mode:"index",axis:"y",intersect:false},scales:{x:{grid:{color:css("--line")},ticks:{color:css("--ink-3"),callback:mioTick}},y:{grid:{display:false},ticks:{color:css("--ink-2"),font:{size:11}}}}})});
+  document.getElementById("thTbl").innerHTML=`<div class="tbl-wrap"><table><thead><tr><th class="l">Themenfeld</th><th>Auszahlungen</th><th>Einzahlungen</th><th>Eigenanteil</th></tr></thead><tbody>${tl.map(([t,v])=>`<tr><td class="l">${esc(t)}</td><td>${mio(v.a)}</td><td>${mio(v.e)}</td><td>${mio(v.a-v.e)}</td></tr>`).join("")}</tbody></table></div>`;
+  document.getElementById("thTblBtn").onclick=()=>{ const t=document.getElementById("thTbl"), c=document.getElementById("thChart"); t.hidden=!t.hidden; c.hidden=!t.hidden; };
+  // Plan je Jahr und Haushalt
+  const ys=[2027,2028,2029,2030];
+  mk("cPlanJahr",{type:"bar",data:{labels:ys.map(String),datasets:["2024","2025","2026","2027"].map(d=>({label:"Haushalt "+d,data:ys.map(y=>vAny(fz,d,y)),backgroundColor:S[DOCS.indexOf(d)],borderRadius:4,barPercentage:.85,categoryPercentage:.8}))},options:baseOpts()});
+  // Tabelle
+  const draw=()=>{
+    const art=document.getElementById("mArt").value, st=document.getElementById("mSt").value, t=document.getElementById("mTh").value, q=document.getElementById("mQ").value.toLowerCase();
+    const okArt=r=> art==="all"? r.art!=="in Pauschale enthalten" : art==="proj"? r.art==="Projekt" : art==="paus"? r.art==="Pauschale/Ausstattung" : art==="ein"? r.art==="Einzahlung" : r.art==="in Pauschale enthalten";
+    const rs=rows.filter(r=>okArt(r)&&(!st||(st==="chg"?!["unverändert","laufend"].includes(r.status):r.status===st))&&(!t||r.thema===t)&&(r.nr+" "+r.name).toLowerCase().includes(q))
+      .sort((a,b)=>(b.summe3-a.summe3)||(b.esumme3-a.esumme3));
+    const tot=k=>rs.reduce((s,r)=>s+(k(r)||0),0);
+    document.getElementById("mTbl").innerHTML=`<thead><tr><th class="l">Maßnahme</th><th class="l" style="min-width:130px">Themenfeld</th><th>2027</th><th>2028</th><th>2029</th><th>2030</th><th>Summe 27–29</th><th>Förderung 27–29</th><th>Eigenanteil</th><th>ggü. HH 2026</th><th class="l" style="min-width:150px">Status</th><th>Seite</th></tr></thead>
+      <tbody>${rs.map(r=>`<tr class="click" data-nr="${esc(r.nr+"|"+r.name)}"><td class="l"><span class="muted small">${esc(r.nr)}</span> ${esc(r.name)}</td><td class="l small">${esc(r.thema)}</td>${r.A.map(v=>`<td>${teur(v)}</td>`).join("")}<td><b>${teur(r.summe3)}</b></td><td>${teur(r.esumme3)}</td><td>${teur(r.summe3-r.esumme3)}</td><td class="${r.delta_win>0?"down":r.delta_win<0?"up":""}">${r.delta_win==null?"–":sgn(r.delta_win)}</td><td class="l"><span class="chip ${STATUS_CHIP[r.status]??""}">${esc(r.status)}</span></td><td class="muted">${r.seite_prog||r.seite_b||""}</td></tr>`).join("")}
+      <tr><td class="l"><b>Summe (${rs.length})</b></td><td></td>${[0,1,2,3].map(i=>`<td><b>${teur(tot(r=>r.A[i]))}</b></td>`).join("")}<td><b>${teur(tot(r=>r.summe3))}</b></td><td><b>${teur(tot(r=>r.esumme3))}</b></td><td><b>${teur(tot(r=>r.summe3-r.esumme3))}</b></td><td><b>${sgn(tot(r=>r.delta_win))}</b></td><td></td><td></td></tr></tbody>`;
+    document.querySelectorAll("#mTbl tr.click").forEach(tr=>tr.onclick=()=>{ document.querySelectorAll("#mTbl tr.sel").forEach(x=>x.classList.remove("sel")); tr.classList.add("sel"); massDetail(rows.find(r=>r.nr+"|"+r.name===tr.dataset.nr)); });
+  };
+  ["mArt","mSt","mTh"].forEach(id=>document.getElementById(id).onchange=draw); document.getElementById("mQ").oninput=draw; draw();
+}
+function massDetail(r){
+  const el=document.getElementById("mDet"); if(!r) return; el.hidden=false;
+  const S=SER(), ys=[2023,2024,2025,2026,2027,2028,2029,2030], hs=Object.keys(r.hist);
+  const txt=[];
+  const a27=r.a2027_je_hh||{};
+  const hh=Object.entries(a27).filter(([d,v])=>d!=="Haushalt_2027");
+  if(hh.length) txt.push("Für 2027 vorgesehen: "+hh.map(([d,v])=>`${d.replace("Haushalt_","HH ")}: ${v==null?"nichts":eur(v)}`).join(" · ")+` · HH 2027: ${eur(r.A[0])}.`);
+  if(r.ist2025!=null) txt.push(`Ist 2025: ${eur(r.ist2025)}.`);
+  if(r.ansatz2026) txt.push(`Ansatz 2026: ${eur(r.ansatz2026)}.`);
+  if(r.erstmals) txt.push(`Erstmals im ${r.erstmals.replace("Haushalt_","Haushalt ")}.`);
+  el.innerHTML=`<header><div><h3>${esc(r.nr)} · ${esc(r.name)}</h3><p>${esc(r.produkt||r.prod_prog||"")} · ${esc(r.thema)} · Status: ${esc(r.status)}</p></div><button class="tablebtn" type="button" id="mDetX">Schließen</button></header>
+    ${hs.length?`<div class="legend">${hs.map(d=>`<span><i class="sq" style="background:${S[DOCS.indexOf(d.slice(-4))]}"></i>${d.replace("_"," ")}</span>`).join("")}</div><div class="chart short"><canvas id="cMDet"></canvas></div>`:`<p class="muted small">Für diese Position gibt es kein Maßnahmenblatt im Teil B; Werte stammen aus dem Investitionsprogramm.</p>`}
+    <p class="note">${txt.map(esc).join(" ")} Balken = geplante Auszahlungen je Jahr laut jeweiligem Haushalt.</p>`;
+  document.getElementById("mDetX").onclick=()=>{ el.hidden=true; document.querySelectorAll("#mTbl tr.sel").forEach(x=>x.classList.remove("sel")); };
+  if(hs.length){ yUnit="eur";
+    mk("cMDet",{type:"bar",data:{labels:ys.map(String),datasets:hs.map(d=>({label:d.replace("_"," "),data:ys.map(y=>r.hist[d].A[y]??null),backgroundColor:S[DOCS.indexOf(d.slice(-4))],borderRadius:3,barPercentage:.9,categoryPercentage:.85}))},
+      options:baseOpts({scales:{x:{grid:{display:false},ticks:{color:css("--ink-2")}},y:{grid:{color:css("--line")},border:{display:false},ticks:{color:css("--ink-3"),callback:v=>nf0.format(v/1e3)+" T€"}}}})}); }
+  el.scrollIntoView({behavior:"smooth",block:"nearest"});
+}
+function massHSK(body,M){
+  const H=M.hsk, S=SER();
+  const s=(h,k)=>h[k].reduce((a,b)=>a+b,0);
+  const t27=H.reduce((a,h)=>a+s(h,"w27"),0), t26=H.reduce((a,h)=>a+s(h,"w26"),0), t25=H.reduce((a,h)=>a+s(h,"w25"),0);
+  const chg=H.filter(h=>Math.abs(s(h,"w27")-s(h,"w26"))>=5000).sort((a,b)=>(s(b,"w27")-s(b,"w26"))-(s(a,"w27")-s(a,"w26")));
+  body.innerHTML=`<div class="kpis k4">
+    ${kpi("Konsolidierung 2027–2029",mio1(t27)+" Mio. €","Ergebnisverbesserung lt. HSK 2027")}
+    ${kpi("lt. HSK 2026",mio1(t26)+" Mio. €",`Veränderung ${sgn(t27-t26,mio1)} Mio. €`)}
+    ${kpi("lt. HSK 2025",mio1(t25)+" Mio. €","gleiche Jahre 2027–2029")}
+    ${kpi("Maßnahmen",H.filter(h=>s(h,"w27")!==0).length+" wirksam",H.filter(h=>h.status==="gestrichen").length+" gestrichen, "+H.filter(h=>["höher","niedriger"].includes(h.status)).length+" geändert")}
+  </div>
+  <section class="panel"><header><div><h3>Veränderung je Maßnahme gegenüber dem HSK 2026</h3><p>Summe 2027–2029, Mio. €. Blau = mehr Konsolidierung eingeplant, rot = weniger.</p></div></header>
+    <div class="chart" style="height:${Math.max(220,chg.length*30+40)}px"><canvas id="cHskChg"></canvas></div>
+    <p class="note">Der Zuwachs kommt vor allem aus zwei Annahmen: höhere Gewerbesteuer-Hebesätze (540 v.H. ab 2028, 560 v.H. ab 2033) und deutlich weniger Flüchtlingsaufwand. Beide hängen nicht allein von der Stadt ab.</p></section>
+  <section class="panel"><header><div><h3>Alle Konsolidierungsmaßnahmen</h3><p>Ergebnisverbesserung in T€ (positiv = mehr Ertrag oder weniger Aufwand) · Zeile anklicken für die Beschreibung</p></div></header>
+    <div class="tbl-wrap"><table id="hTbl"><thead><tr><th class="l">Maßnahme</th><th class="l" style="min-width:110px">Typ</th><th>2027</th><th>2028</th><th>2029</th><th>Summe</th><th>HSK 2026</th><th>Veränderung</th><th>HSK 2025</th><th class="l" style="min-width:110px">Status</th></tr></thead>
+    <tbody>${[...H].sort((a,b)=>s(b,"w27")-s(a,"w27")).map(h=>{const d=s(h,"w27")-s(h,"w26");return `<tr class="click" data-nr="${h.nr}"><td class="l"><span class="muted small">${h.nr}</span> ${esc(h.name)}<div class="muted small">${esc(h.produkt)} · ${esc(h.art)}</div></td><td class="l small">${esc(h.typ)}</td>${h.w27.map(v=>`<td>${teur(v)}</td>`).join("")}<td><b>${teur(s(h,"w27"))}</b></td><td>${teur(s(h,"w26"))}</td><td class="${d>0?"up":d<0?"down":""}">${sgn(d)}</td><td>${teur(s(h,"w25"))}</td><td class="l"><span class="chip ${STATUS_CHIP[h.status]??""}">${esc(h.status)}</span></td></tr><tr hidden data-d="${h.nr}"><td class="l small" colspan="10" style="white-space:normal">${esc(h.beschreibung||"Keine Beschreibung im HSK.")}</td></tr>`}).join("")}
+    <tr><td class="l"><b>Summe</b></td><td></td>${[0,1,2].map(i=>`<td><b>${teur(H.reduce((a,h)=>a+h.w27[i],0))}</b></td>`).join("")}<td><b>${teur(t27)}</b></td><td><b>${teur(t26)}</b></td><td><b>${sgn(t27-t26)}</b></td><td><b>${teur(t25)}</b></td><td></td></tr></tbody></table></div>
+    <p class="note">Quelle: Maßnahmenlisten der HSK-Fortschreibungen in den Haushalten 2025, 2026 und 2027. „Höher“ heißt: die Maßnahme soll mehr zur Konsolidierung beitragen als im HSK 2026 angenommen.</p></section>`;
+  yUnit="mio";
+  mk("cHskChg",{type:"bar",data:{labels:chg.map(h=>h.nr+" "+(h.name.length>32?h.name.slice(0,31)+"…":h.name)),datasets:[{label:"Veränderung ggü. HSK 2026",data:chg.map(h=>s(h,"w27")-s(h,"w26")),backgroundColor:chg.map(h=>s(h,"w27")-s(h,"w26")>=0?css("--pos"):css("--neg")),borderRadius:4,barPercentage:.75}]},
+    options:baseOpts({indexAxis:"y",interaction:{mode:"index",axis:"y",intersect:false},plugins:{legend:{display:false},tooltip:{backgroundColor:css("--surface"),titleColor:css("--ink"),bodyColor:css("--ink-2"),borderColor:css("--line-strong"),borderWidth:1,callbacks:{label:c=>" "+sgn(c.raw,mio)}}},scales:{x:{grid:{color:css("--line")},ticks:{color:css("--ink-3"),callback:mioTick}},y:{grid:{display:false},ticks:{color:css("--ink-2"),font:{size:11}}}}})});
+  document.querySelectorAll("#hTbl tr.click").forEach(tr=>tr.onclick=()=>{ const d=document.querySelector(`#hTbl tr[data-d="${tr.dataset.nr}"]`); d.hidden=!d.hidden; tr.classList.toggle("sel",!d.hidden); });
+}
+
+/* ============ Personal je Produkt ============ */
+const PERS_FINDINGS = [
+  ["warn","Der Plan 2027 liegt 2,7 Mio. € über dem letzten Ist","Ansatz 2027: 10,75 Mio. € gegenüber 8,06 Mio. € im Ist 2025 (+33 %). Ein Teil davon ist Buchungstechnik: Im Ist wurden Pensions- und Beihilferückstellungen für Aktive in Anspruch genommen. Ohne diese Rückstellungsbuchungen steigt der laufende Personalaufwand von 8,93 auf 10,40 Mio. € (+16 %)."],
+  ["info","Bisher wurde deutlich weniger ausgegeben als geplant","Ohne Rückstellungen lag das Ist 2022 bis 2025 bei 76 bis 89 % des Ansatzes, zusammen 6,4 Mio. € unter Plan. Grund sind unbesetzte Stellen. Laut HSK-Maßnahme M01 ist der Ansatz deshalb schon pauschal gekürzt (2027: 1,09 Mio. €). Trotz dieser Kürzung blieb das Ist 2024 und 2025 bei 87 bis 89 % des Ansatzes."],
+  ["warn","Innere Verwaltung: gut die Hälfte des Personalaufwands","Der Produktbereich Innere Verwaltung wächst ohne Rückstellungen von 3,46 Mio. € (Ist 2021) über 4,58 Mio. € (Ist 2025) auf 5,36 Mio. € (Plan 2027). Das sind 52 % des Personalaufwands. Größter Posten ist der Bauhof mit 1,62 Mio. € und 25,4 Stellen."],
+  ["warn","Gebäudemanagement: 1,09 Mio. € statt 0,41 Mio. €","Grundstücks- und Gebäudemanagement: 0,41 Mio. € im Ist 2025 (ohne Rückstellungen), 1,09 Mio. € im Plan 2027. Der Haushalt 2025 rechnete für 2027 noch mit 0,47 Mio. €; der Sprung kam mit dem Haushalt 2026. Ausgewiesen sind 13,5 bis 15,7 Stellen."],
+  ["info","Bauhof-Personal wird auf Fachprodukte verrechnet","Vom Bauhof-Personal werden 2027 1,29 Mio. € intern weiterberechnet: Straßen 0,52 Mio. €, Wirtschaftswege 0,18 Mio. €, Straßenreinigung/Winterdienst 0,16 Mio. €, Friedhöfe 0,10 Mio. €, Abfall 0,08 Mio. €. Im Ist 2025 ist keine Verrechnung gebucht. Mit dem Schalter „inkl. Bauhof-Verrechnung“ werden diese Kosten den Produkten zugerechnet."],
+  ["info","Kleinere Produkte mit starkem Zuwachs","Gegenüber dem Ist 2025 (ohne Rückstellungen): Räumliche Planung 0,16 → 0,31 Mio. €, Soziale Einrichtungen 0,21 → 0,33 Mio. €, Wasser und Wasserbau 0 → 0,11 Mio. €, Parkraumbewirtschaftung 0,03 → 0,13 Mio. €. Bei den Steuern und Abgaben steigt der Ansatz von 0,22 auf 0,31 Mio. €."],
+  ["good","Schulen mit weniger Personalaufwand","Die Schulträgeraufgaben sinken von 1,14 Mio. € (Ist 2025) auf 0,88 Mio. € (Plan 2027), vor allem bei der Hauptschule (−0,09 Mio. €) und den Grundschulen (−0,08 Mio. €)."],
+  ["crit","Versorgungsaufwand: Ist deutlich über dem Plan","Der Versorgungsaufwand (Zeile 12, nicht im Personalaufwand enthalten) lag im Ist 2024 bei 4,81 Mio. € und 2025 bei 3,34 Mio. €. Geplant sind 2027 nur 1,38 Mio. €. Die Differenz entsteht durch Rückstellungen für Versorgungsempfänger, die erst im Jahresabschluss gebucht werden (2024: 4,72 Mio. €). Solche Zuführungen sind im Ansatz 2027 nicht in dieser Höhe enthalten."],
+  ["info","Mehr Tarifbeschäftigte, weniger Beamte","Der Stellenplan wächst von 167,5 (2023) auf 169,7 Stellen (2027). Die Beamtenstellen sinken von 25,6 auf 19,4, die Tarifstellen steigen von 141,9 auf 150,4. Dazu kommen 7,03 befristete Wiederaufbaustellen mit KW-Vermerk 12/30, künftig als Poolstellen."]
+];
+const PERS_M = {z11:["Personalaufwand (Zeile 11)","Zeile 11"],kern:["ohne Rückstellungen","ohne Rückstellungen"],iv:["inkl. Bauhof-Verrechnung","inkl. Bauhof"]};
+function persVal(p,m){ return m==="kern"? p.z11.map((v,i)=>v-p.gr.rueck[i]) : m==="iv"? p.z11.map((v,i)=>v+p.iv[i]) : p.z11; }
+function vPers(el){
+  const P=D.pers; if(!P){ el.innerHTML='<div class="loading">Keine Personaldaten vorhanden.</div>'; return; }
+  const m=PERS_M[store("hm-pers-m")]?store("hm-pers-m"):"z11";
+  const J=P.jahre, i=y=>J.indexOf(y), S=SER(), T=P.summe;
+  const kernT=T.z11.map((v,k)=>v-T.gr.rueck[k]);
+  const yrsQ=[2022,2023,2024,2025];
+  const aK=yrsQ.reduce((s,y)=>s+T.ansatz_kern[y],0), iK=yrsQ.reduce((s,y)=>s+kernT[i(y)],0);
+  const ps=P.planstellen["2027"];
+  const lab=k=>[String(J[k]),P.art[k]==="Ist"?"Ist":(J[k]<=2027?"Ansatz":"Plan")];
+  el.innerHTML=`<div class="view-head"><div><div class="eyebrow">Teilergebnispläne · Stellenpläne · Ist 2021–2025, Plan bis 2030</div><h2>Personalaufwand je Produkt</h2>
+    <p>Auf welchen Produkten welche Personalkosten geplant sind und wie sie sich seit 2021 entwickelt haben. Ist-Werte aus den Jahresergebnissen, ab 2026 Haushalt 2027.</p></div>
+    <div class="seg" role="group" aria-label="Abgrenzung">${Object.entries(PERS_M).map(([k,[t,sh]])=>`<button type="button" data-m="${k}" aria-pressed="${k===m}" title="${t}">${sh}</button>`).join("")}</div></div>
+  <div class="kpis k4">
+    ${kpi("Personalaufwand 2027",mio1(T.z11[i(2027)])+" Mio. €",`Ansatz 2026: ${mio1(T.z11[i(2026)])} · Ist 2025: ${mio1(T.z11[i(2025)])}`)}
+    ${kpi("ohne Rückstellungen 2027",mio1(kernT[i(2027)])+" Mio. €",`Ist 2021: ${mio1(kernT[0])} · Ist 2025: ${mio1(kernT[i(2025)])}`)}
+    ${kpi("Ist in % des Ansatzes 2022–25",nf0.format(iK/aK*100)+" %",`ohne Rückstellungen · ${mio1(aK-iK)} Mio. € weniger ausgegeben`)}
+    ${kpi("Stellen 2027 (Stellenplan)",nf1.format(ps.gesamt),`Beamte ${nf1.format(ps.beamte)} · Tarif ${nf1.format(ps.tarif)}`)}
+  </div>
+  <div class="grid g2">
+    <section class="panel"><header><div><h3>Personalaufwand nach Kontengruppen</h3><p>Alle Produkte, Mio. €. Rückstellungen können negativ sein (Inanspruchnahme).</p></div></header>
+      <div class="legend">${P.gruppen.filter(g=>g[0]!=="versorgung").map((g,k)=>`<span><i class="sq" style="background:${S[k]}"></i>${esc(g[1])}</span>`).join("")}</div>
+      <div class="chart tall"><canvas id="cPGr"></canvas></div>
+      <p class="note">Versorgungsaufwand (Zeile 12) ist nicht enthalten: Ist 2024 ${mio1(T.z12[i(2024)])}, Ist 2025 ${mio1(T.z12[i(2025)])}, Plan 2027 ${mio1(T.z12[i(2027)])} Mio. €.</p></section>
+    <section class="panel"><header><div><h3>Nach Produktbereichen</h3><p>${esc(PERS_M[m][0])}, Mio. €</p></div></header>
+      <div class="legend" id="pPbLeg"></div>
+      <div class="chart tall"><canvas id="cPPb"></canvas></div>
+      <p class="note">Plan für 2027 je Haushalt (Zeile 11): ${Object.entries(T.plan27).map(([h,v])=>`HH ${h}: ${mio1(v)}`).join(" · ")} Mio. €.</p></section>
+  </div>
+  <section class="panel"><header><div><h3>Was auffällt</h3><p>Geprüft an den Teilergebnisplänen, Stellenplänen und dem Vorbericht des Haushalts 2027</p></div></header>
+    <div class="findings">${PERS_FINDINGS.map(([c,t,x])=>`<div class="finding"><span><span class="chip ${c}">${CHIP[c]}</span></span><div><h3>${t}</h3><p>${x}</p></div><span></span></div>`).join("")}</div></section>
+  <section class="panel"><header><div><h3>Zeitreihe je Produkt</h3><p>${esc(PERS_M[m][0])} in T€ · Zeile anklicken für Verlauf, Kontengruppen und Stellen</p></div>
+    <div class="controls">
+      <div class="ctl"><label for="pPb">Produktbereich</label><select id="pPb"><option value="">alle</option>${[...new Set(P.produkte.map(p=>p.pb+"|"+p.pb_name))].sort().map(x=>`<option value="${esc(x.split("|")[0])}">${esc(x.replace("|"," "))}</option>`).join("")}</select></div>
+      <div class="ctl"><label for="pQ">Suche</label><input id="pQ" type="search" placeholder="Produkt oder Nummer"></div>
+    </div></header>
+    <div class="tbl-wrap"><table id="pTbl"></table></div>
+    <p class="note">Ist 2021–2025 = Spalte „Ergebnis“ des jeweils zwei Jahre späteren Haushalts (Ist 2025 vorläufig). 2026/2027 Ansatz, 2028–2030 Planung lt. Haushalt 2027. Die Summe aller Produkte stimmt in jedem Jahr mit Zeile 11 des Gesamtergebnisplans überein. Stellen = Summe der Stellenanteile in der Produktbeschreibung; 2027 sind zusätzlich 18,88 Pool-Stellen bei „Personalsteuerung“ ausgewiesen, deren Kosten auf den Fachprodukten liegen. Aufwand je Stelle ist deshalb nur ein Richtwert.</p></section>
+  <section class="panel" id="pDet" hidden></section>`;
+  el.querySelectorAll(".seg button").forEach(b=>b.onclick=()=>{ store("hm-pers-m",b.dataset.m); nav(); });
+  yUnit="mio";
+  const gr=P.gruppen.filter(g=>g[0]!=="versorgung");
+  const stackOpts=baseOpts({scales:{x:{stacked:true,grid:{display:false},ticks:{color:css("--ink-2")}},y:{stacked:true,grid:{color:css("--line")},border:{display:false},ticks:{color:css("--ink-3"),callback:mioTick}}}});
+  const segStyle={borderColor:css("--surface"),borderWidth:{top:1,bottom:1,left:0,right:0},borderRadius:2,barPercentage:.8};
+  mk("cPGr",{type:"bar",data:{labels:J.map((y,k)=>lab(k)),datasets:gr.map((g,k)=>Object.assign({label:g[1],data:T.gr[g[0]],backgroundColor:S[k]},segStyle))},options:stackOpts});
+  // Produktbereiche: die fünf größten + Übrige
+  const pb={}, pbn={};
+  P.produkte.forEach(p=>{ const v=persVal(p,m), e=pb[p.pb]||(pb[p.pb]=J.map(()=>0)); pbn[p.pb]=p.pb_name; v.forEach((x,k)=>e[k]+=x); });
+  const top=Object.keys(pb).sort((a,b)=>pb[b][i(2027)]-pb[a][i(2027)]);
+  const rest=J.map((_,k)=>top.slice(5).reduce((s,c)=>s+pb[c][k],0));
+  const ds=top.slice(0,5).map((c,k)=>({label:pbn[c],data:pb[c],backgroundColor:S[k]})).concat([{label:"Übrige Produktbereiche",data:rest,backgroundColor:css("--neutral")}]);
+  ds.forEach(d=>Object.assign(d,segStyle));
+  document.getElementById("pPbLeg").innerHTML=ds.map(d=>`<span><i class="sq" style="background:${d.backgroundColor}"></i>${esc(d.label)}</span>`).join("");
+  mk("cPPb",{type:"bar",data:{labels:J.map((y,k)=>lab(k)),datasets:ds},options:stackOpts});
+  // Tabelle
+  const rows=P.produkte.map(p=>({p,v:persVal(p,m)})).filter(r=>r.v.some(x=>x));
+  const draw=()=>{
+    const f=document.getElementById("pPb").value, q=document.getElementById("pQ").value.toLowerCase();
+    const rs=rows.filter(r=>(!f||r.p.pb===f)&&(r.p.code+" "+r.p.name).toLowerCase().includes(q)).sort((a,b)=>b.v[i(2027)]-a.v[i(2027)]);
+    const tot=k=>rs.reduce((s,r)=>s+r.v[k],0), st=rs.reduce((s,r)=>s+(r.p.stellen["2027"]||0),0);
+    document.getElementById("pTbl").innerHTML=`<thead><tr><th class="l">Produkt</th>${J.map((y,k)=>`<th>${P.art[k]==="Ist"?"Ist":(y<=2027?"Ansatz":"Plan")}<br>${y}</th>`).join("")}<th>Ist 2025 → 2027</th><th>Stellen 2027</th><th>T€ je Stelle</th></tr></thead>
+      <tbody>${rs.map(r=>{const d=r.v[i(2027)]-r.v[i(2025)], s=r.p.stellen["2027"]; return `<tr class="click" data-c="${r.p.code}"><td class="l"><span class="muted small">${r.p.code}</span> ${esc(r.p.name)}</td>${r.v.map(x=>`<td>${teur(x)}</td>`).join("")}<td class="${d>0?"down":d<0?"up":""}">${sgn(d)}</td><td>${s?nf2.format(s):"–"}</td><td>${s?teur(r.v[i(2027)]/s):"–"}</td></tr>`}).join("")}
+      <tr><td class="l"><b>Summe (${rs.length})</b></td>${J.map((_,k)=>`<td><b>${teur(tot(k))}</b></td>`).join("")}<td><b>${sgn(tot(i(2027))-tot(i(2025)))}</b></td><td><b>${nf2.format(st)}</b></td><td><b>${st?teur(tot(i(2027))/st):"–"}</b></td></tr></tbody>`;
+    document.querySelectorAll("#pTbl tr.click").forEach(tr=>tr.onclick=()=>{ document.querySelectorAll("#pTbl tr.sel").forEach(x=>x.classList.remove("sel")); tr.classList.add("sel"); persDetail(P.produkte.find(p=>p.code===tr.dataset.c),m); });
+  };
+  document.getElementById("pPb").onchange=draw; document.getElementById("pQ").oninput=draw; draw();
+}
+function persDetail(p,m){
+  const el=document.getElementById("pDet"), P=D.pers, J=P.jahre, S=SER(), i=y=>J.indexOf(y); if(!p) return; el.hidden=false;
+  const v=persVal(p,m), gr=P.gruppen.filter(g=>g[0]!=="versorgung");
+  const an=m==="kern"? p.ansatz_kern : p.ansatz;
+  const st=Object.entries(p.stellen).filter(([y,s])=>s!=null).map(([y,s])=>`${y}: ${nf2.format(s)}`).join(" · ");
+  const pool=Object.keys(p.pool||{}).length? " Zusätzlich Stellenpool: "+Object.entries(p.pool).map(([y,s])=>`${y}: ${nf2.format(s)}`).join(" · ")+"." : "";
+  el.innerHTML=`<header><div><h3>${esc(p.code)} · ${esc(p.name)}</h3><p>${esc(p.pb)} ${esc(p.pb_name)} · ${esc(PERS_M[m][0])}</p></div><button class="tablebtn" type="button" id="pDetX">Schließen</button></header>
+    <div class="grid g2">
+      <div><div class="legend"><span><i style="background:${css("--ink")};height:4px"></i>Ist</span><span><i style="background:${S[4]}"></i>Plan lt. HH 2027</span><span><i class="sq" style="background:${S[0]};border-radius:50%"></i>Ansatz im Haushalt des Jahres</span></div>
+        <div class="chart short"><canvas id="cPDet1"></canvas></div></div>
+      <div><div class="legend">${gr.map((g,k)=>`<span><i class="sq" style="background:${S[k]}"></i>${esc(g[1])}</span>`).join("")}</div>
+        <div class="chart short"><canvas id="cPDet2"></canvas></div></div>
+    </div>
+    <p class="note">Stellen lt. Produktbeschreibung: ${st||"keine Angabe"}.${pool} Plan für 2027 je Haushalt (Zeile 11): ${Object.entries(p.plan27).map(([h,x])=>`HH ${h}: ${eur(x)}`).join(" · ")}.${p.iv[i(2027)]?` Interne Bauhof-Verrechnung 2027: ${sgn(p.iv[i(2027)],eur)}.`:""}</p>`;
+  document.getElementById("pDetX").onclick=()=>{ el.hidden=true; document.querySelectorAll("#pTbl tr.sel").forEach(x=>x.classList.remove("sel")); };
+  yUnit="eur";
+  const tk={color:css("--ink-3"),callback:x=>nf0.format(x/1e3)+" T€"};
+  mk("cPDet1",{type:"line",data:{labels:J.map(String),datasets:[
+    {label:"Ist",data:J.map((y,k)=>P.art[k]==="Ist"?v[k]:null),borderColor:css("--ink"),backgroundColor:css("--ink"),borderWidth:3,pointRadius:4,pointHoverRadius:6},
+    {label:"Plan lt. HH 2027",data:J.map((y,k)=>P.art[k]==="Ist"?null:v[k]),borderColor:S[4],backgroundColor:S[4],borderWidth:2,borderDash:[5,4],pointRadius:3,pointHoverRadius:6},
+    {label:"Ansatz im Haushalt des Jahres",data:J.map(y=>an[y]??null),showLine:false,borderColor:css("--surface"),backgroundColor:S[0],borderWidth:2,pointRadius:6,pointHoverRadius:8}]},
+    options:baseOpts({scales:{x:{grid:{display:false},ticks:{color:css("--ink-2")}},y:{beginAtZero:true,grid:{color:css("--line")},border:{display:false},ticks:tk}}})});
+  mk("cPDet2",{type:"bar",data:{labels:J.map(String),datasets:gr.map((g,k)=>({label:g[1],data:p.gr[g[0]],backgroundColor:S[k],borderColor:css("--surface"),borderWidth:{top:1,bottom:1,left:0,right:0},borderRadius:2,barPercentage:.8}))},
+    options:baseOpts({scales:{x:{stacked:true,grid:{display:false},ticks:{color:css("--ink-2")}},y:{stacked:true,grid:{color:css("--line")},border:{display:false},ticks:tk}}})});
+  el.scrollIntoView({behavior:"smooth",block:"nearest"});
+}
+
+/* ============ HSK ============ */
+function vHSK(el){
+  const H=D.hsk.filter(h=>h.liste==="Maßnahmen");
+  const beitrag=(h,y)=>{const v=h.werte[y]; if(v==null) return 0; return h.typ==="Aufwandsreduzierung"?-v: h.typ==="Ertragssteigerung"?v: Math.abs(v);};
+  const hh=["2024","2025","2026","2027"], yrs=[2024,2025,2026,2027,2028,2029,2030,2031,2032,2033];
+  const by=(d)=>H.filter(h=>h.doc==="Haushalt_"+d);
+  const m27=by("2027"), m26=by("2026");
+  el.innerHTML=`<div class="view-head"><div><div class="eyebrow">${gl("HSK","Haushaltssicherungskonzept")} 2024–2033</div><h2>Wo spart die Stadt?</h2>
+    <p>Seit 2024 ist die Stadt in der Haushaltssicherung. Der ${gl("Haushaltsausgleich")} ist für 2033 vorgesehen. Hier sehen Sie, mit welchen Maßnahmen die Stadt sparen oder mehr einnehmen will, wie viel sie je Jahr bringen sollen und was sich mit dem Haushalt 2027 geändert hat.</p></div></div>
+  <div class="grid g2">
+    <section class="panel xp"><header><div><h3>Konsolidierungsbeitrag je Jahr</h3><p>Summe aus Ertragssteigerungen und Aufwandsreduzierungen, je Haushaltsversion</p></div></header>
+      <div class="legend">${hh.map((d,i)=>`<span><i style="background:${SER()[i+1]}"></i>HSK im Haushalt ${d}</span>`).join("")}</div>
+      <div class="chart"><canvas id="cHsk"></canvas></div></section>
+    <section class="panel"><header><div><h3 id="pathTitle">Jahresergebnis bis 2030</h3><p>${gl("Jahresergebnis")} laut Haushalt 2027 · Mio. €</p></div></header>
+      <div class="chart"><canvas id="cHskPath"></canvas></div>
+      <p class="note">2024–2025 Ist (schwarz), 2026–2030 Ansatz und Planung laut Haushalt 2027 (blau). Der Haushaltsausgleich ist laut Satzung für 2033 vorgesehen.</p></section>
+  </div>
+  <section class="panel"><header><div><h3 id="hTitle">Maßnahmen und ihr Beitrag 2027</h3><p>in T€ · Beitrag als Verbesserung des Ergebnisses · Klick auf eine Zeile zeigt die Beschreibung</p></div>
+  <div class="seg" role="group" aria-label="Filter"><button type="button" data-f="all" aria-pressed="true">Alle</button><button type="button" data-f="chg" aria-pressed="false">Geändert</button><button type="button" data-f="del" aria-pressed="false">Gestrichen</button></div></header>
+  <div class="tbl-wrap"><table id="hTbl"></table></div><div id="hDesc" class="prose small" style="margin-top:12px"></div></section>`;
+  yUnit="mio";
+  mk("cHsk",{type:"line",data:{labels:yrs,datasets:hh.map((d,i)=>({label:"HSK "+d,data:yrs.map(y=>by(d).reduce((s,h)=>s+beitrag(h,y),0)),borderColor:SER()[i+1],backgroundColor:SER()[i+1],borderWidth:d==="2027"?3:2,borderDash:d==="2027"?[]:[5,4],pointRadius:d==="2027"?4:2}))},options:baseOpts()});
+  const z28=Z(28); const path=[2026,2027,2028,2029,2030].map(y=>vAny(z28,"2027",y));
+  document.getElementById("pathTitle").textContent=`Laut Plan sinkt der Fehlbetrag von ${mioA(path[1])} (2027) auf ${mioA(path[4])} (2030); ausgeglichen sein soll der Haushalt 2033`;
+  mk("cHskPath",{type:"bar",data:{labels:[2024,2025,2026,2027,2028,2029,2030],datasets:[{label:"Jahresergebnis",data:[ist(z28,2024),ist(z28,2025),...path],backgroundColor:[2024,2025,2026,2027,2028,2029,2030].map(y=>y<=2025?css("--ink"):css("--s1")),borderRadius:4,maxBarThickness:44}]},options:baseOpts()});
+  let f="all";
+  { const sum=m27.reduce((s,h)=>s+beitrag(h,2027),0); document.getElementById("hTitle").textContent=`Die Maßnahmen des HSK sollen 2027 zusammen ${mioA(sum)} bringen`; }
+  const draw=()=>{
+    let rs=m27.map(h=>{const o=m26.find(x=>x.nr===h.nr); const o24=by("2024").find(x=>x.nr===h.nr); const del=/zu streichen|verzichtet/i.test(h.beschreibung+" "+h.bemerkung);
+      return {h,b27:beitrag(h,2027),b26:o?beitrag(o,2027):null,b24:o24?beitrag(o24,2027):null,b33:beitrag(h,2033),del};});
+    if(f==="chg") rs=rs.filter(r=>r.b26==null||Math.abs(r.b27-r.b26)>=500);
+    if(f==="del") rs=rs.filter(r=>r.del);
+    document.getElementById("hTbl").innerHTML=`<thead><tr><th class="l" style="min-width:60px">Nr.</th><th class="l">Maßnahme</th><th class="l" style="min-width:90px">Art</th><th>2027 lt. HSK 2024</th><th>2027 lt. HSK 2026</th><th>2027 lt. HSK 2027</th><th>Δ zu 2026</th><th>2033</th><th class="l" style="min-width:110px">Status</th></tr></thead><tbody>${rs.map(r=>`<tr class="click" data-n="${r.h.nr}"><td class="l">${r.h.nr}</td><td class="l">${esc(r.h.bez)}<br><span class="muted small">${esc(r.h.produkt||"")}</span></td><td class="l small">${esc(r.h.art||"")}<br>${esc(r.h.typ||"")}</td><td>${teur(r.b24)}</td><td>${teur(r.b26)}</td><td><b>${teur(r.b27)}</b></td><td class="${r.b26!=null&&r.b27-r.b26>0?"up":r.b26!=null&&r.b27-r.b26<0?"down":""}">${r.b26==null?"neu":sgn(r.b27-r.b26)}</td><td>${teur(r.b33)}</td><td class="l">${r.del?'<span class="chip crit">gestrichen</span>':Math.abs(r.b27-(r.b26??r.b27))>=500?'<span class="chip warn">geändert</span>':'<span class="chip">unverändert</span>'}</td></tr>`).join("")}</tbody>`;
+    document.querySelectorAll("#hTbl tr.click").forEach(tr=>tr.onclick=()=>{const h=m27.find(x=>x.nr===tr.dataset.n); document.getElementById("hDesc").innerHTML=`<h3>${h.nr} ${esc(h.bez)}</h3><p>${esc(h.beschreibung)}</p>${h.bemerkung?`<p><b>Bemerkung:</b> ${esc(h.bemerkung)}</p>`:""}`;});
+  };
+  el.querySelectorAll(".seg button").forEach(b=>b.onclick=()=>{f=b.dataset.f; el.querySelectorAll(".seg button").forEach(x=>x.setAttribute("aria-pressed",x===b)); draw();});
+  draw();
+}
+
+/* ============ Kommunalvergleich ============ */
+const KZ_TXT = {
+  "Steuerquote":["pct","Anteil eigener Steuern an den ordentlichen Erträgen. Höher heißt unabhängiger von Zuweisungen."],
+  "Grundsteuer B je Einwohner":["eur","Grundsteuer B je Einwohner. Liegt über dem Mittel; der Hebesatz beträgt 960 v.H."],
+  "Gewerbesteuer je Einwohner":["eur","Gewerbliche Steuerkraft. Liegt unter dem Mittel."],
+  "Anteil Einkommensteuer je Einwohner":["eur","Einkommensstärke der Bevölkerung."],
+  "Anteil Umsatzsteuer je Einwohner":["eur","Gemeindeanteil an der Umsatzsteuer."],
+  "Zuwendungsquote":["pct","Abhängigkeit von Zuweisungen und Zuschüssen."],
+  "Personalintensität":["pct","Anteil Personalaufwand am ordentlichen Aufwand."],
+  "Sach- und Dienstleistungsintensität":["pct","Anteil Sach- und Dienstleistungen am ordentlichen Aufwand."],
+  "Abschreibungsintensität":["pct","Anteil der Abschreibungen am ordentlichen Aufwand."],
+  "Transferaufwandsquote":["pct","Anteil Transferaufwand (v. a. Umlagen) am ordentlichen Aufwand."],
+  "Anteil Umlage an Gemeindeverbände an Steuern und Zuweisungen":["pct","Wie viel der Steuern und Schlüsselzuweisungen an Kreis und Verbände weitergereicht wird."],
+  "Sozialtransferaufwand je Einwohner":["eur","Soziale Leistungen der Stadt je Einwohner."],
+  "Finanzergebnis je Einwohner in der langfristigen Entwicklung":["eur","Zinsen und Finanzerträge je Einwohner."],
+  "Investitionsauszahlungen je Einwohner":["eur","Investitionsvolumen je Einwohner, 2026–2028 vom Wiederaufbau geprägt."],
+  "Eigenkapitalquote":["pct","Anteil des Eigenkapitals an der Bilanzsumme. Bad Münstereifel liegt etwa bei der Hälfte des Mittels."],
+  "Verschuldungsgrad":["pct","Verbindlichkeiten im Verhältnis zum Eigenkapital. Der Mittelwert ist ab 2023 durch einzelne Kommunen mit sehr geringem Eigenkapital verzerrt."],
+  "Prozentuale Veränderung der Einwohnerzahl im 10-Jahresvergleich":["pct","Bevölkerungsentwicklung über zehn Jahre."],
+  "Arbeitslose je Tausend Einwohner im erwerbsfähigen Alter":["num","Arbeitslosigkeit, bezogen auf 18- bis 65-Jährige."],
+  "Sozialversicherungspflichtig Beschäftigte je Tausend Einwohner":["num","Arbeitsplätze vor Ort je 1.000 Einwohner."]
+};
+function vVergleich(el){
+  const P=D.peers.filter(p=>p.doc==="Haushalt_2027"&&Object.keys(p.werte).length>=3&&p.titel);
+  const latest=p=>{ const ys=Object.keys(p.werte).filter(y=>p.werte[y].bam!=null&&p.werte[y].mittel!=null); const y=ys.includes("2027")?"2027":ys[ys.length-1]; return {y,b:p.werte[y]?.bam,m:p.werte[y]?.mittel}; };
+  el.innerHTML=`<div class="view-head"><div><div class="eyebrow">Kommunalvergleich</div><h2>Wie stehen wir im Vergleich da?</h2>
+    <p>Die Vergleichswerte aus dem Vorbericht beziehen sich auf den Mittelwert der kreisangehörigen Kommunen in NRW mit 15.000 bis 20.000 Einwohnern. Dazu kommen die Hebesätze der Nachbarkommunen im Kreis Euskirchen.</p></div></div>
+  <section class="panel"><header><div><h3>Bad Münstereifel gegenüber dem Mittelwert</h3><p>Jeweils 2027 (Plan) bzw. das letzte verfügbare Jahr · Klick auf eine Zeile zeigt den Verlauf</p></div></header>
+    <div class="tbl-wrap" style="max-height:none"><table id="kTbl"></table></div></section>
+  <div class="grid g2">
+    <section class="panel"><header><div><h3 id="kTitle"></h3><p id="kSub"></p></div></header>
+      <div class="legend"><span><i style="background:${css("--s1")}"></i>Bad Münstereifel</span><span><i style="background:${css("--ink-3")}"></i>Mittelwert 15.000–20.000 EW</span></div>
+      <div class="chart"><canvas id="cK"></canvas></div><p class="note">E = Ergebnis, P = Plan. Werte aus den Grafiken des Vorberichts 2027 (gerundet).</p></section>
+    <section class="panel"><header><div><h3 id="kreisTitle">Hebesätze im Kreis Euskirchen 2026/27</h3><p>${gl("Hebesatz","Hebesätze")} in v.H., Bad Münstereifel hervorgehoben</p></div>
+      <div class="seg" role="group" aria-label="Steuerart"><button type="button" data-t="b" aria-pressed="true">Grundsteuer B</button><button type="button" data-t="gew" aria-pressed="false">Gewerbesteuer</button><button type="button" data-t="a" aria-pressed="false">Grundsteuer A</button></div></header>
+      <div class="chart"><canvas id="cKreis"></canvas></div>
+      <p class="note" id="kreisNote"></p></section>
+  </div>`;
+  const tb=document.getElementById("kTbl");
+  tb.innerHTML=`<thead><tr><th class="l">Kennzahl</th><th>Jahr</th><th>Bad Münstereifel</th><th>Mittelwert</th><th>Abweichung<br><span class="muted small">Quoten in ${gl("Pp.","Prozentpunkten")}</span></th><th class="l">Einordnung</th></tr></thead><tbody>${P.map((p,i)=>{const l=latest(p),u=(KZ_TXT[p.titel]||["num",""])[0]; const d=l.m==null||l.b==null?null:u==="pct"?(l.b-l.m):((l.b-l.m)/Math.abs(l.m)*100); const fmt=v=>v==null?"–":u==="pct"?nf1.format(v)+" %":u==="eur"?nf0.format(v)+" €":nf1.format(v);
+    return `<tr class="click" data-i="${i}"><td class="l">${esc(p.titel.replace(" in der langfristigen Entwicklung",""))}</td><td>${l.y}</td><td><b>${fmt(l.b)}</b></td><td>${fmt(l.m)}</td><td class="${d>0?"up":d<0?"down":""}">${d==null?"–":(d>0?"+":"")+(u==="pct"?nf1.format(d)+" Pp.":nf0.format(d)+" %")}</td><td class="l small muted">${esc((KZ_TXT[p.titel]||["",""])[1])}</td></tr>`}).join("")}</tbody>`;
+  const draw=i=>{ const p=P[i], u=(KZ_TXT[p.titel]||["num"])[0]; yUnit=u; dropChart("cK");
+    const ys=Object.keys(p.werte);
+    const l=latest(p), nmK=p.titel.replace(" in der langfristigen Entwicklung","");
+    let stK=nmK; if(l.b!=null&&l.m!=null&&l.m!==0){ if(u==="pct"){ const d=l.b-l.m; stK=`${nmK}: Bad Münstereifel ${nf1.format(l.b)} %, Mittelwert ${nf1.format(l.m)} % (${l.y})`; } else { const d=(l.b-l.m)/Math.abs(l.m)*100; stK=`${nmK}: ${Math.abs(d)<3?"etwa wie der Mittelwert":nf0.format(Math.abs(d))+" % "+(d>0?"über":"unter")+" dem Mittelwert"} (${l.y})`; } }
+    document.getElementById("kTitle").textContent=stK;
+    document.getElementById("kSub").textContent=(KZ_TXT[p.titel]||["",""])[1];
+    mk("cK",{type:"line",data:{labels:ys.map(y=>(p.typ[y]||"E")+"'"+y),datasets:[{label:"Bad Münstereifel",data:ys.map(y=>p.werte[y].bam??null),borderColor:css("--s1"),backgroundColor:css("--s1"),borderWidth:3,pointRadius:4,spanGaps:true},{label:"Mittelwert",data:ys.map(y=>p.werte[y].mittel??null),borderColor:css("--ink-3"),backgroundColor:css("--ink-3"),borderWidth:2,borderDash:[5,4],pointRadius:3,spanGaps:true}]},options:baseOpts()});
+    tb.querySelectorAll("tr").forEach(tr=>tr.classList.toggle("sel",tr.dataset.i==String(i))); };
+  tb.querySelectorAll("tr.click").forEach(tr=>tr.onclick=()=>draw(+tr.dataset.i));
+  draw(Math.max(0,P.findIndex(p=>p.titel==="Gewerbesteuer je Einwohner")));
+  const kreis=t=>{ yUnit="num"; dropChart("cKreis");
+    const rs=D.kreis.filter(k=>k[t]!=null).sort((a,b)=>b[t]-a[t]); const avg=rs.reduce((s,k)=>s+k[t],0)/rs.length;
+    mk("cKreis",{type:"bar",data:{labels:rs.map(k=>k.g),datasets:[{label:{b:"Grundsteuer B",gew:"Gewerbesteuer",a:"Grundsteuer A"}[t],data:rs.map(k=>k[t]),backgroundColor:rs.map(k=>k.g==="Bad Münstereifel"?css("--s2"):css("--neutral")),borderRadius:3,maxBarThickness:22}]},
+      options:baseOpts({indexAxis:"y",interaction:{mode:"index",axis:"y",intersect:false},plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>` ${nf0.format(c.raw)} v.H. · ${rs[c.dataIndex].q}`}}},scales:{x:{grid:{color:css("--line")},ticks:{color:css("--ink-3"),callback:v=>nf0.format(v)}},y:{grid:{display:false},ticks:{color:css("--ink-2")}}}})});
+    const bam=D.kreis.find(k=>k.g==="Bad Münstereifel")[t]; const rank=rs.findIndex(k=>k.g==="Bad Münstereifel")+1;
+    document.getElementById("kreisTitle").textContent=`${{b:"Grundsteuer B",gew:"Gewerbesteuer",a:"Grundsteuer A"}[t]}: Bad Münstereifel hat ${rank===1?"den höchsten":"den "+rank+".-höchsten"} Hebesatz der ${rs.length} erfassten Kommunen im Kreis`;
+    document.getElementById("kreisNote").textContent=`Bad Münstereifel: ${nf0.format(bam)} v.H., Rang ${rank} von ${rs.length}; Kreismittel der erfassten Kommunen ${nf0.format(avg)} v.H.`+(t==="b"?" NRW-Mittel 2026 rund 711 v.H. (BdSt NRW).":t==="gew"?" NRW-Median 2026: 455 v.H.":"")+" Quellen: Satzungen bzw. BdSt NRW, zusammengestellt über hebesatzkarte.de und grundsteuer-ratgeber.de (nicht amtlich).";
+  };
+  el.querySelectorAll(".seg button").forEach(b=>b.onclick=()=>{el.querySelectorAll(".seg button").forEach(x=>x.setAttribute("aria-pressed",x===b)); kreis(b.dataset.t);});
+  kreis("b");
+}
+
+/* ============ Daten & Methode ============ */
+function vQuellen(el){
+  const vb=D.vorbericht.find(v=>v.jahr===2027);
+  el.innerHTML=`<div class="view-head"><div><div class="eyebrow">Transparenz</div><h2>Daten und Methode</h2><p>Woher die Zahlen kommen und wie sie geprüft wurden. Einwohnerzahl für alle Angaben „je Einwohner“: ${nf0.format(D.einwohner["2025"])} (2025).</p></div></div>
+  <div class="grid g2">
+  <section class="panel prose">
+    <h3 style="margin-top:0">Grundlage</h3>
+    <ul><li>Haushaltspläne 2023, 2024, 2025, 2026 und der Entwurf 2027 (aufgestellt 02.11.2026), jeweils Gesamtergebnis- und Gesamtfinanzplan, alle Teilergebnis- und Teilfinanzpläne je Produkt, Investitionsmaßnahmen, HSK-Anlagen, Vorbericht und Satzung.</li>
+    <li>Jahresabschlüsse 2022–2024: Bilanz und Lagebericht. Die Ergebnis- und Finanzrechnungen in den Abschluss-PDFs sind mit einer Schrift ohne Textzuordnung eingebettet und maschinell nicht lesbar. Die Ist-Werte stammen deshalb aus der Spalte „Ergebnis“ der Folgehaushalte (Ist 2021 aus dem Haushalt 2023 usw.). Ist 2025 ist ein vorläufiges Ergebnis.</li></ul>
+    <h3>Wie die Zahlen geprüft wurden</h3>
+    <p>Die Werte wurden koordinatengenau aus den PDFs gelesen. Für jede Summenzeile wurde nachgerechnet, ob die Summe der darunterliegenden Sachkonten passt: Das trifft auf 19.200 von 19.214 Prüfungen zu, die Abweichungen liegen bei Rundungsdifferenzen von 2 bis 4 €.</p>
+    <h3>Begriffe</h3>
+    <p>Alle Fachbegriffe sind unter <a href="#glossar">Begriffe erklärt</a> in einfachen Worten beschrieben.</p>
+    <ul><li><b>Ansatz</b>: beschlossener bzw. geplanter Wert für das Haushaltsjahr; <b>Planung</b>: mittelfristige Planung der Folgejahre; <b>Ist/Ergebnis</b>: tatsächliches Jahresergebnis.</li>
+    <li><b>Vorzeichen</b>: Fehlbeträge sind negativ. In Veränderungsspalten bedeutet Blau eine Verbesserung des Ergebnisses.</li>
+    <li><b>Globaler Minderaufwand</b>: pauschale Kürzung der Aufwendungen nach § 75 GO NRW (2027: 1,07 Mio. €).</li></ul>
+    <h3>Grenzen</h3>
+    <p>Die Vergleichswerte zu anderen Kommunen sind aus den Grafiken des Vorberichts gelesen und dort gerundet. Hebesätze der Nachbarkommunen stammen aus nicht amtlichen Zusammenstellungen (Stand 2026) und sollten vor einer Verwendung in Vorlagen bei den Kommunen geprüft werden.</p>
+  </section>
+  <section class="panel prose">
+    <h3 style="margin-top:0">Datenbank</h3>
+    <p>Alle Einzelwerte liegen zusätzlich als SQLite-Datenbank und CSV im Projektordner (<code>daten/haushalt_bam.sqlite</code>, <code>daten/planwerte_lang.csv</code>), mit Seitenangabe zu jedem Wert.</p>
+    <ul><li><code>planwert</code>: ${nf0.format(202646)} Werte (Haushalt × Plan × Produkt × Konto × Jahr)</li><li><code>massnahme</code>, <code>hsk</code>, <code>erlaeuterung</code>, <code>produktinfo</code></li><li><code>satzung</code>, <code>kennzahl_vergleich</code>, <code>bilanz</code>, <code>planstellen</code>, <code>gebuehrenhaushalt</code>, <code>freiwillige_leistung</code>, <code>kreis_hebesatz</code></li></ul>
+    <h3>Planstellen</h3>
+    <div class="tbl-wrap"><table><thead><tr><th class="l">Jahr</th><th>Beamte</th><th>Tariflich</th><th>Gesamt</th></tr></thead><tbody>${(vb.planstellen||[]).map(p=>`<tr><td class="l">${p.jahr}</td><td>${nf2.format(p.beamte)}</td><td>${nf2.format(p.tarif)}</td><td><b>${nf2.format(p.gesamt)}</b></td></tr>`).join("")}</tbody></table></div>
+    <h3>Gebührenhaushalte 2027</h3>
+    <div class="tbl-wrap"><table><thead><tr><th class="l">Bereich</th><th>Ertrag</th><th>Aufwand</th><th>Deckung</th></tr></thead><tbody>${vb.gebuehren.map(x=>`<tr><td class="l">${esc(x.bereich)}</td><td>${eur(x.ertrag)}</td><td>${eur(x.aufwand)}</td><td>${nf1.format(x.deckung)} %</td></tr>`).join("")}</tbody></table></div>
+    <h3>Haushaltssatzungen</h3>
+    <div class="tbl-wrap"><table><thead><tr><th class="l">Jahr</th><th>Fehlbetrag</th><th>GrSt A</th><th>GrSt B</th><th>GewSt</th><th>Liqui-Kredit max.</th><th>Investkredite</th></tr></thead><tbody>${D.satzung.map(s=>`<tr><td class="l">${s.jahr}</td><td>${mio(s.fehlbetrag)}</td><td>${s.hebesatz_grundsteuer_a??"–"}</td><td>${s.hebesatz_grundsteuer_b??"–"}</td><td>${s.hebesatz_gewerbesteuer??"–"}</td><td>${mio(s.liquiditaetskredit_max)}</td><td>${mio(s.investkredite||0)}</td></tr>`).join("")}</tbody></table></div>
+  </section></div>`;
+}
+
+/* ============ Begriffe (Glossar) ============ */
+const GLOSS = {
+  "Haushalt":"Der Plan der Stadt für ein Jahr: was sie einnehmen und ausgeben will. Der Stadtrat beschließt ihn als Haushaltssatzung.",
+  "Entwurf":"Die Verwaltung legt den Haushalt vor, der Stadtrat berät und beschließt ihn. Bis zum Beschluss können sich die Zahlen noch ändern.",
+  "Ergebnisplan":"Stellt alle Erträge und Aufwendungen eines Jahres gegenüber, ähnlich einer Gewinn- und Verlustrechnung. Daraus ergibt sich das Jahresergebnis.",
+  "Finanzplan":"Zeigt, wie viel Geld tatsächlich fließt (Einzahlungen und Auszahlungen), auch für Investitionen und Kredite.",
+  "Jahresergebnis":"Erträge minus Aufwendungen eines Jahres. Ist es negativ, verbraucht die Stadt mehr, als sie einnimmt: Es entsteht ein Fehlbetrag.",
+  "Fehlbetrag":"Der Betrag, um den die Aufwendungen eines Jahres die Erträge übersteigen. Er wird mit dem Eigenkapital (der allgemeinen Rücklage) verrechnet.",
+  "Ordentliches Ergebnis":"Das Ergebnis aus dem laufenden Betrieb der Stadt, ohne Zinsen und ohne außerordentliche Posten wie die Hochwasser-Erstattungen.",
+  "Ertrag":"Alles, was der Stadt in einem Jahr wirtschaftlich zufließt, zum Beispiel Steuern, Gebühren und Zuweisungen. Hier vereinfacht „Einnahmen“ genannt.",
+  "Aufwand":"Alles, was die Stadt in einem Jahr verbraucht: Personal, Material, Umlagen, aber auch der Wertverlust von Gebäuden und Straßen (Abschreibungen). Hier vereinfacht „Ausgaben“ genannt.",
+  "Ansatz":"Der Betrag, der im Haushalt für ein Jahr eingeplant ist.",
+  "Ist":"Was in einem Jahr tatsächlich eingenommen und ausgegeben wurde. Das Ist 2025 ist noch vorläufig.",
+  "Planung":"Die Werte für die drei Jahre nach dem Haushaltsjahr. Sie sind eine Vorschau und werden mit jedem neuen Haushalt angepasst.",
+  "Allgemeine Rücklage":"Der größte Teil des Eigenkapitals der Stadt. Fehlbeträge werden mit ihr verrechnet; sie wird also kleiner, wenn die Stadt Fehlbeträge hat.",
+  "Eigenkapital":"Das Vermögen der Stadt (Gebäude, Straßen, Grundstücke, Geld) abzüglich Schulden und Rückstellungen.",
+  "Eigenkapitalquote":"Anteil des Eigenkapitals an der Bilanzsumme, also am gesamten Vermögen.",
+  "Liquiditätskredit":"Ein kurzfristiger Kredit, damit die Stadt jederzeit zahlen kann, ähnlich einem Dispokredit. Die Haushaltssatzung legt einen Höchstbetrag fest.",
+  "Investitionskredit":"Ein langfristiger Kredit, mit dem Investitionen wie Gebäude oder Straßen bezahlt werden.",
+  "Investition":"Eine Anschaffung oder ein Bau, der viele Jahre genutzt wird, zum Beispiel ein Feuerwehrfahrzeug, eine Schulerweiterung oder der Hochwasserschutz.",
+  "Fördermittel":"Zuschüsse von Land, Bund oder EU für bestimmte Vorhaben. Sie werden oft erst nach Abschluss und Abrechnung ausgezahlt.",
+  "Schlüsselzuweisungen":"Geld, das das Land NRW den Gemeinden nach einem festen Schlüssel zahlt. Gemeinden mit hoher eigener Steuerkraft erhalten weniger.",
+  "Kreisumlage":"Beitrag, den die Stadt an den Kreis Euskirchen zahlt. Damit finanziert der Kreis seine Aufgaben. Dazu gehören die allgemeine Kreisumlage, die Jugendamtsumlage und die ÖPNV-Umlage.",
+  "Jugendamtsumlage":"Beitrag an den Kreis Euskirchen für die Aufgaben des Jugendamts, das der Kreis für Bad Münstereifel wahrnimmt.",
+  "Hebesatz":"Ein Prozentsatz, den der Stadtrat festlegt. Er bestimmt die Höhe von Grundsteuer und Gewerbesteuer. „960 v.H.“ heißt: 960 Prozent des Messbetrags.",
+  "Messbetrag":"Ein Betrag, den das Finanzamt für jedes Grundstück bzw. jeden Gewerbebetrieb festsetzt. Steuer pro Jahr = Messbetrag × Hebesatz ÷ 100.",
+  "Grundsteuer B":"Steuer auf Grundstücke, die nicht land- oder forstwirtschaftlich genutzt werden, also vor allem Wohn- und Geschäftsgrundstücke. Bei Mietwohnungen wird sie meist über die Nebenkosten umgelegt.",
+  "Grundsteuer A":"Steuer auf land- und forstwirtschaftlich genutzte Flächen.",
+  "Gewerbesteuer":"Steuer auf den Gewerbeertrag der Betriebe in der Stadt. Sie schwankt mit der wirtschaftlichen Lage einzelner Unternehmen.",
+  "Einkommensteueranteil":"Die Stadt erhält einen Anteil an der Einkommensteuer, die ihre Einwohner zahlen.",
+  "HSK":"Haushaltssicherungskonzept. Eine Stadt muss es aufstellen, wenn sie ihr Eigenkapital in größerem Umfang aufzehrt. Es legt fest, mit welchen Maßnahmen der Haushalt bis zu einem Zieljahr (hier 2033) wieder ausgeglichen sein soll. Die Kommunalaufsicht muss es genehmigen.",
+  "Haushaltsausgleich":"Die Erträge decken die Aufwendungen eines Jahres, es gibt also keinen Fehlbetrag.",
+  "Globaler Minderaufwand":"Eine pauschale Kürzung der geplanten Aufwendungen, weil erfahrungsgemäß nicht alles Geplante ausgegeben wird. Für 2027 sind es 1,07 Mio. €.",
+  "Rückstellungen":"Beträge für künftige Verpflichtungen, vor allem Pensionen von Beamten. Sie zählen zu den Verbindlichkeiten der Stadt.",
+  "Abschreibungen":"Der jährliche Wertverlust von Gebäuden, Straßen und Fahrzeugen. Er wird als Aufwand gebucht, obwohl in dem Jahr kein Geld fließt.",
+  "Transferaufwand":"Geld, das die Stadt weitergibt, ohne eine direkte Gegenleistung zu erhalten, vor allem die Umlagen an den Kreis.",
+  "Versorgungsaufwand":"Pensionen und Beihilfen für ehemalige Beamtinnen und Beamte der Stadt.",
+  "Produkt":"Eine Aufgabe der Stadt, für die Kosten und Erträge getrennt geplant werden, zum Beispiel „Grundschulen“ oder „Friedhöfe“. Mehrere Produkte bilden einen Produktbereich.",
+  "Zuschussbedarf":"Was eine Aufgabe unterm Strich kostet, nachdem Gebühren, Eintrittsgelder und Zuschüsse abgezogen sind. Er wird aus Steuern und allgemeinen Zuweisungen bezahlt.",
+  "Interne Leistungsverrechnung":"Leistungen, die ein Bereich der Verwaltung für einen anderen erbringt (zum Beispiel der Bauhof für die Straßen), werden diesem als Kosten zugerechnet.",
+  "Sachkonto":"Die genaueste Buchungsebene im Haushalt, zum Beispiel „Gewerbesteuer“ oder „Unterhaltung der Gebäude“.",
+  "Übernachtungssteuer":"Steuer auf entgeltliche Übernachtungen in Hotels, Pensionen und Ferienwohnungen. Sie wird ab 2027 erhoben.",
+  "Gewerbesteuerumlage":"Ein Teil der Gewerbesteuer, den die Stadt an Bund und Land abführt.",
+  "T€":"Tausend Euro. 517 T€ sind 517.000 €.",
+  "v.H.":"„von Hundert“, also Prozent. Wird bei Hebesätzen verwendet.",
+  "Pp.":"Prozentpunkte: der Abstand zwischen zwei Prozentwerten. Von 20 % auf 25 % sind es 5 Prozentpunkte."
+};
+function gl(t,label){ return `<button type="button" class="gl" data-g="${esc(t)}">${label??esc(t)}</button>`; }
+(function(){
+  const pop=document.createElement("div"); pop.id="glpop"; pop.setAttribute("role","tooltip"); pop.hidden=true; document.body.appendChild(pop);
+  const hov=()=>matchMedia("(hover:hover)").matches;
+  let cur=null, tmr=null;
+  const show=b=>{ const t=b.dataset.g, txt=GLOSS[t]; if(!txt) return; clearTimeout(tmr); cur=b;
+    pop.innerHTML=`<b>${esc(t)}</b><span>${esc(txt)}</span><a href="#glossar">Alle Begriffe</a>`; pop.hidden=false;
+    const r=b.getBoundingClientRect(), w=Math.min(320,innerWidth-24); pop.style.width=w+"px";
+    pop.style.left=Math.min(Math.max(12,r.left),innerWidth-w-12)+"px"; pop.style.top=(r.bottom+6)+"px";
+    const ph=pop.offsetHeight; if(r.bottom+6+ph>innerHeight-8) pop.style.top=Math.max(8,r.top-ph-6)+"px"; };
+  const hide=()=>{ pop.hidden=true; cur=null; };
+  document.addEventListener("click",e=>{ const b=e.target.closest(".gl");
+    if(b){ e.preventDefault(); e.stopPropagation(); if(cur===b&&!hov()) hide(); else show(b); return; }
+    if(!e.target.closest("#glpop")) hide(); else if(e.target.closest("a")) hide(); },true);
+  document.addEventListener("mouseover",e=>{ const b=e.target.closest(".gl"); if(b&&hov()) show(b); else if(e.target.closest("#glpop")) clearTimeout(tmr); });
+  document.addEventListener("mouseout",e=>{ if(!hov()) return; if(e.target.closest(".gl")||e.target.closest("#glpop")){ clearTimeout(tmr); tmr=setTimeout(()=>{ if(!pop.matches(":hover")&&!(cur&&cur.matches(":hover"))) hide(); },200); } });
+  document.addEventListener("focusin",e=>{ const b=e.target.closest(".gl"); if(b) show(b); });
+  document.addEventListener("keydown",e=>{ if(e.key==="Escape") hide(); });
+  window.addEventListener("scroll",hide,{passive:true}); window.addEventListener("hashchange",hide);
+})();
+
+/* ============ Hilfen für einfache Darstellung ============ */
+const EW = () => D.einwohner["2025"];
+const jeEW = v => v==null||isNaN(v) ? "–" : nf0.format(Math.round(Math.abs(v)/EW()))+" € je Einwohner";
+const mioA = v => v==null||isNaN(v) ? "–" : mio1(Math.abs(v))+" Mio. €";
+function saldoW(v,neg="Fehlbetrag",pos="Überschuss"){ return v==null||isNaN(v) ? "–" : (v<0?neg:pos)+" "+mioA(v); }
+function bars(rows,max){
+  const m=max||Math.max(...rows.map(r=>Math.abs(r.v)||0))||1;
+  return `<div class="bars">${rows.map(r=>`<div class="bar-row ${r.cls||""}" ${r.attr||""}><div class="bl">${r.label}${r.sub?`<span class="bs">${r.sub}</span>`:""}</div><div class="bt"><i style="width:${Math.max(.8,Math.abs(r.v||0)/m*100)}%"></i></div><div class="bv">${r.val}${r.val2?`<span class="bs">${r.val2}</span>`:""}</div></div>`).join("")}</div>`;
+}
+/* Woher kommt das Geld? (Ergebnisplan 2027, ohne außerordentliche Hochwasser-Posten) */
+function woher(){
+  const a=k=>v27(item("Ergebnisplan","GESAMT",k))||0, z=n=>v27(Z(n))||0;
+  const est=a("4021000"), gew=a("4013000"), grs=a("4011000")+a("4012000"), ust=a("4022000"), sz=a("4111000");
+  const rows=[
+    [gl("Einkommensteueranteil","Anteil an der Einkommensteuer"),est,"von den Einwohnern","der Anteil an der Einkommensteuer"],
+    [gl("Gewerbesteuer"),gew,"von den Betrieben","die Gewerbesteuer"],
+    ["Gebühren und Entgelte",z(4)+z(5),"z. B. Abfall, Friedhof, Eintritte, Mieten","Gebühren und Entgelte"],
+    [gl("Grundsteuer B","Grundsteuer A und B"),grs,"von Grundstückseigentümern","die Grundsteuer"],
+    ["Zuweisungen und Zuschüsse",z(2)-sz,"von Land und Bund für bestimmte Aufgaben","Zuweisungen und Zuschüsse"],
+    [gl("Schlüsselzuweisungen"),sz,"allgemeine Zuweisung vom Land","die Schlüsselzuweisung"],
+    ["Anteil an der Umsatzsteuer",ust,"","der Anteil an der Umsatzsteuer"],
+    ["Weitere Steuern",z(1)-est-gew-grs-ust,"z. B. Hunde-, Zweitwohnungs-, Übernachtungssteuer, Ausgleichsleistungen des Landes","weitere Steuern"],
+    ["Sonstiges",z(3)+z(6)+z(7)+z(8)+z(9)+(v27(Z(19))||0),"Erstattungen, aufgelöste Zuschüsse, Zinsen u. a.","Sonstiges"]
+  ].map(([l,v,s,p])=>({l,v,s,p})).sort((x,y)=>y.v-x.v);
+  const tot=rows.reduce((s,r)=>s+r.v,0);
+  return {rows,tot};
+}
+/* Wohin geht das Geld? Zuschussbedarf je Bereich nach interner Leistungsverrechnung + Umlagen an den Kreis */
+const BEREICHE = [
+  ["Schulen",["V03"],"Grundschulen, Hauptschule, Realschule, Gymnasium, Offene Ganztagsschule"],
+  ["Straßen, Parken und Nahverkehr",["V12"],"Straßen, Straßenreinigung, Winterdienst, Parkraum, ÖPNV"],
+  ["Feuerwehr, Sicherheit und Ordnung",["V02"],"Feuerwehr, Katastrophenschutz, Ordnungsamt, Wahlen"],
+  ["Grünflächen, Friedhöfe und Wirtschaftswege",["V13"],"Parks, Friedhöfe, Wirtschaftswege, Gewässer"],
+  ["Soziales, Kinder und Jugend",["V05","V06"],"Leistungen für Asylbewerber, Wohngeld, Kitas, Spielplätze, Jugendtreffs"],
+  ["Planen, Bauen und Denkmalschutz",["V09","V10"],"Stadtplanung, Baugenehmigungen, Denkmalpflege"],
+  ["Sport und Bad",["V08"],"Sporthallen, Sportplätze, eifelbad"],
+  ["Kultur, Kurort, Wirtschaft und Tourismus",["V04","V07","V15"],"Museen, Bücherei, Kurbetrieb, Tourismus, Dorfgemeinschaftshäuser, Wirtschaftsförderung"],
+  ["Rat und Verwaltung",["V01"],"Rat, Verwaltungsführung, zentrale Dienste, soweit nicht den Bereichen zugerechnet"],
+  ["Abfall und Umweltschutz",["V11","V14"],"Abfallwirtschaft weitgehend über Gebühren finanziert"]
+];
+function tz(c,z,f=v27){ const it=item("Teilergebnisplan",c,"Z"+z); return it?(f(it)||0):0; }
+function netto(c,f=v27){ const it=item("Teilergebnisplan",c,"Z29")||item("Teilergebnisplan",c,"Z26"); return it?(f(it)||0):0; }
+function wohin(f=v27){
+  const a=k=>f(item("Ergebnisplan","GESAMT",k))||0;
+  const uml=D.items.filter(it=>it.p==="Ergebnisplan"&&it.c==="GESAMT"&&it.k&&/^537/.test(it.k)).reduce((s,it)=>s+(f(it)||0),0);
+  const rows=BEREICHE.map(([n,cs,s])=>({n,cs,s,v:-cs.reduce((t,c)=>t+netto(c,f),0)}));
+  const fin=tz("V16",17,f)-uml+(tz("V16",20,f)-tz("V16",19,f));
+  const deck=tz("V16",10,f);
+  return {uml,rows,fin,deck,sumB:rows.reduce((s,r)=>s+r.v,0)};
+}
+
+/* ============ Start: Der Haushalt in einer Minute ============ */
+function vStart(el){
+  const z28=Z(28), fb=v27(z28), W=woher(), H=wohin();
+  const ein=W.tot, aus=ein-fb, s27=D.satzung.find(s=>s.jahr===2027);
+  const yrs=[2021,2022,2023,2024,2025,2026,2027,2028,2029,2030], vals=yrs.map(y=>cur(z28,y));
+  const allNeg=vals.every(v=>v!=null&&v<0);
+  const top=W.rows[0];
+  const wh=[{n:"An den Kreis Euskirchen",s:gl("Kreisumlage","Kreisumlage, Jugendamtsumlage, ÖPNV-Umlage"),v:H.uml,cls:"hl"},...[...H.rows].sort((a,b)=>b.v-a.v).slice(0,5)];
+  el.innerHTML=`
+  <div class="view-head has-note"><div><div class="eyebrow">Haushalt 2027 · ${gl("Entwurf","Entwurf")} vom 02.11.2026</div><h2>Der Haushalt in einer Minute</h2>
+  <p>Bad Münstereifel plant für 2027 mit Einnahmen von ${mioA(ein)} und Ausgaben von ${mioA(aus)}. Es fehlen ${mioA(fb)}, das sind rund ${jeEW(fb)}. Die Hochwasser-Erstattungen von Land und Bund sind hier nicht mitgezählt, weil ihnen Ausgaben in gleicher Höhe gegenüberstehen.</p></div>
+  <aside class="ki-note" role="note"><b>Hinweis: KI-Analysetool</b>Diese Auswertung wurde mit Hilfe künstlicher Intelligenz erstellt und kann Fehler enthalten. Wichtige Werte bitte im Haushaltsplan der Stadt prüfen.</aside></div>
+  <div class="kpis k4">
+    ${kpi(gl("Ertrag","Einnahmen 2027"),mioA(ein),jeEW(ein))}
+    ${kpi(gl("Aufwand","Ausgaben 2027"),mioA(aus),jeEW(aus))}
+    ${kpi(gl("Fehlbetrag","Es fehlen"),mioA(fb),jeEW(fb))}
+    ${kpi(gl("Haushaltsausgleich","Ausgleich geplant"),String(s27.ausgleich_jahr),"laut Haushaltssicherung ("+gl("HSK")+")")}
+  </div>
+  <div class="grid g2">
+    <section class="panel"><header><div><h3>Die größte Einnahme ist ${top.p}</h3><p>Woher das Geld 2027 kommt · Plan 2027</p></div></header>
+      ${bars(W.rows.map(r=>({label:r.l,sub:r.s,v:r.v,val:mioA(r.v),val2:nf0.format(Math.round(r.v/EW()))+" € je EW"})))}
+      <p class="note">Summe ${mioA(W.tot)}. Dazu kommen ${mioA(fb)}, die nicht gedeckt sind (Fehlbetrag).</p></section>
+    <section class="panel"><header><div><h3>Der größte Ausgabenposten ist die Umlage an den Kreis</h3><p>Wohin das Geld 2027 geht · was nach Gebühren und Zuschüssen aus Steuern bezahlt wird</p></div></header>
+      ${bars(wh.map(r=>({label:esc(r.n),sub:r.s,v:r.v,cls:r.cls,val:mioA(r.v),val2:nf0.format(Math.round(r.v/EW()))+" € je EW"})))}
+      <p class="note">${H.uml>H.sumB?`Die Umlagen an den Kreis (${mioA(H.uml)}) sind höher als der ${gl("Zuschussbedarf")} aller städtischen Aufgaben zusammen (${mioA(H.sumB)}). `:""}<a href="#ausgaben">Alle Bereiche ansehen</a> · Einzelne Posten wie das eifelbad: <a href="#faelle">Besondere Fälle</a></p></section>
+  </div>
+  <section class="panel"><header><div><h3>${allNeg?"Seit 2021 schließt jedes Jahr mit einem Fehlbetrag ab, laut Plan auch bis 2030":"Jahresergebnis 2021 bis 2030"}</h3><p>${gl("Jahresergebnis")} je Jahr in Mio. € · bis 2025 ${gl("Ist")}, ab 2026 Plan</p></div></header>
+    <div class="chart short"><canvas id="cStart" aria-label="Jahresergebnis 2021 bis 2030"></canvas></div>
+    <p class="note">Fehlbeträge verringern die ${gl("Allgemeine Rücklage","allgemeine Rücklage")}. Sie sinkt bis Ende 2027 voraussichtlich auf 21,7 Mio. € (2007: 94,2 Mio. €). Der Haushaltsausgleich ist für ${s27.ausgleich_jahr} vorgesehen.</p></section>
+  <div class="grid g3 cards">
+    <a class="card" href="#rechner"><b>Was zahle ich?</b><span>Grundsteuer und Gewerbesteuer selbst ausrechnen</span></a>
+    <a class="card" href="#investitionen"><b>Was wird gebaut?</b><span>Investitionen 2027, vom Hochwasserschutz bis zur Feuerwehr</span></a>
+    <a class="card" href="#hsk"><b>Wo spart die Stadt?</b><span>Die Maßnahmen der Haushaltssicherung</span></a>
+  </div>`;
+  yUnit="mio";
+  mk("cStart",{type:"bar",data:{labels:yrs,datasets:[{label:"Jahresergebnis",data:vals,backgroundColor:yrs.map(y=>y<=2025?css("--ink-2"):css("--neg")),borderRadius:4,maxBarThickness:44}]},
+    options:baseOpts({plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>" "+saldoW(c.raw)+(yrs[c.dataIndex]<=2025?" (Ist)":" (Plan)")}}}})});
+}
+
+/* ============ Wofür gibt die Stadt Geld aus? ============ */
+function vAusgaben(el){
+  const H=wohin(), H26=wohin(it=>g(it,"2027","A",2026));
+  const rows=[...H.rows].sort((a,b)=>b.v-a.v);
+  const open=new Set();
+  el.innerHTML=`<div class="view-head"><div><div class="eyebrow">Plan 2027 · Teilergebnispläne</div><h2>Wofür gibt die Stadt Geld aus?</h2>
+    <p>Für jeden Bereich zeigt die Liste, was er 2027 unterm Strich kostet: Ausgaben abzüglich Gebühren, Eintrittsgeldern und Zuschüssen. Diesen ${gl("Zuschussbedarf")} bezahlt die Stadt aus Steuern und allgemeinen Zuweisungen. Die Kosten von Bauhof und Gebäudemanagement sind den Bereichen zugerechnet (${gl("Interne Leistungsverrechnung","interne Leistungsverrechnung")}).</p></div></div>
+  <div class="kpis k4">
+    ${kpi("Steuern und allgemeine Zuweisungen",mioA(H.deck),jeEW(H.deck))}
+    ${kpi(gl("Kreisumlage","An den Kreis"),mioA(H.uml),nf0.format(H.uml/H.deck*100)+" % der Steuern und Zuweisungen")}
+    ${kpi(gl("Zuschussbedarf","Städtische Aufgaben"),mioA(H.sumB),jeEW(H.sumB))}
+    ${kpi("Zinsen und Übriges",mioA(H.fin),"u. a. "+gl("Gewerbesteuerumlage")+", Zinsen")}
+  </div>
+  <section class="panel"><header><div><h3>${H.uml>H.sumB?"An den Kreis geht mehr Geld als in alle städtischen Aufgaben zusammen":"Zuschussbedarf je Bereich"}</h3><p>Zuschussbedarf 2027 in Mio. € und je Einwohner · Klick auf einen Bereich zeigt die einzelnen Aufgaben</p></div></header>
+    <div id="aBars"></div>
+    <p class="note">Rechnung: ${mioA(H.deck)} Steuern und allgemeine Zuweisungen − ${mioA(H.uml)} an den Kreis − ${mioA(H.sumB)} für städtische Aufgaben − ${mioA(H.fin)} Zinsen und Übriges = ${saldoW(H.deck-H.uml-H.sumB-H.fin)}. Nach dem ${gl("Globaler Minderaufwand","globalen Minderaufwand")} von 1,07 Mio. € bleibt der Fehlbetrag von 5,41 Mio. €. Einwohner: ${nf0.format(EW())} (2025).</p></section>`;
+  const max=Math.max(H.uml,...rows.map(r=>r.v));
+  const draw=()=>{
+    let html=bars([{label:"An den Kreis Euskirchen",sub:"allgemeine Kreisumlage, Jugendamtsumlage, ÖPNV-Umlage",v:H.uml,cls:"hl",val:mioA(H.uml),val2:jeEW(H.uml).replace(" je Einwohner"," je EW")}],max);
+    rows.forEach(r=>{
+      const r26=H26.rows.find(x=>x.n===r.n), d=r.v-(r26?r26.v:0);
+      html+=`<button type="button" class="bar-btn" data-n="${esc(r.n)}" aria-expanded="${open.has(r.n)}">`+bars([{label:esc(r.n),sub:esc(r.s),v:r.v,val:saldoW(-r.v,"Zuschuss","Überschuss"),val2:jeEW(r.v).replace(" je Einwohner"," je EW")+(Math.abs(d)>=50000?` · ${mio1(Math.abs(d))} Mio. € ${d>0?"mehr":"weniger"} als 2026`:"")}],max)+`</button>`;
+      if(open.has(r.n)){
+        const ps=Object.entries(D.produkte).filter(([c,p])=>p.e==="Produkt"&&r.cs.includes(p.pb)).map(([c,p])=>({c,p,v:netto(c),a:tz(c,17)+tz(c,28),e:tz(c,10)+tz(c,27)})).filter(x=>x.a||x.e).sort((a,b)=>a.v-b.v);
+        html+=`<div class="sub-list">${ps.map(x=>`<div class="sub-row"><span>${esc(x.p.n)}</span><span class="muted small">Kosten ${mioA(x.a)} · Einnahmen ${mioA(x.e)}</span><b>${saldoW(x.v,"Zuschuss","Überschuss")}</b></div>`).join("")}</div>`;
+      }
+    });
+    const box=document.getElementById("aBars"); box.innerHTML=html;
+    box.querySelectorAll(".bar-btn").forEach(b=>b.onclick=()=>{ const n=b.dataset.n; open.has(n)?open.delete(n):open.add(n); draw(); });
+  };
+  draw();
+}
+
+/* ============ Was zahle ich? Steuerrechner ============ */
+function parseDE(s){ s=String(s||"").replace(/[\s€]/g,""); if(!s) return null; s=s.replace(/\.(?=\d{3}(\D|$))/g,"").replace(",","."); const v=parseFloat(s); return isNaN(v)?null:v; }
+function vRechner(el){
+  const s26=D.satzung.find(s=>s.jahr===2026), s27=D.satzung.find(s=>s.jahr===2027);
+  const a=k=>v27(item("Ergebnisplan","GESAMT",k))||0;
+  const T={
+    b:{n:"Grundsteuer B",k:"b",who:"für Wohn- und Geschäftsgrundstücke",
+       steps:[["2026",s26.hebesatz_grundsteuer_b,"Haushalt 2026"],["2027",s27.hebesatz_grundsteuer_b,"Entwurf Haushalt 2027"],["ab 2028",985,"geplant laut HSK"]],
+       ertrag:a("4012000"),nrw:[D.nrw.grstb_mittel_nrw,"NRW-Mittel 2026"]},
+    a:{n:"Grundsteuer A",k:"a",who:"für land- und forstwirtschaftliche Flächen",
+       steps:[["2026",s26.hebesatz_grundsteuer_a,"Haushalt 2026"],["2027",s27.hebesatz_grundsteuer_a,"Entwurf Haushalt 2027"]],
+       ertrag:a("4011000"),nrw:null},
+    gew:{n:"Gewerbesteuer",k:"gew",who:"für Gewerbebetriebe",
+       steps:[["2026",s26.hebesatz_gewerbesteuer,"Haushalt 2026"],["2027",s27.hebesatz_gewerbesteuer,"Entwurf Haushalt 2027"],["ab 2028",540,"geplant laut HSK"],["ab 2033",560,"geplant laut HSK"]],
+       ertrag:a("4013000"),nrw:[D.nrw.gewst_median_nrw,"NRW-Median 2026"]}
+  };
+  let t=store("hm-calc-t"); if(!T[t]) t="b";
+  let mode="mb";
+  el.innerHTML=`<div class="view-head"><div><div class="eyebrow">Steuerrechner</div><h2>Was zahle ich?</h2>
+    <p>Hier können Sie ausrechnen, wie viel Grundsteuer oder Gewerbesteuer Sie in Bad Münstereifel zahlen und was die geplanten Änderungen der ${gl("Hebesatz","Hebesätze")} für Sie bedeuten. Ihre Eingabe bleibt auf Ihrem Gerät und wird nicht gespeichert.</p></div>
+    <div class="seg" role="group" aria-label="Steuerart">${Object.values(T).map(x=>`<button type="button" data-t="${x.k}" aria-pressed="${x.k===t}">${x.n}</button>`).join("")}</div></div>
+  <div class="grid g-73">
+    <section class="panel calc">
+      <header><div><h3 id="rTitle"></h3><p id="rWho"></p></div></header>
+      <div class="seg" role="group" aria-label="Eingabe" id="rMode"><button type="button" data-m="mb" aria-pressed="true">Ich kenne den Messbetrag</button><button type="button" data-m="st" aria-pressed="false">Ich kenne meine Steuer 2026</button></div>
+      <label class="calc-in"><span id="rLab"></span><input id="rIn" type="text" inputmode="decimal" autocomplete="off" placeholder="z. B. 50,00"><small id="rHelp"></small></label>
+      <div id="rOut" aria-live="polite"></div>
+    </section>
+    <section class="panel"><header><div><h3>So funktioniert die Rechnung</h3></div></header>
+      <div class="prose small" id="rHow"></div></section>
+  </div>
+  <section class="panel"><header><div><h3 id="cmpTitle"></h3><p id="cmpSub"></p></div></header><div id="rCmp"></div>
+    <p class="note">Vergleich bei gleichem Messbetrag. In anderen Kommunen hätte dasselbe Grundstück wegen anderer Bodenrichtwerte meist einen anderen Messbetrag. Hebesätze der Nachbarkommunen aus Satzungen bzw. Zusammenstellungen des Bundes der Steuerzahler NRW (Stand 2026, nicht amtlich).</p></section>`;
+  const inp=document.getElementById("rIn");
+  const render=()=>{
+    const X=T[t], base=X.steps[0][1], raw=parseDE(inp.value);
+    const mb = raw==null?null:(mode==="mb"?raw:raw/(base/100));
+    document.getElementById("rTitle").textContent=X.n;
+    document.getElementById("rWho").textContent="Steuer "+X.who;
+    document.getElementById("rLab").innerHTML=mode==="mb"?`${gl("Messbetrag")} in €`:`Ihre ${esc(X.n)} pro Jahr 2026 in € (laut Bescheid)`;
+    document.getElementById("rHelp").textContent=mode==="mb"
+      ? (t==="gew"?"Steht im Gewerbesteuermessbescheid des Finanzamts.":"Steht im Grundsteuermessbescheid des Finanzamts und meist auch im Grundsteuerbescheid der Stadt.")
+      : `Wir rechnen daraus den Messbetrag zurück (Hebesatz 2026: ${nf0.format(base)} v.H.).`;
+    const f2=v=>nf2.format(v)+" €";
+    if(mb==null||mb<=0){ document.getElementById("rOut").innerHTML=`<p class="muted small" style="margin:12px 0 0">Geben Sie einen Betrag ein, dann erscheint hier Ihre Steuer.</p>`; }
+    else {
+      const st=X.steps.map(([j,h,q])=>({j,h,q,v:mb*h/100}));
+      const v27s=st[1].v;
+      document.getElementById("rOut").innerHTML=`
+        <div class="calc-big"><span>2027 zahlen Sie</span><b>${f2(v27s)}</b><span>im Jahr, also ${f2(v27s/4)} pro Quartal</span></div>
+        <div class="tbl-wrap" style="max-height:none"><table><thead><tr><th class="l">Jahr</th><th>Hebesatz</th><th>Steuer pro Jahr</th><th>Änderung zu 2026</th><th class="l">Stand</th></tr></thead>
+        <tbody>${st.map(s=>`<tr><td class="l">${s.j}</td><td>${nf0.format(s.h)} v.H.</td><td><b>${f2(s.v)}</b></td><td>${Math.abs(s.v-st[0].v)<0.005?"±0":((s.v>st[0].v?"+":"−")+f2(Math.abs(s.v-st[0].v)))}</td><td class="l small muted">${s.q}</td></tr>`).join("")}</tbody></table></div>
+        <p class="note">Messbetrag ${f2(mb)}. Geplante Hebesätze ab 2028 stehen im Haushaltssicherungskonzept; der Stadtrat beschließt sie jeweils mit der Haushaltssatzung.</p>`;
+    }
+    const hp=X.ertrag/st0(X);
+    document.getElementById("rHow").innerHTML=`<p><b>Steuer pro Jahr = ${gl("Messbetrag")} × ${gl("Hebesatz")} ÷ 100</b></p>
+      <p>Den Messbetrag setzt das Finanzamt fest. Den Hebesatz beschließt der Stadtrat jedes Jahr mit der Haushaltssatzung. Bei 960 v.H. und einem Messbetrag von 50 € sind das 50 × 960 ÷ 100 = 480 € im Jahr.</p>
+      ${t==="gew"?`<p>Der Messbetrag der Gewerbesteuer ist 3,5 % des Gewerbeertrags. Einzelunternehmen und Personengesellschaften haben einen Freibetrag von 24.500 €.</p>`:""}
+      <p>Für die Stadt bringt ein Hebesatzpunkt bei der ${esc(X.n)} rund ${nf0.format(Math.round(hp/10)*10)} € im Jahr, 10 Punkte also rund ${nf0.format(Math.round(hp*10/100)*100)} €. Geplant sind 2027 insgesamt ${mioA(X.ertrag)}.</p>`;
+    const ks=D.kreis.filter(k=>k[X.k]!=null).sort((x,y)=>y[X.k]-x[X.k]);
+    const rank=ks.findIndex(k=>k.g==="Bad Münstereifel")+1, avg=ks.reduce((s,k)=>s+k[X.k],0)/ks.length;
+    document.getElementById("cmpTitle").textContent=`Bad Münstereifel hat ${rank===1?"den höchsten":`den ${rank}.-höchsten`} Hebesatz der ${ks.length} erfassten Kommunen im Kreis Euskirchen`;
+    document.getElementById("cmpSub").textContent=mb&&mb>0?`Was Sie bei Ihrem Messbetrag von ${f2(mb)} anderswo zahlen würden`:`Hebesätze ${X.n} in v.H. · mit Messbetrag sehen Sie die Steuer in Euro`;
+    const cmp=ks.map(k=>({label:esc(k.g),v:k[X.k],cls:k.g==="Bad Münstereifel"?"hl":"ref",val:mb&&mb>0?f2(mb*k[X.k]/100):nf0.format(k[X.k])+" v.H.",val2:mb&&mb>0?nf0.format(k[X.k])+" v.H.":""}));
+    cmp.push({label:"Mittel der erfassten Kommunen im Kreis",v:avg,cls:"ref avg",val:mb&&mb>0?f2(mb*avg/100):nf0.format(avg)+" v.H.",val2:mb&&mb>0?nf0.format(avg)+" v.H.":""});
+    if(X.nrw) cmp.push({label:X.nrw[1],v:X.nrw[0],cls:"ref avg",val:mb&&mb>0?f2(mb*X.nrw[0]/100):nf0.format(X.nrw[0])+" v.H.",val2:mb&&mb>0?nf0.format(X.nrw[0])+" v.H.":""});
+    document.getElementById("rCmp").innerHTML=bars(cmp);
+  };
+  function st0(X){ return X.steps[1][1]; }
+  inp.oninput=render;
+  el.querySelectorAll('.view-head .seg button').forEach(b=>b.onclick=()=>{ t=b.dataset.t; store("hm-calc-t",t); el.querySelectorAll('.view-head .seg button').forEach(x=>x.setAttribute("aria-pressed",x===b)); render(); });
+  document.querySelectorAll("#rMode button").forEach(b=>b.onclick=()=>{ mode=b.dataset.m; document.querySelectorAll("#rMode button").forEach(x=>x.setAttribute("aria-pressed",x===b)); render(); });
+  render();
+}
+
+/* ============ Begriffe erklärt ============ */
+/* ============ Impressum ============ */
+/* Angaben hier eintragen. Felder in eckigen Klammern sind Platzhalter. */
+const IMPRESSUM = {
+  name:    "Martin Finder",
+  strasse: "Romulusstraße 22",
+  ort:     "53902 Bad Münstereifel",
+  email:   "info@martin-finder.de",
+  stand:   "November 2026"
+};
+function vImpressum(el){
+  const I=IMPRESSUM, f=x=>/^\[.*\]$/.test(x)?`<span class="ph">${esc(x)}</span>`:esc(x);
+  const adr=`${f(I.name)}<br>${f(I.strasse)}<br>${f(I.ort)}`;
+  el.innerHTML=`<div class="view-head"><div><div class="eyebrow">Rechtliches</div><h2>Impressum</h2><p>Angaben zum Anbieter dieser Seite und Hinweise zum Datenschutz.</p></div></div>
+  <div class="grid g2">
+  <section class="panel prose">
+    <h3 style="margin-top:0">Angaben gemäß § 5 DDG</h3>
+    <p>${adr}</p>
+    <p>E-Mail: ${f(I.email)}</p>
+    <h3>Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV</h3>
+    <p>${adr}</p>
+    <h3>Über dieses Angebot</h3>
+    <p>Der Haushaltsmonitor ist ein privates, nicht kommerzielles Informationsangebot. Er ist parteipolitisch neutral und wird von keiner Partei, Fraktion oder Organisation betrieben oder finanziert. Er ist kein Angebot der Stadt Bad Münstereifel.</p>
+    <p>Die Auswertungen beruhen ausschließlich auf öffentlich zugänglichen Haushaltsplänen und Jahresabschlüssen der Stadt (siehe <a href="#quellen">Daten und Methode</a>).</p>
+    <h3>Hinweis zur KI-Unterstützung und Haftung</h3>
+    <p>Die Daten wurden mit Unterstützung künstlicher Intelligenz aus den Haushalts-PDFs ausgelesen und ausgewertet. Trotz Prüfung können Fehler enthalten sein. Alle Angaben sind ohne Gewähr. Maßgeblich sind allein die von der Stadt Bad Münstereifel veröffentlichten Haushaltspläne und Beschlüsse. Hinweise auf Fehler bitte per E-Mail an die oben genannte Adresse.</p>
+  </section>
+  <section class="panel prose">
+    <h3 style="margin-top:0">Datenschutz</h3>
+    <p><b>Verantwortlicher</b> im Sinne der DSGVO ist die oben genannte Person.</p>
+    <p><b>Keine Erhebung durch diese Seite.</b> Der Haushaltsmonitor verwendet keine Cookies, kein Tracking, keine Analysewerkzeuge und keine Formulare. Ihre Auswahl (Ansicht Einfach/Erweitert, Darstellung hell/dunkel) wird nur lokal in Ihrem Browser gespeichert und nicht übertragen.</p>
+    <p><b>Hosting.</b> Die Seite wird über GitHub Pages bereitgestellt (GitHub Inc., 88 Colin P. Kelly Jr. St., San Francisco, CA 94107, USA). Beim Aufruf verarbeitet GitHub technisch notwendige Daten wie IP-Adresse, Zeitpunkt und Browserangaben, um die Seite auszuliefern und die Sicherheit zu gewährleisten. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse an einer sicheren und zuverlässigen Bereitstellung). GitHub ist unter dem EU-US Data Privacy Framework zertifiziert. Details: <a href="https://docs.github.com/de/site-policy/privacy-policies/github-general-privacy-statement" rel="noopener">Datenschutzerklärung von GitHub</a>.</p>
+    <p><b>Keine Inhalte von Drittanbietern.</b> Alle Bestandteile der Seite (Programm, Daten und die Diagramm-Bibliothek Chart.js, MIT-Lizenz) werden direkt von GitHub Pages ausgeliefert. Es werden keine Schriften, Skripte oder sonstigen Inhalte von fremden Servern nachgeladen.</p>
+    <p><b>Kontakt per E-Mail.</b> Wenn Sie eine E-Mail schreiben, werden Ihre Angaben nur zur Bearbeitung Ihres Anliegens verwendet und nicht weitergegeben.</p>
+    <p><b>Ihre Rechte.</b> Sie haben das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung, Widerspruch und Datenübertragbarkeit (Art. 15–21 DSGVO) sowie das Recht auf Beschwerde bei einer Aufsichtsbehörde, in Nordrhein-Westfalen bei der Landesbeauftragten für Datenschutz und Informationsfreiheit NRW.</p>
+    <p class="small muted">Stand: ${esc(I.stand)}</p>
+  </section>
+  </div>`;
+}
+function vGlossar(el){
+  const ks=Object.keys(GLOSS).sort((a,b)=>a.localeCompare(b,"de"));
+  el.innerHTML=`<div class="view-head"><div><div class="eyebrow">Glossar</div><h2>Begriffe erklärt</h2>
+    <p>Die wichtigsten Fachbegriffe aus dem Haushalt in einfachen Worten. Überall in der App führt ein ⓘ hinter einem Begriff zu dieser Erklärung.</p></div>
+    <div class="controls"><div class="ctl"><label for="gQ">Suche</label><input id="gQ" type="search" placeholder="Begriff"></div></div></div>
+  <section class="panel"><dl class="gloss" id="gList"></dl></section>`;
+  const draw=()=>{ const q=document.getElementById("gQ").value.trim().toLowerCase();
+    document.getElementById("gList").innerHTML=ks.filter(k=>!q||(k+" "+GLOSS[k]).toLowerCase().includes(q)).map(k=>`<div><dt>${esc(k)}</dt><dd>${esc(GLOSS[k])}</dd></div>`).join("")||'<p class="muted">Kein Begriff gefunden.</p>'; };
+  document.getElementById("gQ").oninput=draw; draw();
+}
+
+/* ============ Besondere Fälle im Zeitverlauf ============ */
+function synth(parts){ const v={}; parts.forEach(([it,f])=>{ if(!it) return; Object.entries(it.v||{}).forEach(([d,o])=>{ v[d]=v[d]||{}; Object.entries(o).forEach(([k,x])=>{ if(typeof x!=="number") return; v[d][k]=(v[d][k]||0)+x*(f??1); }); }); }); return {v}; }
+const GAp = re => D.items.filter(it=>it.p==="Ergebnisplan"&&it.c==="GESAMT"&&it.k&&re.test(it.k)).map(it=>[it,1]);
+const TPp = (c,z,f=1) => [item("Teilergebnisplan",c,"Z"+z),f];
+const TKp = (c,k,f=1) => [item("Teilergebnisplan",c,k),f];
+const INVit = (nr,part="aus") => { const m=D.inv.find(x=>x.nr===nr); if(!m) return null; const v={}; Object.entries(m.v).forEach(([d,o])=>{ if(o[part]) v[d]=o[part]; }); return {v,m}; };
+const cy = (it,y) => it?cur(it,y):null;
+const sumY = (it,ys) => ys.reduce((s,y)=>s+(cy(it,y)||0),0);
+const MF = v => v==null||isNaN(v) ? "–" : (Math.abs(v)<1e7 ? nf2.format(Math.abs(v)/1e6) : nf1.format(Math.abs(v)/1e6))+" Mio. €";
+const pctCh = (a,b) => a?nf0.format((b-a)/Math.abs(a)*100)+" %":"–";
+
+const FAELLE = [
+ {id:"bad", t:"eifelbad", s:"Familien-, Schul- und Vereinsbad", f(){
+   const c="V084251", Zs=synth([TPp(c,29,-1)]), K=synth([TPp(c,17),TPp(c,28)]), E=synth([TPp(c,10),TPp(c,27)]);
+   const Ein=synth([TKp(c,"4321161"),TKp(c,"4321341")]), ent=y=>cy(Ein,y);
+   const acc=(k,y)=>cy(synth([TKp(c,k)]),y), ilv=y=>cy(synth([TKp(c,"5811060")]),y);
+   const m23=D.hsk.find(h=>h.nr==="M23"&&h.doc==="Haushalt_2027");
+   return {title:`Zuschuss für das eifelbad: ${MF(cy(Zs,2025))} im Ist 2025, ${MF(cy(Zs,2027))} im Plan 2027, ${MF(cy(Zs,2028))} im Plan 2028`,
+     lead:"Das eifelbad ist das städtische Familienbad mit Sauna und Wohnmobilpark. Es dient auch dem Schul- und Vereinsschwimmen und zählt zu den Voraussetzungen für den Kurortstatus. Im Haushalt ist es ein eigenes Produkt im Bereich Sportförderung.",
+     kpis:[["Zuschuss 2027",MF(cy(Zs,2027)),jeEW(cy(Zs,2027))],["Kosten 2027",MF(cy(K,2027)),`Ist 2025: ${MF(cy(K,2025))}`],["Eintritte Bad und Sauna 2027",MF(ent(2027)),`Plan 2026: ${MF(ent(2026))} · Ist 2025: ${MF(ent(2025))}`],["Stellen laut Produktplan",nf1.format(D.pinfo[c]?.stellen||0),"Haushalt 2027"]],
+     series:[{label:"Kosten",it:K,color:css("--s2")},{label:"Einnahmen",it:E,color:css("--s3")},{label:"Zuschuss",it:Zs,color:css("--s1"),w:3.5}], fan:Zs, fanLabel:"Zuschuss",
+     facts:[(()=>{ const ys=[2021,2022,2023,2024,2025], pk=ys.reduce((b,y)=>(cy(Zs,y)||0)>(cy(Zs,b)||0)?y:b,2021); return `Der bisher höchste Zuschuss fiel ${pk} an: ${MF(cy(Zs,pk))} bei Kosten von ${MF(cy(K,pk))}, darunter ${MF(acc("5215000",pk))} für die Gebäudeinstandhaltung.`; })(),
+       `Für 2027 sind Eintritte für Bad und Sauna von ${MF(ent(2027))} geplant. Im Plan 2026 waren es ${MF(ent(2026))}, für 2028 sind ${MF(ent(2028))} angesetzt. Im Ist 2025 kamen ${MF(ent(2025))} zusammen.`,
+       `Auch die Kosten sinken 2027: fremde Badeaufsicht ${eur(Math.round(acc("5291150",2027)/1000)*1000)} statt ${eur(Math.round(acc("5291150",2026)/1000)*1000)}, Gebäudeinstandhaltung ${eur(Math.round(acc("5215000",2027)/1000)*1000)} statt ${eur(Math.round(acc("5215000",2026)/1000)*1000)}, zugerechnete Verwaltungskosten ${eur(Math.round(ilv(2027)/1000)*1000)} statt ${eur(Math.round(ilv(2026)/1000)*1000)}.`,
+       m23?`HSK-Maßnahme M23: ${esc(m23.beschreibung)} Ab 2027 sind dafür ${eur(Math.abs(m23.werte["2027"]))} pro Jahr angesetzt.`:""],
+     open:["Der Haushalt erläutert nicht, warum für 2027 deutlich weniger Eintritte und zugleich deutlich weniger Kosten geplant sind als für 2026 und 2028."],
+     src:"Produkt 084251 eifelbad (Teilergebnisplan, Zeilen 10, 17, 27 bis 29), Konten 4321161 und 4321341, HSK-Maßnahme M23"};
+ }},
+ {id:"kreis", t:"Umlagen an den Kreis", s:"Kreis-, Jugendamts-, ÖPNV-Umlage", f(){
+   const T=synth(GAp(/^537/)), al=synth(GAp(/^5374000$/)), ja=synth(GAp(/^5375000$/)), oe=synth(GAp(/^537(6000|6100)$/));
+   const deck=synth([[Z(1),1],[item("Ergebnisplan","GESAMT","4111000"),1]]), q=y=>cy(T,y)/cy(deck,y)*100;
+   return {title:`Die Umlagen an den Kreis steigen von ${MF(cy(T,2021))} (2021) auf ${MF(cy(T,2027))} (2027), das sind ${pctCh(cy(T,2021),cy(T,2027))} mehr`,
+     lead:"Die Stadt zahlt dem Kreis Euskirchen jedes Jahr Umlagen, mit denen der Kreis seine Aufgaben finanziert. Es ist der größte Ausgabenposten des Haushalts.",
+     kpis:[["Umlagen 2027",MF(cy(T,2027)),jeEW(cy(T,2027))],["Anstieg seit 2021",pctCh(cy(T,2021),cy(T,2027)),`2021: ${MF(cy(T,2021))}`],["Anteil an Steuern und Schlüsselzuweisungen",nf0.format(q(2027))+" %",`2021: ${nf0.format(q(2021))} % · 2025: ${nf0.format(q(2025))} %`],["Plan 2030",MF(cy(T,2030)),"laut Haushalt 2027"]],
+     series:[{label:"Allgemeine Kreisumlage",it:al,color:css("--s1")},{label:"Jugendamtsumlage",it:ja,color:css("--s2")},{label:"ÖPNV-Umlage",it:oe,color:css("--s3")}], stack:true, fan:T, fanLabel:"Umlagen gesamt",
+     facts:[`Allgemeine Kreisumlage: ${MF(cy(al,2021))} (2021) → ${MF(cy(al,2027))} (2027). Jugendamtsumlage: ${MF(cy(ja,2021))} → ${MF(cy(ja,2027))}. ÖPNV-Umlage: ${MF(cy(oe,2021))} → ${MF(cy(oe,2027))}.`,
+       "Die Höhe ergibt sich aus den Umlagesätzen, die der Kreistag beschließt, und aus der Steuerkraft der Stadt einschließlich der Schlüsselzuweisungen.",
+       `Für die Jahre bis 2030 rechnet der Haushalt mit weiter steigenden Umlagen (${MF(cy(T,2030))} im Jahr 2030).`],
+     open:["Die Werte ab 2027 beruhen auf den Annahmen der Stadt; die endgültige Höhe hängt vom Kreishaushalt ab."],
+     src:"Ergebnisplan, Konten 5374000, 5375000, 5376000 und 5376100"};
+ }},
+ {id:"gew", t:"Gewerbesteuer und Schlüsselzuweisungen", s:"Zwei Einnahmen, die zusammenhängen", f(){
+   const G=synth(GAp(/^4013/)), S=synth(GAp(/^4111000$/)), Sum=synth([...GAp(/^4013/),...GAp(/^4111000$/)]);
+   const ys=[2021,2022,2023,2024,2025,2026,2027], gv=ys.map(y=>cy(G,y)), sv=ys.map(y=>cy(S,y));
+   const mm=a=>[Math.min(...a),Math.max(...a)];
+   const [g1,g2]=mm(gv), [s1,s2]=mm(sv);
+   return {title:`Die Gewerbesteuer schwankt zwischen ${mio1(g1)} und ${mio1(g2)} Mio. €, die Schlüsselzuweisungen zwischen ${mio1(s1)} und ${mio1(s2)} Mio. € (2021 bis 2027)`,
+     lead:"Die Gewerbesteuer ist nach dem Einkommensteueranteil die zweitgrößte Einnahme. Die Schlüsselzuweisungen des Landes hängen von der Steuerkraft der Stadt ab. Deshalb sollte man beide gemeinsam betrachten.",
+     kpis:[["Gewerbesteuer 2027",MF(cy(G,2027)),`Ist 2025: ${MF(cy(G,2025))}`],["Schlüsselzuweisungen 2027",MF(cy(S,2027)),`Plan 2026: ${MF(cy(S,2026))}`],["Zusammen 2027",MF(cy(Sum,2027)),`Ist 2025: ${MF(cy(Sum,2025))}`],["Gewerbesteuer-Hebesatz",nf0.format(D.satzung.find(s=>s.jahr===2027).hebesatz_gewerbesteuer)+" v.H.","540 v.H. ab 2028 laut HSK"]],
+     series:[{label:"Gewerbesteuer",it:G,color:css("--s1")},{label:"Schlüsselzuweisungen",it:S,color:css("--s2")},{label:"Zusammen",it:Sum,color:css("--ink-2"),w:1.5}], fan:G, fanLabel:"Gewerbesteuer",
+     facts:[`Die Schlüsselzuweisungen richten sich nach der Steuerkraft eines zurückliegenden Zeitraums. Nach Jahren mit hoher Gewerbesteuer sinken sie: 2023 lag die Gewerbesteuer bei ${MF(cy(G,2023))}, 2024 lagen die Schlüsselzuweisungen bei ${MF(cy(S,2024))}. 2025 lag die Gewerbesteuer bei ${MF(cy(G,2025))}, für 2027 sind ${MF(cy(S,2027))} Schlüsselzuweisungen angesetzt.`,
+       `Ab 2028 rechnet der Haushalt wieder mit ${MF(cy(S,2028))} Schlüsselzuweisungen und mit steigender Gewerbesteuer (${MF(cy(G,2030))} im Jahr 2030).`,
+       "Der Ansatz der Schlüsselzuweisungen 2027 beruht auf der Modellrechnung des Landes zum Gemeindefinanzierungsgesetz 2027."],
+     open:[],
+     src:"Ergebnisplan, Konten 4013000 und 4013010 (Gewerbesteuer), 4111000 (Schlüsselzuweisungen)"};
+ }},
+ {id:"flut", t:"Flut 2021 und Wiederaufbau", s:"Erstattungen und Wiederaufbau", f(){
+   const A=Z(24), Er=Z(23), ys=[2021,2022,2023,2024,2025];
+   const wa=(D.mass?.massnahmen||[]).filter(m=>m.thema==="Wiederaufbau Flut 2021");
+   const w3=wa.reduce((s,m)=>s+(m.summe3||0),0);
+   const lg=INVit("I1262023"), lgG=lg?.m.v["2027"]?.aus?.Gesamt, lgG24=lg?.m.v["2024"]?.aus?.Gesamt;
+   return {title:`Flutfolgen: 2021 bis 2025 ${MF(sumY(A,ys))} außerordentliche Aufwendungen und ${MF(sumY(Er,ys))} Erstattungen`,
+     lead:"Die Schäden der Flut vom Juli 2021 und ihre Erstattung durch Land und Bund werden als außerordentliche Aufwendungen und Erträge gebucht. Sie gleichen sich weitgehend aus und tauchen deshalb im Jahresergebnis kaum auf. Dazu kommen Investitionen für den Wiederaufbau.",
+     kpis:[["Außerordentlicher Aufwand 2021–2025",MF(sumY(A,ys)),"Ist"],["Plan 2026 und 2027",MF(sumY(A,[2026,2027])),`2027: ${MF(cy(A,2027))}`],["Wiederaufbau-Investitionen 2027–2029",MF(w3),`${wa.length} Maßnahmen laut Investitionsprogramm 2027`],["Gerätehaus Löschgruppe Bad Münstereifel",MF(lgG),`Gesamtkosten; Haushalt 2024: ${MF(lgG24)}`]],
+     series:[{label:"Außerordentliche Aufwendungen",it:A,color:css("--s2")},{label:"Außerordentliche Erträge (Erstattungen)",it:Er,color:css("--s3")}], fan:A, fanLabel:"Außerordentliche Aufwendungen",
+     facts:[`Höchster Wert bisher: ${MF(Math.max(...ys.map(y=>cy(A,y)||0)))} im Jahr ${ys.reduce((b,y)=>(cy(A,y)||0)>(cy(A,b)||0)?y:b,2021)}. Für 2026 und 2027 sind zusammen ${MF(sumY(A,[2026,2027]))} geplant.`,
+       `Größte Wiederaufbau-Maßnahmen 2027 bis 2029: ${[...wa].sort((a,b)=>b.summe3-a.summe3).slice(0,3).map(x=>`${esc(x.name.replace(/^Wiederaufbau\s*/,"").replace(/^LG /,"Löschgruppe "))} (${MF(x.summe3)})`).join(", ")}.`,
+       "Fördermittel fließen oft erst nach dem Verwendungsnachweis. Bis dahin finanziert die Stadt die Maßnahmen mit Liquiditätskrediten vor."],
+     open:[],
+     src:"Ergebnisplan, Zeilen 23 und 24 (außerordentliche Erträge und Aufwendungen); Investitionsmaßnahmen „Wiederaufbau …“ im Haushalt 2027"};
+ }},
+ {id:"hws", t:"Hochwasserschutz", s:"Größte Investition", f(){
+   const A=INVit("I5521005"), E=INVit("I5521005","ein"), m=A.m;
+   const ges=d=>m.v[d]?.aus?.Gesamt;
+   return {title:`Hochwasserschutz: Gesamtkosten ${MF(ges("2027"))}, für 2027 bis 2029 je rund ${MF(cy(A,2028))} eingeplant`,
+     lead:"Der Hochwasserschutz ist mit Abstand die größte Investition der Stadt. Er wird überwiegend vom Land gefördert. Die Grafik zeigt die Auszahlungen je Jahr.",
+     kpis:[["Gesamtkosten",MF(ges("2027")),`Haushalt 2024: ${MF(ges("2024"))}`],["Auszahlungen 2027–2029",MF(sumY(A,[2027,2028,2029])),`2027: ${MF(cy(A,2027))}`],["Förderung 2027",MF(cy(E,2027)),`${nf0.format(cy(E,2027)/cy(A,2027)*100)} % der Auszahlungen 2027`],["Ausgegeben 2025",MF(cy(A,2025)),`geplant waren ${MF(g(A,"2025","A",2025))}`]],
+     series:[{label:"Auszahlungen",it:A,color:css("--s1")},{label:"Einzahlungen (Förderung)",it:E,color:css("--s3")}], fan:A, fanLabel:"Auszahlungen",
+     facts:[`Die geplanten Gesamtkosten sind mit jedem Haushalt gestiegen: Haushalt 2023 ${MF(ges("2023"))}, Haushalt 2024 ${MF(ges("2024"))}, Haushalt 2026 ${MF(ges("2026"))}, Haushalt 2027 ${MF(ges("2027"))}.`,
+       `Für 2025 waren im Haushalt 2025 ${MF(g(A,"2025","A",2025))} eingeplant; ausgegeben wurden ${MF(cy(A,2025))}.`,
+       `2027 sind ${MF(cy(A,2027))} geplant, davon ${MF(cy(A,2027)-cy(E,2027))} ohne Förderung.`],
+     open:["Mit „Frühere Planungen zeigen“ wird sichtbar, wie sich der Zeitplan von Haushalt zu Haushalt verschoben hat."],
+     src:"Investitionsmaßnahme I5521005 Hochwasserschutz (Teilfinanzplan, Teil B) in den Haushalten 2023 bis 2027"};
+ }},
+ {id:"fluecht", t:"Geflüchtete", s:"Leistungen und Erstattungen", f(){
+   const c="V053131", K=synth([TPp(c,17),TPp(c,28)]), E=synth([TPp(c,10),TPp(c,27)]), Zs=synth([TPp(c,29,-1)]);
+   const Fl=synth([TKp(c,"4141190")]), Fl2=synth([TKp("V053511","4141190")]), m17=D.hsk.find(h=>h.nr==="M17"&&h.doc==="Haushalt_2027");
+   const ys=[2021,2022,2023,2024,2025], pk=ys.reduce((b,y)=>(cy(K,y)||0)>(cy(K,b)||0)?y:b,2021);
+   return {title:`Leistungen für Asylbewerber: Zuschuss ${MF(cy(Zs,2025))} im Ist 2025, ${MF(cy(Zs,2027))} im Plan 2027`,
+     lead:"Die Stadt bringt Geflüchtete unter und zahlt Leistungen nach dem Asylbewerberleistungsgesetz. Das Land erstattet einen Teil der Kosten nach dem Flüchtlingsaufnahmegesetz (FlüAG).",
+     kpis:[["Aufwand 2027",MF(cy(K,2027)),`Höchstwert ${pk}: ${MF(cy(K,pk))}`],["Erträge 2027",MF(cy(E,2027)),`davon FlüAG-Erstattung ${MF(cy(Fl,2027))}`],["Zuschuss 2027",MF(cy(Zs,2027)),jeEW(cy(Zs,2027))],["HSK M17 ab 2027",m17?MF(Math.abs(m17.werte["2027"])):"–","weniger Aufwand geplant"]],
+     series:[{label:"Aufwand",it:K,color:css("--s2")},{label:"Erträge",it:E,color:css("--s3")},{label:"Zuschuss",it:Zs,color:css("--s1"),w:3.5}], fan:Zs, fanLabel:"Zuschuss",
+     facts:[`Aufwand und Erstattungen erreichten ${pk} ihren bisherigen Höchststand (Aufwand ${MF(cy(K,pk))}, Erträge ${MF(cy(E,pk))}).`,
+       m17?`HSK-Maßnahme M17 setzt ab 2027 ${MF(Math.abs(m17.werte["2027"]))} weniger Aufwand an, 2030 ${MF(Math.abs(m17.werte["2030"]))}. Begründung im HSK: ${esc(m17.beschreibung)}`:"",
+       `Zum Vergleich: Im Produkt „Leistungen für Asylbewerber“ ist für 2027 ein Aufwand von ${MF(cy(K,2027))} geplant. Weitere ${MF(cy(Fl2,2027))} FlüAG-Erstattung sind im Produkt „Soziale Einrichtungen, Rentenberatung und Wohngeld“ gebucht.`],
+     open:["In welchen Produkten und Konten die Einsparung aus M17 gebucht ist, geht aus dem Produktplan nicht hervor."],
+     src:"Produkt 053131 Leistungen für Asylbewerber (Teilergebnisplan), Konto 4141190 (FlüAG), HSK-Maßnahme M17"};
+ }},
+ {id:"gebaeude", t:"Gebäudeinstandhaltung", s:"Unterhalt aller städtischen Gebäude", f(){
+   const I=synth(GAp(/^5215000$/)), ist=[2021,2022,2023,2024,2025].map(y=>cy(I,y)), avg=(ist[1]+ist[2]+ist[3]+ist[4])/4;
+   const top=Object.entries(D.produkte).filter(([c,p])=>p.e==="Produkt").map(([c,p])=>({n:p.n,v:cy(synth([TKp(c,"5215000")]),2025)||0})).sort((a,b)=>b.v-a.v).slice(0,3);
+   const under=Math.min(...ist)>cy(I,2028);
+   return {title:`Gebäudeinstandhaltung: im Schnitt ${MF(avg)} pro Jahr 2022 bis 2025, geplant ${MF(cy(I,2027))} für 2027 und ${MF(cy(I,2028))} ab 2028`,
+     lead:"Hier sind die Ausgaben für den laufenden Unterhalt aller städtischen Gebäude zusammengefasst, von Schulen über Sporthallen bis zum eifelbad. Größere Sanierungen, die als Investition gebucht werden, sind nicht enthalten.",
+     kpis:[["Ist 2025",MF(cy(I,2025)),`Ø 2022–2025: ${MF(avg)}`],["Plan 2026",MF(cy(I,2026)),"Haushalt 2027"],["Plan 2027",MF(cy(I,2027)),jeEW(cy(I,2027))],["Plan 2028–2030",MF(cy(I,2028))+" pro Jahr","laut Haushalt 2027"]],
+     series:[{label:"Instandhaltung Gebäude",it:I,color:css("--s1"),w:3}], fan:I, fanLabel:"Instandhaltung Gebäude",
+     facts:[`Ist-Werte: ${[2021,2022,2023,2024,2025].map((y,i)=>`${y}: ${mio1(ist[i])}`).join(" · ")} Mio. €.`,
+       `Die größten Posten im Ist 2025: ${top.map(x=>`${esc(x.n)} (${MF(x.v)})`).join(", ")}.`,
+       under?`Der Planwert ab 2028 (${MF(cy(I,2028))}) liegt unter jedem Ist-Wert seit 2021.`:""],
+     open:[],
+     src:"Ergebnisplan und Teilergebnispläne, Konto 5215000 Instandhaltung Gebäude"};
+ }},
+ {id:"kita", t:"Kitas und Ganztag", s:"Betreuung von Kindern", f(){
+   const Kt=synth([TPp("V063651",29,-1)]), Og=synth([TPp("V032321",29,-1)]), Dr=synth(GAp(/^5318060$/)), Sum=synth([TPp("V063651",29,-1),TPp("V032321",29,-1)]);
+   const inv=nr=>{const m=D.inv.find(x=>x.nr===nr); if(!m) return null; const d=Object.keys(m.v).sort().pop(); return {b:m.b,g:m.v[d].aus?.Gesamt}; };
+   const ogs=inv("I2321011"), ggs=inv("I2111018");
+   return {title:`Zuschuss für Kitas und Offene Ganztagsschulen: ${MF(cy(Sum,2023))} (2023), ${MF(cy(Sum,2027))} (Plan 2027), ${MF(cy(Sum,2030))} (Plan 2030)`,
+     lead:"Die Stadt beteiligt sich an den Kosten der Kindertageseinrichtungen und der Offenen Ganztagsschulen, die von freien Trägern betrieben werden. Das Jugendamt liegt beim Kreis.",
+     kpis:[["Zuschuss Kitas 2027",MF(cy(Kt,2027)),`2021: ${MF(cy(Kt,2021))}`],["Zuschuss Ganztag 2027",MF(cy(Og,2027)),`Ist 2025: ${MF(cy(Og,2025))}`],["Trägerkostenzuschuss DRK 2027",MF(cy(Dr,2027)),`2021: ${MF(cy(Dr,2021))}`],["Zusammen 2027",MF(cy(Sum,2027)),jeEW(cy(Sum,2027))]],
+     series:[{label:"Kitas (Zuschuss)",it:Kt,color:css("--s1")},{label:"Offene Ganztagsschulen (Zuschuss)",it:Og,color:css("--s2")}], fan:Sum, fanLabel:"Zuschuss zusammen",
+     facts:[`Der Trägerkostenzuschuss an den DRK für die Kindertageseinrichtungen stieg von ${MF(cy(Dr,2021))} (2021) auf ${MF(cy(Dr,2027))} (2027). Laut Erläuterung erhöht das Land die Kindpauschalen jährlich um 3 %, wodurch der vertragliche Trägerkostenanteil der Stadt steigt.`,
+       ogs&&ggs?`Investitionen: ${esc(ogs.b)} (${MF(ogs.g)}) und ${esc(ggs.b)} (${MF(ggs.g)}), beide im Haushalt 2026 veranschlagt.`:""],
+     open:[],
+     src:"Produkte 063651 Tageseinrichtungen für Kinder und 032321 Offene Ganztagsschulen (Teilergebnispläne, Zeile 29), Konto 5318060, Investitionsmaßnahmen I2321011 und I2111018"};
+ }},
+ {id:"kur", t:"Kurort und Tourismus", s:"Kurbetrieb, Tourismus, neue Einnahmen", f(){
+   const Ku=synth([TPp("V074181",29,-1)]), To=synth([TPp("V155751",29,-1)]), Ue=synth(GAp(/^4035/)), Kf=synth([TKp("V074181","4121020")]), Kt=synth([TKp("V074181","4361031"),TKp("V074181","4361011"),TKp("V074181","4361010")]);
+   const Sum=synth([TPp("V074181",29,-1),TPp("V155751",29,-1)]);
+   return {title:`Kurort und Tourismus: Zuschuss ${MF(cy(Sum,2026))} im Plan 2026, ${MF(cy(Sum,2027))} im Plan 2027`,
+     lead:"Bad Münstereifel ist Kneipp-Heilbad. Kurverwaltung, Kurpark, Badearzt und Tourismusförderung sind auf zwei Produkte verteilt. Ab 2027 kommen neue Einnahmen hinzu: die Übernachtungssteuer und die Kurorteförderung des Landes.",
+     kpis:[["Zuschuss Kurbetrieb 2027",MF(cy(Ku,2027)),`Plan 2026: ${MF(cy(Ku,2026))}`],["Zuschuss Tourismus 2027",MF(cy(To,2027)),`Plan 2026: ${MF(cy(To,2026))}`],["Übernachtungssteuer 2027",MF(cy(Ue,2027)),"neu ab 2027"],["Kurorteförderung 2027",MF(cy(Kf,2027)),"neu ab 2027, vom Land"]],
+     series:[{label:"Kur- und Badebetrieb (Zuschuss)",it:Ku,color:css("--s1")},{label:"Tourismus (Zuschuss)",it:To,color:css("--s2")},{label:"Übernachtungssteuer (Einnahme)",it:Ue,color:css("--s3")}], fan:Sum, fanLabel:"Zuschuss zusammen",
+     facts:[`Der Zuschuss für den Kur- und Badebetrieb sinkt von ${MF(cy(Ku,2026))} (Plan 2026) auf ${MF(cy(Ku,2027))} (Plan 2027), vor allem durch die neue Kurorteförderung von ${MF(cy(Kf,2027))}.`,
+       `Kurtaxe und Kurbeitrag: ${MF(cy(Kt,2025))} im Ist 2025, ${MF(cy(Kt,2027))} im Plan 2027.`,
+       "Die Übernachtungssteuer fließt als allgemeine Steuer in den Haushalt und ist nicht an den Tourismus gebunden."],
+     open:[],
+     src:"Produkte 074181 Kur- und Badebetrieb und 155751 Tourismus (Teilergebnispläne, Zeile 29), Konten 4035000/4035001 (Übernachtungssteuer), 4121020 (Kurorteförderung)"};
+ }},
+ {id:"zins", t:"Zinsen", s:"Kosten der Kredite", f(){
+   const Li=synth(GAp(/^551(6010|7000)$/)), In=synth(GAp(/^5517020$/)), So=synth(GAp(/^55(11000|15000|18000|91000)$/)), T=synth(GAp(/^55/));
+   const s27=D.satzung.find(s=>s.jahr===2027);
+   return {title:`Zinsen: ${MF(cy(T,2021))} (2021), ${MF(cy(T,2024))} (2024), ${MF(cy(T,2027))} (Plan 2027)`,
+     lead:"Die Stadt nimmt Liquiditätskredite auf, um jederzeit zahlungsfähig zu bleiben, und Investitionskredite für Bauvorhaben. Mit dem Zinsanstieg seit 2022 sind die Zinskosten deutlich gestiegen.",
+     kpis:[["Zinsen 2027",MF(cy(T,2027)),jeEW(cy(T,2027))],["davon Liquiditätskredite",MF(cy(Li,2027)),`Ist 2024: ${MF(cy(Li,2024))}`],["Neue Liquiditätskredite 2027",MF(s27.ez_fin),`Höchstbetrag ${nf0.format(s27.liquiditaetskredit_max/1e6)} Mio. €`],["Plan 2030",MF(cy(T,2030)),"laut Haushalt 2027"]],
+     series:[{label:"Liquiditätskredite",it:Li,color:css("--s1")},{label:"Investitionskredite",it:In,color:css("--s2")},{label:"Sonstige",it:So,color:css("--s4")}], stack:true, fan:T, fanLabel:"Zinsen gesamt",
+     facts:[`Die Zinsen haben sich von ${MF(cy(T,2021))} (2021) auf ${MF(cy(T,2027))} (Plan 2027) erhöht.`,
+       "Liquiditätskredite überbrücken auch die Zeit, bis Fördermittel für Flut-Wiederaufbau und Hochwasserschutz ausgezahlt werden.",
+       `Investitionskredite verursachen seit 2025 Zinsen (${MF(cy(In,2025))} im Ist 2025, ${MF(cy(In,2027))} im Plan 2027).`],
+     open:[],
+     src:"Ergebnisplan, Konten 55xx (Zinsen und sonstige Finanzaufwendungen); Haushaltssatzung 2027"};
+ }}
+];
+function prodCase(id,c,t,s,lead,prov){
+  return {id,t,s,f(){
+    const p=D.produkte[c], K=synth([TPp(c,17)]), E=synth([TPp(c,10)]), Zs=synth([TPp(c,26,-1)]), Pe=synth([TPp(c,11)]), Sa=synth([TPp(c,13)]), Iv=synth([TPp(c,27)]), Iz=synth([TPp(c,28)]), Z29=synth([TPp(c,29)]);
+    const ist=[2021,2022,2023,2024,2025], pk=ist.reduce((b,y)=>(cy(K,y)||0)>(cy(K,b)||0)?y:b,2021), med=ist.map(y=>cy(K,y)||0).sort((a,b)=>a-b)[2];
+    const ch=D.items.filter(x=>x.p==="Teilergebnisplan"&&x.c===c&&x.k&&!/^(48|49|58|59|97|91)/.test(x.k)&&!/Hochwasser|^I\.\s?V\./i.test(x.b)).map(x=>{const a=g(x,"2027","A",2026)||0,n=v27(x)||0; return {b:x.b,d:n-a};}).filter(r=>Math.abs(r.d)>=5000).sort((a,b)=>Math.abs(b.d)-Math.abs(a.d)).slice(0,3);
+    const st=D.pinfo[c]?.stellen;
+    const series=[{label:"Kosten",it:K,color:css("--s2")},{label:"Einnahmen",it:E,color:css("--s3")},{label:prov?"Zuschussbedarf vor Verrechnung":"Zuschussbedarf",it:Zs,color:css("--s1"),w:3.5}];
+    if(prov) series.push({label:"Intern weiterberechnet",it:Iv,color:css("--s7")});
+    const z29=cy(Z29,2027)||0;
+    const facts=[`Kosten: ${MF(cy(K,2021))} (2021), ${MF(cy(K,2025))} (Ist 2025), ${MF(cy(K,2027))} (Plan 2027), ${MF(cy(K,2030))} (Plan 2030).`,
+      `Personalaufwand: ${MF(cy(Pe,2021))} (2021), ${MF(cy(Pe,2025))} (Ist 2025), ${MF(cy(Pe,2027))} (Plan 2027).`];
+    if((cy(K,pk)||0)>1.3*med) facts.push(`Höchster Ist-Wert der Kosten: ${MF(cy(K,pk))} im Jahr ${pk}, davon ${MF(cy(Sa,pk))} Sach- und Dienstleistungen.`);
+    if(ch.length) facts.push(`Größte Veränderungen im Plan 2027 gegenüber dem Plan 2026: ${ch.map(r=>`${esc(r.b)} ${r.d>0?"+":"−"}${nf0.format(Math.round(Math.abs(r.d)/1000))} T€`).join(", ")}.`);
+    if(prov) facts.push(`Ein großer Teil der Kosten wird intern an die Fachprodukte weiterberechnet (2027: ${MF(cy(Iv,2027))}). Nach dieser Verrechnung bleibt 2027 ${z29<0?"ein Zuschussbedarf von "+MF(z29):"ein Überschuss von "+MF(z29)}.`);
+    else if(cy(Iz,2027)) facts.push(`Dazu kommen 2027 ${MF(cy(Iz,2027))} Kosten, die andere Bereiche der Verwaltung (z. B. Bauhof, Gebäudemanagement) intern zurechnen.`);
+    const title=prov?`${t}: Kosten ${MF(cy(K,2025))} im Ist 2025, ${MF(cy(K,2027))} im Plan 2027, davon ${MF(cy(Iv,2027))} intern weiterberechnet`
+                    :`${t}: Zuschussbedarf ${MF(cy(Zs,2025))} im Ist 2025, ${MF(cy(Zs,2027))} im Plan 2027`;
+    return {title, lead,
+      kpis:[["Kosten 2027",MF(cy(K,2027)),`Ist 2025: ${MF(cy(K,2025))} · 2021: ${MF(cy(K,2021))}`],
+        ["Personal 2027",MF(cy(Pe,2027)),st!=null?`${nf1.format(st)} Stellen laut Produktplan`:`Ist 2025: ${MF(cy(Pe,2025))}`],
+        prov?["Intern weiterberechnet 2027",MF(cy(Iv,2027)),"an andere Produkte"]:["Sach- und Dienstleistungen 2027",MF(cy(Sa,2027)),`Ist 2025: ${MF(cy(Sa,2025))}`],
+        prov?["Nach interner Verrechnung 2027",MF(z29),z29<0?"verbleibender Zuschussbedarf":"Überschuss"]:["Zuschussbedarf 2027",MF(cy(Zs,2027)),jeEW(cy(Zs,2027))]],
+      series, fan:Zs, fanLabel:"Zuschussbedarf", facts, open:[],
+      note:"Im Ist 2025 sind keine internen Leistungsverrechnungen gebucht. Damit die Jahre vergleichbar bleiben, zeigt dieser Fall Kosten, Einnahmen und Zuschussbedarf vor interner Verrechnung (Zeile 26 des Teilergebnisplans).",
+      src:`Produkt ${c.slice(1)} ${p.n} (Teilergebnisplan, Zeilen 10, 11, 13, 17, 26${prov?", 27":""}, 28 und 29)`};
+  }};
+}
+FAELLE.push(
+  prodCase("bauhof","V011134","Bauhof","Straßen, Grün, Winterdienst","Der Bauhof pflegt Straßen, Wege, Grünflächen und Friedhöfe und übernimmt den Winterdienst. Seine Kosten werden zum großen Teil intern an die Fachprodukte weiterberechnet, für die er arbeitet.",true),
+  prodCase("ggm","V011151","Grundstücks- und Gebäudemanagement","Verwaltung der städtischen Gebäude","Das Grundstücks- und Gebäudemanagement verwaltet und bewirtschaftet die Grundstücke und Gebäude der Stadt. Ein Teil seiner Kosten wird intern an die Produkte weiterberechnet, die die Gebäude nutzen.",true),
+  prodCase("buecherei","V042721","Bücherei","Städtische Bücherei","Die städtische Bücherei.",false),
+  prodCase("sporthallen","V084241","Sporthallen und Sportplätze","Hallen, Plätze, Sportlerheime","Sport- und Mehrzweckhallen, Sportplätze und Sportlerheime der Stadt. Sie werden von Schulen und Vereinen genutzt.",false),
+  prodCase("jugend","V063661","Jugendtreffs und Spielplätze","Jugendbegegnung, Spielplätze","Jugendbegegnungsstätten und öffentliche Spielplätze der Stadt.",false)
+);
+function vFaelle(el){
+  let sel=store("hm-fall"); if(!FAELLE.some(f=>f.id===sel)) sel="bad";
+  let fan=false;
+  el.innerHTML=`<div class="view-head"><div><div class="eyebrow">Themen quer durch den Haushalt</div><h2>Besondere Fälle im Zeitverlauf</h2>
+    <p>Manche Themen verteilen sich auf mehrere Produkte und Konten oder gehen in der normalen Gliederung unter. Hier sind sie einzeln zusammengestellt, jeweils von 2021 bis 2030: bis 2025 das ${gl("Ist")}, ab 2026 der Plan aus dem Haushalt 2027.</p></div></div>
+  <div class="case-tabs" role="tablist" aria-label="Fälle">${FAELLE.map(f=>`<button type="button" role="tab" data-id="${f.id}" aria-selected="${f.id===sel}"><b>${esc(f.t)}</b><span>${esc(f.s)}</span></button>`).join("")}</div>
+  <div id="caseBody" style="display:flex;flex-direction:column;gap:20px"></div>`;
+  const draw=()=>{
+    const F=FAELLE.find(f=>f.id===sel), C=F.f(), S=SER();
+    document.getElementById("caseBody").innerHTML=`
+      <section class="panel"><header><div><div class="eyebrow">${esc(F.t)}</div><h3 style="font-size:1.15rem">${C.title}</h3><p class="lead" style="margin-top:6px">${C.lead}</p></div></header>
+        <div class="kpis k4">${C.kpis.map(k=>kpi(k[0],k[1],k[2])).join("")}</div></section>
+      <section class="panel"><header><div><h3>${fan?`${esc(C.fanLabel)}: wie die Haushalte 2023 bis 2027 geplant haben`:"Verlauf 2021 bis 2030"}</h3><p>${fan?"Schwarz das Ist, farbig die Planwerte der einzelnen Haushalte":"Bis 2025 Ist, ab 2026 Plan "+(C.stack?"(hellere Balken)":"(gestrichelt)")} · Mio. €</p></div>
+        <button class="tablebtn" id="fanTog" type="button" aria-pressed="${fan}">${fan?"Verlauf zeigen":"Frühere Planungen zeigen"}</button></header>
+        ${fan?fanLegend():`<div class="legend">${C.series.map(s=>`<span><i class="${C.stack?"sq":""}" style="background:${s.color}"></i>${esc(s.label)}</span>`).join("")}</div>`}
+        <div class="chart tall"><canvas id="cCase" aria-label="${esc(F.t)} im Zeitverlauf"></canvas></div>
+        <div class="tbl-wrap" style="margin-top:12px;max-height:none"><table><thead><tr><th class="l">Reihe</th>${YRS.map(y=>`<th>${y}<br><span class="muted small">${y<=2025?"Ist":"Plan"}</span></th>`).join("")}</tr></thead>
+          <tbody>${C.series.map(s=>`<tr><td class="l">${esc(s.label)}</td>${YRS.map(y=>{const v=cy(s.it,y); return `<td>${v==null?"–":(Math.abs(v)<1e7?nf2:nf1).format(v/1e6)}</td>`;}).join("")}</tr>`).join("")}</tbody></table></div>
+        <p class="note">Tabelle in Mio. €.</p></section>
+      <div class="grid g2">
+        <section class="panel"><header><div><h3>Was die Zahlen zeigen</h3></div></header><ul class="facts">${C.facts.filter(Boolean).map(x=>`<li>${x}</li>`).join("")}</ul></section>
+        <section class="panel"><header><div><h3>${C.open.length?"Offen":"Quelle"}</h3></div></header>
+          ${C.open.length?`<ul class="facts">${C.open.map(x=>`<li>${x}</li>`).join("")}</ul><h3 style="margin-top:14px">Quelle</h3>`:""}${C.note?`<p class="small" style="margin:6px 0 0;color:var(--ink-2)">${C.note}</p>`:""}<p class="small muted" style="margin:6px 0 0">${esc(C.src)}</p></section>
+      </div>`;
+    yUnit="mio";
+    const iIst=YRS.indexOf(2025);
+    if(fan){ mk("cCase",{type:"line",data:{labels:YRS,datasets:fanDatasets(C.fan)},options:baseOpts()}); }
+    else if(C.stack){
+      mk("cCase",{type:"bar",data:{labels:YRS,datasets:C.series.map(s=>({label:s.label,data:YRS.map(y=>cy(s.it,y)),backgroundColor:YRS.map((y,i)=>i>iIst?s.color+"8c":s.color),borderColor:css("--surface"),borderWidth:{top:2},borderRadius:3,maxBarThickness:44,stack:"s"}))},
+        options:baseOpts({scales:{x:{stacked:true,grid:{display:false},ticks:{color:css("--ink-2")}},y:{stacked:true,grid:{color:css("--line")},border:{display:false},ticks:{color:css("--ink-3"),callback:mioTick},title:{display:true,text:"Mio. €",color:css("--ink-3")}}}})});
+    } else {
+      mk("cCase",{type:"line",data:{labels:YRS,datasets:C.series.map(s=>({label:s.label,data:YRS.map(y=>cy(s.it,y)),borderColor:s.color,backgroundColor:s.color,borderWidth:s.w||2.5,pointRadius:3.5,pointHoverRadius:6,spanGaps:true,
+        segment:{borderDash:c=>c.p1DataIndex>iIst?[6,4]:undefined}}))},options:baseOpts()});
+    }
+    document.getElementById("fanTog").onclick=()=>{ fan=!fan; draw(); };
+  };
+  el.querySelectorAll(".case-tabs button").forEach(b=>b.onclick=()=>{ sel=b.dataset.id; store("hm-fall",sel); fan=false; el.querySelectorAll(".case-tabs button").forEach(x=>x.setAttribute("aria-selected",x===b)); draw(); });
+  draw();
+}
+
+/* ============ Start ============ */
+function start(data){
+  D=data; D.items.forEach(it=>{ IDX[key(it.p,it.c,it.k,it.z)]=it; });
+  if(noChart()) console.warn("Chart.js nicht geladen – Diagramme werden ausgeblendet.");
+  window.addEventListener("hashchange",nav); nav();
+}
+/* Ansicht einfach / Fachleute, Menü auf dem Handy */
+document.querySelectorAll("#modeSeg button").forEach(b=>b.onclick=()=>{ MODE=b.dataset.m; store("hm-mode",MODE); if(!D) return;
+  const cur=(location.hash||"").slice(1); if(!ORDER[MODE].includes(cur)) location.hash=ORDER[MODE][0]; else nav(); });
+document.getElementById("menuBtn").onclick=()=>{ const n=document.querySelector(".nav"), o=!n.classList.contains("open"); n.classList.toggle("open",o); document.getElementById("menuBtn").setAttribute("aria-expanded",o); };
+document.body.dataset.mode=MODE;
+/* Theme-Umschalter */
+(function(){
+  const btn=document.getElementById("themeBtn"), modes=["system","light","dark"], lab={system:"System",light:"Hell",dark:"Dunkel"};
+  let m=store("hm-theme")||"system";
+  const apply=()=>{ if(m==="system") document.documentElement.removeAttribute("data-theme"); else document.documentElement.setAttribute("data-theme",m); btn.textContent="Darstellung: "+lab[m]; if(D) nav(); };
+  btn.onclick=()=>{ m=modes[(modes.indexOf(m)+1)%3]; store("hm-theme",m); apply(); };
+  apply();
+  matchMedia("(prefers-color-scheme: dark)").addEventListener("change",()=>{ if(D) nav(); });
+})();
+if(window.HH) start(window.HH);
+else fetch("data.json").then(r=>{ if(!r.ok) throw new Error(r.status); return r.json(); }).then(start).catch(()=>{ document.getElementById("view").innerHTML='<div class="loading">Die Datei data.js bzw. data.json wurde nicht gefunden. Sie muss im selben Ordner wie diese Seite liegen.</div>'; });
+</script>
+</html>
