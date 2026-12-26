@@ -8,8 +8,6 @@
 <meta name="theme-color" content="#1d5f63">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="preload" href="fonts/public-sans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <meta property="og:type" content="website">
 <meta property="og:locale" content="de_DE">
 <meta property="og:site_name" content="Haushaltsmonitor Bad Münstereifel">
@@ -21,13 +19,15 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Haushaltsmonitor Bad Münstereifel: Einnahmen, Ausgaben und Fehlbetrag 2027">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="fonts/public-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 @font-face{font-family:"Archivo";src:url(fonts/archivo.woff2) format("woff2");font-weight:100 900;font-display:swap}
 @font-face{font-family:"Public Sans";src:url(fonts/public-sans.woff2) format("woff2");font-weight:100 900;font-display:swap}
 /* Layout: feste Navigationsleiste links (Desktop) bzw. Tab-Leiste oben (Phone); Inhalt als Arbeitsfläche mit Steuerleiste je Ansicht */
 :root{
   --bg:#f4f6f5; --surface:#ffffff; --surface-2:#eef1f0; --line:#d9dfdd; --line-strong:#b9c3c0;
-  --ink:#14201e; --ink-2:#4a5654; --ink-3:#6f7b78;
+  --ink:#14201e; --ink-2:#4a5654; --ink-3:#5c6865;
   --accent:#1d5f63; --accent-ink:#ffffff; --accent-soft:#dcebea;
   --s1:#2a78d6; --s2:#eb6834; --s3:#1baf7a; --s4:#eda100; --s5:#e87ba4; --s6:#008300; --s7:#6250d6; --s8:#e34948;
   --good:#0ca30c; --good-ink:#0b6e0b; --warn:#fab219; --warn-ink:#8a5a00; --serious:#ec835a; --crit:#d03b3b; --crit-ink:#a52828;
@@ -38,14 +38,14 @@
 }
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
   --bg:#121816; --surface:#1a2120; --surface-2:#222b29; --line:#2f3a38; --line-strong:#45524f;
-  --ink:#eef2f1; --ink-2:#bcc6c3; --ink-3:#8f9b98;
+  --ink:#eef2f1; --ink-2:#bcc6c3; --ink-3:#9ca8a5;
   --accent:#6fb8b5; --accent-ink:#0d1716; --accent-soft:#1f3634;
   --s1:#3987e5; --s2:#d95926; --s3:#199e70; --s4:#c98500; --s5:#d55181; --s6:#0ca30c; --s7:#9085e9; --s8:#e66767;
   --good-ink:#5fd35f; --warn-ink:#fab219; --crit-ink:#ff8a8a; --pos:#3987e5; --neg:#e66767; --neutral:#5d6866;
   color-scheme:dark}}
 :root[data-theme="dark"]{
   --bg:#121816; --surface:#1a2120; --surface-2:#222b29; --line:#2f3a38; --line-strong:#45524f;
-  --ink:#eef2f1; --ink-2:#bcc6c3; --ink-3:#8f9b98;
+  --ink:#eef2f1; --ink-2:#bcc6c3; --ink-3:#9ca8a5;
   --accent:#6fb8b5; --accent-ink:#0d1716; --accent-soft:#1f3634;
   --s1:#3987e5; --s2:#d95926; --s3:#199e70; --s4:#c98500; --s5:#d55181; --s6:#0ca30c; --s7:#9085e9; --s8:#e66767;
   --good-ink:#5fd35f; --warn-ink:#fab219; --crit-ink:#ff8a8a; --pos:#3987e5; --neg:#e66767; --neutral:#5d6866;
@@ -131,7 +131,7 @@ td.code{color:var(--ink-3);font-size:.78rem;text-align:left}
 tbody tr:hover{background:var(--surface-2)}
 tbody tr.sel{background:var(--accent-soft)}
 tbody tr.click{cursor:pointer}
-td.up{color:var(--pos)} td.down{color:var(--neg)}
+td.up,.up{color:color-mix(in srgb,var(--pos) 80%,var(--ink))} td.down,.down{color:color-mix(in srgb,var(--neg) 74%,var(--ink))}
 .muted{color:var(--ink-3)}
 .small{font-size:.8rem}
 .note{font-size:.8rem;color:var(--ink-3);margin:10px 0 0}
@@ -139,7 +139,7 @@ td.up{color:var(--pos)} td.down{color:var(--neg)}
 .legend span{display:inline-flex;align-items:center;gap:6px}
 .legend i{width:14px;height:3px;border-radius:2px;display:inline-block}
 .legend i.sq{height:10px;width:10px;border-radius:2px}
-.prod-list{display:flex;flex-direction:column;max-height:720px;overflow:auto;border:1px solid var(--line);border-radius:var(--r)}
+.prod-list{position:relative;display:flex;flex-direction:column;max-height:720px;overflow:auto;border:1px solid var(--line);border-radius:var(--r)}
 .prod-list .pb{position:sticky;top:0;background:var(--surface-2);padding:6px 10px;font-size:.75rem;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--ink-2);border-bottom:1px solid var(--line)}
 .prod-list button{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;text-align:left;border:0;border-bottom:1px solid var(--line);background:var(--surface);padding:8px 10px;cursor:pointer}
 .prod-list button:hover{background:var(--surface-2)}
@@ -270,6 +270,248 @@ details.more[open] summary{margin-bottom:6px}
   .brand em{display:none}
   .kpis.k3{grid-template-columns:repeat(2,minmax(0,1fr))!important} .kpis.k3 .kpi:nth-child(3){grid-column:1 / -1}
 }
+/* Neue Bausteine */
+.sprung{position:fixed;left:8px;top:-60px;z-index:60;background:var(--accent);color:var(--accent-ink);padding:10px 14px;border-radius:var(--r)}.sprung:focus{top:8px}
+main:focus{outline:none}
+.nav{gap:12px}.nav a{padding:5px 10px;font-size:.93rem;line-height:1.35}.nav a .ic{margin-top:0;width:18px;height:18px}.nav a.brand{line-height:1.3}.nav ul{gap:1px}.nav .grp{padding:9px 10px 2px}
+.tools-row #suche{flex:1;max-width:420px;margin-right:auto}
+body[data-view="start"] .tools-row #suche{display:none}
+.suche{position:relative;display:flex;align-items:center}
+.suche>.ic{position:absolute;left:11px;color:var(--ink-3);pointer-events:none;width:18px;height:18px}
+.suche input{width:100%;min-height:40px;padding:8px 12px 8px 36px;border:1px solid var(--line-strong);border-radius:var(--r);background:var(--surface);color:var(--ink);font-size:1rem}
+.suche.gross input{min-height:58px;padding-left:48px;font-size:1.1rem;border-width:2px;border-color:var(--accent)}.suche.gross>.ic{left:16px;width:22px;height:22px;color:var(--accent)}
+.suche ul{position:absolute;top:calc(100% + 4px);left:0;right:0;z-index:40;margin:0;padding:4px;list-style:none;background:var(--surface);border:1px solid var(--line-strong);border-radius:var(--r);box-shadow:0 10px 30px rgba(0,0,0,.18);max-height:min(70vh,520px);overflow:auto;min-width:min(340px,88vw)}
+.suche li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 10px;border-radius:4px;cursor:pointer}
+.suche li b{display:block;font-weight:600;overflow-wrap:anywhere}.suche li small{display:block;color:var(--ink-3);font-size:.8rem}.suche li em{font-style:normal;font-size:.74rem;color:var(--ink-2);background:var(--surface-2);padding:2px 7px;border-radius:4px;white-space:nowrap}
+.suche li:hover,.suche li[aria-selected="true"]{background:var(--accent-soft)}.suche li.leer{cursor:default;color:var(--ink-3);background:none}
+.wahl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.wahl button{text-align:left;border:1px solid var(--line-strong);background:var(--surface);border-radius:var(--r);padding:10px 12px;cursor:pointer;color:var(--ink)}.wahl b{display:block;font-size:.92rem}.wahl span{font-size:.8rem;color:var(--ink-3)}.wahl [aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft)}
+.regler{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;margin:16px 0;font-size:.9rem;color:var(--ink-2)}.regler output{font-weight:600;color:var(--ink)}.regler input{grid-column:1/-1}
+input[type=range]{width:100%;height:28px;margin:0;accent-color:var(--accent);cursor:pointer}
+.filter{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.filter .weit{grid-column:span 2}.filter .ctl select,.filter .ctl input{width:100%;min-height:40px}
+.dkopf{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;align-items:center;margin:14px 0 8px;font-size:.88rem;color:var(--ink-2)}
+.dls{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.dls a{display:flex;flex-direction:column;gap:3px;border:1px solid var(--line);border-radius:var(--r);padding:12px;text-decoration:none;color:var(--ink)}.dls a:hover{border-color:var(--accent)}.dls b{color:var(--accent)}.dls span{font-size:.85rem;color:var(--ink-2)}.dls em{font-style:normal;font-size:.78rem;color:var(--ink-3);margin-top:auto}
+.csvz{display:flex;justify-content:flex-end;margin-bottom:4px}.csvz button{border:0;background:none;color:var(--accent);font-size:.8rem;padding:4px 0;cursor:pointer;text-decoration:underline}
+.zahlen .tbl-wrap{max-height:320px}
+th[aria-sort="descending"]::after{content:" ↓"}th[aria-sort="ascending"]::after{content:" ↑"}
+@media (max-width:1100px){.dls,.wahl{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:860px){
+  .tools-row{flex-wrap:nowrap}.tool-btn{min-height:40px}
+  .filter{grid-template-columns:repeat(2,minmax(0,1fr))}.filter .weit{grid-column:1/-1}
+}
+@media (max-width:520px){.dls{grid-template-columns:minmax(0,1fr)}.tools-row .tool-btn{font-size:0;gap:0;padding:5px 11px}}
+@media print{.suche,.csvz,.sprung,details.zahlen,.filter{display:none!important}}
+.tbl-wrap.eng th,.tbl-wrap.eng td{padding-left:6px;padding-right:6px;font-size:.84rem}.tbl-wrap.eng th:first-child,.tbl-wrap.eng td:first-child{padding-left:10px}
+.nurm{display:none}
+.case-tabs button b{overflow-wrap:break-word;hyphens:auto;max-width:100%}
+@media (max-width:860px){
+  .nurm{display:inline}#dT th:nth-child(2),#dT td:nth-child(2),#kTbl th:nth-child(2),#kTbl td:nth-child(2){display:none}
+  th.l,td.l{min-width:150px}#kTbl th,#kTbl td{padding-left:7px;padding-right:7px;font-size:.84rem}#kTbl .l{min-width:120px}
+  .view-head+.panel #hTbl th:first-child,#hTbl tr[data-n] td:first-child{min-width:48px!important}
+  .kpi .v{font-size:1.25rem}
+}
+@media (max-width:480px){.bar-row .bv{max-width:9.5rem;white-space:normal}.bars .bar-row{grid-template-columns:minmax(0,1fr) auto}}
+@media (max-width:860px){#kTbl th{white-space:normal}}
+@media print{#gZeit{zoom:.62}}
+/* Startseite */
+body[data-view] .app{display:block}
+body[data-view] main{padding:0}
+body[data-view="start"] .tools-row{display:none}
+body:not([data-view="start"]) main{display:flex;flex-direction:column}body:not([data-view="start"]) #view{width:100%}body:not([data-view="start"]) .tools-row{order:2;width:100%;background:#123c41;max-width:none;margin:0;padding:0 clamp(20px,4vw,64px) 40px;color:#f3f7f5}
+body:not([data-view="start"]) .tief{padding-bottom:28px}
+.unterseite .kopf{position:relative}.kopf [aria-current]{box-shadow:inset 0 -3px #ffd98a;border-radius:6px 6px 0 0}
+body[data-view] #view{max-width:none;gap:0}
+.nacht{--n:#123c41;position:relative;background:var(--n);color:#f3f7f5}
+.nacht a{color:#ffd98a}.nacht :focus-visible{outline-color:#ffd98a}
+.kopf{position:absolute;inset:0 0 auto;z-index:6;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:20px clamp(20px,4vw,64px)}
+.kopf .marke{display:flex;gap:12px;align-items:center;color:#f3f7f5;text-decoration:none;font:700 1.15rem/1.15 var(--f-display)}.kopf svg{width:34px;height:34px;color:#ffd98a}.kopf small{display:block;font:400 .78rem/1.4 var(--f-body);color:#b9d2cf}
+.kopf nav{display:flex;gap:4px;align-items:center}.kopf nav a,.kopf nav button{color:#f3f7f5;text-decoration:none;padding:10px 14px;border-radius:6px;font-weight:500;background:none;border:0;cursor:pointer}.kopf nav a:hover{background:#1d4f54}.kopf nav button{background:#1d4f54}.kopf nav button:hover{background:#2a6268}
+.buehne{position:sticky;top:0;height:100vh;overflow:hidden}.buehne canvas{display:block;width:100%;height:100%}
+.ortschild{position:absolute;right:clamp(20px,4vw,64px);bottom:26px;margin:0;background:#f3f7f5;color:#14302f;padding:8px 14px;border-radius:6px;pointer-events:none}
+.schritte{position:relative;margin-top:-100vh;z-index:2;pointer-events:none}
+.schritt{min-height:100vh;display:flex;align-items:center;padding:90px clamp(20px,4vw,64px)}.schritt>div{pointer-events:auto;width:min(41vw,560px)}
+.schritt p{font-size:1.12rem;line-height:1.6;color:#d5e4e1;margin:0 0 14px;max-width:34em}.schritt p b{color:#fff}
+.schritt h2{font-size:clamp(2.3rem,1rem + 3.1vw,4.1rem);line-height:1.04;font-weight:760;letter-spacing:-.022em;margin-bottom:22px}.schritt h3{font-size:clamp(1.9rem,1rem + 2.1vw,3.1rem);line-height:1.08;font-weight:740;letter-spacing:-.018em;margin-bottom:20px}
+.nacht .suche.gross{margin:26px 0 12px;color:var(--ink)}.nacht .suche.gross input{border-color:transparent;background:#fff;color:#14201e;min-height:62px;border-radius:8px}.nacht .suche.gross>.ic{color:#1d5f63}
+.schritt .oft{font-size:.95rem;color:#b9d2cf}
+button.los{margin-top:18px;border:1.5px solid #ffd98a;color:#ffd98a;background:none;border-radius:8px;padding:12px 18px;font-weight:600;cursor:pointer}button.los:hover{background:#ffd98a;color:#14302f}
+.schritt .hinweis{margin:26px 0 0;padding:14px 18px;background:#1d4f54;border-radius:8px;font-size:1rem;line-height:1.5;max-width:none}
+@media (min-width:900px) and (max-height:800px){.auf h2{font-size:clamp(2.1rem,3.6vw,2.9rem);margin-bottom:14px}.schritt.auf{padding-block:84px 24px}.nacht .auf .suche.gross{margin:16px 0 8px}.schritt .hinweis{margin-top:16px;padding:10px 16px;font-size:.95rem}button.los{margin-top:4px}.auf p{margin-bottom:8px}}
+.weiter{display:inline-block;margin-top:6px;font-weight:600;text-underline-offset:4px}
+.innen{max-width:1280px;margin-inline:auto;padding-inline:clamp(20px,4vw,48px)}
+.schritt:not(.auf)>div{width:min(35vw,480px)}.leg{font-size:.95rem!important}.leg i{display:inline-block;width:11px;height:11px;background:#ffd98a;margin-right:6px}.leg .p{background:#86b9b5;margin-left:12px}.leg span{display:block}
+.bonteil{background:#ffd98a;color:#20302e}.bonteil .innen{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,430px);gap:clamp(28px,7vw,110px);align-items:center;padding-block:clamp(48px,7vw,96px)}
+.bonteil h3,.mehr>.innen>h3,.tief h3{font-size:clamp(1.9rem,1rem + 2.1vw,3rem);line-height:1.08;font-weight:740;letter-spacing:-.018em}
+.bonteil p{margin:14px 0;font-size:1.08rem;max-width:34em}.bonteil a{color:#174c50}.bonteil label{display:block;font-weight:600;margin-top:22px}.bonteil .klein{font-size:.88rem}
+.boneingabe{display:flex;align-items:baseline;gap:10px;border-bottom:3px solid #20302e;width:min(100%,280px);margin:2px 0 14px;font:740 3.2rem/1.1 var(--f-display)}.boneingabe input{width:100%;min-width:0;background:none;border:0;padding:0;color:#20302e;font:inherit}.bonteil input[type=range]{accent-color:#174c50;max-width:430px;display:block}
+.bonteil :focus-visible{outline-color:#174c50}
+.bon{--z:9px;background:#fffdf7;color:#22302e;padding:34px 28px;font-size:.98rem;font-variant-numeric:tabular-nums;transform:rotate(1.1deg);
+  clip-path:polygon(0 9px,2.5% 0,5% 9px,7.5% 0,10% 9px,12.5% 0,15% 9px,17.5% 0,20% 9px,22.5% 0,25% 9px,27.5% 0,30% 9px,32.5% 0,35% 9px,37.5% 0,40% 9px,42.5% 0,45% 9px,47.5% 0,50% 9px,52.5% 0,55% 9px,57.5% 0,60% 9px,62.5% 0,65% 9px,67.5% 0,70% 9px,72.5% 0,75% 9px,77.5% 0,80% 9px,82.5% 0,85% 9px,87.5% 0,90% 9px,92.5% 0,95% 9px,97.5% 0,100% 9px,100% calc(100% - 9px),97.5% 100%,95% calc(100% - 9px),92.5% 100%,90% calc(100% - 9px),87.5% 100%,85% calc(100% - 9px),82.5% 100%,80% calc(100% - 9px),77.5% 100%,75% calc(100% - 9px),72.5% 100%,70% calc(100% - 9px),67.5% 100%,65% calc(100% - 9px),62.5% 100%,60% calc(100% - 9px),57.5% 100%,55% calc(100% - 9px),52.5% 100%,50% calc(100% - 9px),47.5% 100%,45% calc(100% - 9px),42.5% 100%,40% calc(100% - 9px),37.5% 100%,35% calc(100% - 9px),32.5% 100%,30% calc(100% - 9px),27.5% 100%,25% calc(100% - 9px),22.5% 100%,20% calc(100% - 9px),17.5% 100%,15% calc(100% - 9px),12.5% 100%,10% calc(100% - 9px),7.5% 100%,5% calc(100% - 9px),2.5% 100%,0 calc(100% - 9px))}
+.bon p{margin:0;text-align:center;font-size:.92rem;max-width:none}.bon .b1{font:700 1.2rem/1.3 var(--f-display)}.bon hr{border:0;border-top:2px dashed #b9b6a6;margin:14px 0}.bon div{display:flex;justify-content:space-between;gap:14px;padding:4px 0}.bon div b{font-weight:600}.bon .sum{font:700 1.35rem/1.3 var(--f-display)}.bon .sum b{font-weight:700}
+.mehr{background:var(--bg)}.mehr>.innen{padding-block:clamp(48px,7vw,96px)}.mehr>.innen>h3{margin-bottom:32px}
+.felder{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:20px}.felder article{background:var(--surface);border-radius:10px;padding:24px;display:flex;flex-direction:column;min-width:0}
+.felder h4,.tief h4{font:700 1.3rem/1.2 var(--f-display);margin:0 0 6px}.felder p{margin:0 0 12px;color:var(--ink-2)}.felder .weiter{margin-top:auto;padding-top:16px;align-self:flex-start}
+.f-dorf{grid-column:span 4;grid-row:span 2}.f-regler{grid-column:span 4}.f-bau{grid-column:span 4}.f-jahre{grid-column:span 8}.f-kreis{grid-column:span 5}.f-themen{grid-column:span 7}
+.dorfwahl{display:flex;gap:10px;align-items:center;margin:6px 0 10px}.dorfwahl select{flex:1;min-width:0;min-height:44px;border:1px solid var(--line-strong);border-radius:8px;background:var(--surface);padding:0 10px}
+#dorfK{width:100%;flex:1;min-height:260px}#dorfK .g{fill:var(--surface-2);stroke:var(--line-strong);stroke-width:4}#dorfK .o{fill:none;stroke:var(--line-strong);stroke-width:12;stroke-linecap:round}#dorfK .an{stroke:#e8960c;stroke-width:20}
+#dorfT{margin:10px 0 0}#dorfT b{font:740 2rem/1.1 var(--f-display);color:var(--ink)}#dorfL{margin-top:0}
+.f-regler label{display:flex;justify-content:space-between;font-weight:500}.f-regler output{font-weight:700}.fuell{height:14px;border-radius:4px;background:var(--surface-2);overflow:hidden;margin:8px 0 12px}.fuell i{display:block;height:100%;background:#e8960c}.f-regler .gross{font:700 1.25rem/1.25 var(--f-display);color:var(--ink);margin:0}
+.f-bau ol{list-style:none;margin:0;padding:0}.f-bau li a{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;color:var(--ink);text-decoration:none;padding:7px 0;font-size:.94rem}.f-bau li a:hover span{text-decoration:underline}.f-bau li span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.f-bau i{grid-column:1/-1;height:7px;background:var(--accent);border-radius:2px}
+.jahre{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:clamp(4px,1vw,12px);height:206px;margin-top:8px}.jahre div{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;min-height:0}.jahre i{width:100%;background:var(--accent);border-radius:3px 3px 0 0;flex:none}.jahre .plan i{background:repeating-linear-gradient(135deg,var(--accent) 0 3px,var(--accent-soft) 3px 7px)}.jahre b{font-size:.92rem;margin-bottom:4px}.jahre span{font-size:.82rem;color:var(--ink-2);padding-top:5px;border-top:1px solid var(--line-strong);width:100%;text-align:center}
+.f-kreis ul{list-style:none;margin:0;padding:0;display:grid;gap:3px}.f-kreis li{position:relative;display:flex;justify-content:space-between;padding:3px 8px;font-size:.88rem;isolation:isolate}.f-kreis li i{position:absolute;inset:0 auto 0 0;background:var(--surface-2);border-radius:3px;z-index:-1}.f-kreis .wir{font-weight:700}.f-kreis .wir span{color:#20302e}.f-kreis .wir i{background:#ffd98a}.f-kreis li b{font-weight:inherit}
+.f-themen ul{list-style:none;margin:8px 0 0;padding:0;columns:2;column-gap:28px}.f-themen li{break-inside:avoid;border-top:1px solid var(--line)}.f-themen li a{display:block;padding:11px 0;text-decoration:none;font-weight:600;font-size:1.03rem;color:var(--ink)}.f-themen li a:hover{color:var(--accent);text-decoration:underline}
+.tief{background:#123c41;color:#f3f7f5;padding-block:clamp(48px,6vw,80px) 40px}.tief>div.innen{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(28px,5vw,72px)}.tief p{color:#d5e4e1;max-width:34em}.tief nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px 24px}.tief nav h4{font-size:1rem;color:#ffd98a}.tief nav a{display:block;color:#f3f7f5;text-decoration:none;padding:4px 0}.tief nav a:hover{text-decoration:underline}
+.knopf{display:inline-block;background:#ffd98a;color:#14302f;font-weight:700;text-decoration:none;border-radius:8px;padding:13px 20px;margin-top:6px}.knopf:hover{background:#ffe9bd}.tief .fuss{font-size:.85rem;max-width:1280px;margin-top:40px;color:#b9d2cf}.tief :focus-visible{outline-color:#ffd98a}
+@media (min-width:861px){
+  body[data-view] .nav{position:fixed;inset:0 0 0 auto;width:300px;z-index:50;visibility:hidden;transform:translateX(100%);border-left:1px solid var(--line)}
+  body[data-view] .nav.open{visibility:visible;transform:none;transition:transform .22s;box-shadow:-20px 0 60px rgba(0,0,0,.35)}
+}
+@media (max-width:1100px){.felder{grid-template-columns:repeat(6,minmax(0,1fr))}.f-dorf,.f-regler,.f-bau{grid-column:span 3}.f-dorf{grid-row:span 2}.f-jahre,.f-kreis,.f-themen{grid-column:span 6}}
+@media (max-width:899px){
+  .buehne{height:40vh;height:40svh;z-index:3;background:var(--n)}.buehne::after{content:"";position:absolute;inset:auto 0 0;height:18px;background:linear-gradient(transparent,var(--n))}
+  .buehne.los{position:relative;top:0!important;margin:0;padding:0;border:0;border-radius:0}.schritte{margin-top:0}.schritt{min-height:62vh;min-height:62svh;padding:26px 20px 40px;align-items:flex-start}.schritt>div,.schritt:not(.auf)>div{width:100%}.schritt:last-child{min-height:50svh}.schritt p{font-size:1.05rem}
+  .kopf nav a{display:none}
+  .bonteil .innen{grid-template-columns:minmax(0,1fr)}.tief>div.innen{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:860px){.kopf{display:none}.buehne{top:calc(49px + env(safe-area-inset-top,0px))}.felder{gap:14px}.felder article{grid-column:1/-1;padding:20px}.tief nav{grid-template-columns:repeat(2,minmax(0,1fr))}.tief nav a{padding:9px 0}.tief{padding-bottom:110px}body:not([data-view="start"]) .tief{padding-bottom:28px}body:not([data-view="start"]) .tools-row{padding:0 20px 104px}.bon{padding:30px 20px}}
+@media (max-width:480px){.f-themen ul{columns:1}.jahre b{font-size:.74rem}.jahre span{font-size:.68rem}.jahre{gap:3px}}
+@media (prefers-reduced-motion:reduce){body[data-view] .nav{transition:none}}
+@media print{body:not([data-view="start"]) .tools-row{order:-1;background:none;color:#000;padding:0}.buehne,.kopf,.los,.schritt .oft{display:none}.schritte{margin:0}.schritt{min-height:0;padding:8px 0}.nacht,.tief,.bonteil{background:none;color:#000}.nacht a,.nacht p,.tief p,.schritt p b{color:#000}.felder article,.bon{break-inside:avoid}.tief .fuss{color:#000}.tief nav{display:none}}
+
+/* Selbst ausgleichen */
+@media (max-width:1240px){.kopf nav a[href="#daten"]{display:none}}@media (max-width:1080px){.kopf nav a[href="#stadt"]{display:none}}
+.wz{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.02fr);grid-template-areas:"text bild" "regler bild";grid-template-rows:auto 1fr;gap:26px clamp(28px,4vw,64px);max-width:1640px;margin-inline:auto;padding:8px clamp(20px,4vw,64px) clamp(40px,5vw,72px)}
+.wz-text{grid-area:text}.wz h2{font-size:clamp(2rem,1.2rem + 2.2vw,3.3rem);line-height:1.05;font-weight:750;letter-spacing:-.02em;margin-bottom:12px}.wz-text p{font-size:1.1rem;color:#d5e4e1;max-width:36em;margin:0}
+.wz-bild{grid-area:bild;position:sticky;top:16px;align-self:start;display:flex;flex-direction:column;height:min(calc(100vh - 104px),820px)}.wz-karte{flex:1;min-height:0}.wz-karte canvas{display:block;width:100%;height:100%}
+.wz-stand{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 36px;align-items:end;padding:14px 0 4px}.wz-stand p{margin:0}.wz-stand p span{display:block;color:#d5e4e1}.wz-stand p b{display:block;font:760 clamp(2.2rem,3.6vw,3.4rem)/1.05 var(--f-display);color:#ff9a76;white-space:nowrap;letter-spacing:-.02em;font-variant-numeric:tabular-nums}.wz.ok .wz-stand p b{color:#ffd98a}
+.wz-stand ul{list-style:none;margin:0;padding:0;font-size:.95rem;font-variant-numeric:tabular-nums}.wz-stand li{display:flex;align-items:center;gap:9px;padding:2px 0;color:#d5e4e1}.wz-stand li::before{content:"";width:10px;height:10px;background:#ffd98a;flex:none}.wz-stand li.g-f::before{background:#8fe0d6}.wz-stand li.g-x::before{background:#fff}.wz-stand li b{margin-left:auto;color:#fff}.wz-stand li.minus b{color:#ff9a76}
+#wzR{justify-self:start;border:0;background:none;color:#ffd98a;text-decoration:underline;text-underline-offset:4px;padding:8px 0;cursor:pointer;font-weight:600}
+.wz-regler{grid-area:regler;min-width:0}.wz-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.wz-tabs button{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;text-align:left;min-height:64px;padding:9px 14px;border:0;border-radius:10px 10px 0 0;background:#17464b;color:#d5e4e1;font-weight:600;line-height:1.25;cursor:pointer}.wz-tabs button:hover{background:#1d4f54}.wz-tabs [aria-selected=true],.wz-tabs [aria-selected=true]:hover{background:#1d4f54;color:#fff;box-shadow:inset 0 3px #ffd98a}.wz-tabs b{font-size:.9rem;color:#ffd98a;font-variant-numeric:tabular-nums}.wz-tabs .kurz{display:none}
+.wz-gruppe{background:#1d4f54;border-radius:0 0 12px 12px;padding:18px 22px 12px}.wz-gruppe.zu{display:none}.wz-gruppe>p{margin:0 0 6px;color:#d5e4e1;max-width:46em}
+.rg{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 14px;padding:13px 0 11px;border-top:1px solid #2f6469;align-items:baseline}.rg label{font-weight:600;font-size:1.05rem}.rg output{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}.rg small{font-size:.88rem;color:#bfd6d3;line-height:1.4}.rg output,.rg b{justify-self:end;text-align:right}.wz-regler{scroll-margin-top:16px}.rg b{color:#ffd98a;font-variant-numeric:tabular-nums;white-space:nowrap}
+.rg input{grid-column:1/-1;appearance:none;-webkit-appearance:none;width:100%;height:36px;margin:0;background:none;cursor:pointer;--f:#ffd98a}#wzPf .rg input{--f:#8fe0d6}#wzPf .rg b,#wzTf b{color:#8fe0d6}#wzPx .rg input{--f:#fff}#wzPx .rg b,#wzTx b{color:#fff}.rg.minus input{--f:#ff9a76!important}.rg.minus b,.wz-tabs b.minus{color:#ff9a76!important}
+.rg input::-webkit-slider-runnable-track{height:8px;border-radius:4px;background:linear-gradient(90deg,transparent calc(var(--n) - 1px),#f3f7f5 calc(var(--n) - 1px) calc(var(--n) + 1px),transparent calc(var(--n) + 1px)),linear-gradient(90deg,#0f3539 var(--von),var(--f) var(--von) var(--bis),#0f3539 var(--bis))}
+.rg input::-moz-range-track{height:8px;border-radius:4px;background:linear-gradient(90deg,#0f3539 var(--von),var(--f) var(--von) var(--bis),#0f3539 var(--bis))}
+.rg input::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;margin-top:-9px;border-radius:50%;background:#f3f7f5;border:6px solid #123c41;box-shadow:0 0 0 2px var(--f)}
+.rg input::-moz-range-thumb{width:14px;height:14px;border-radius:50%;background:#f3f7f5;border:6px solid #123c41;box-shadow:0 0 0 2px var(--f)}
+.wz-vor{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:18px;font-size:.93rem;color:#d5e4e1}.wz-vor span{flex-basis:100%}.wz-vor button{border:1px solid #5a8a8b;background:none;color:#f3f7f5;border-radius:8px;min-height:42px;padding:6px 13px;cursor:pointer}.wz-vor button:hover{background:#1d4f54}
+.wz-neu span{font-weight:600}.wz-neu b{display:block;font:760 clamp(3.4rem,8vw,6.4rem)/1 var(--f-display);letter-spacing:-.03em;font-variant-numeric:tabular-nums}.bonteil .wz-neu p{font-size:1.15rem}.wz-ich .innen{padding-block:clamp(40px,5vw,72px)}.wz-ich .boneingabe{margin-bottom:0}
+.wz-hell{background:var(--bg)}.wz-hell .innen{padding-block:clamp(32px,4vw,52px)}.wz-hell h3{font-size:1.4rem;margin-bottom:10px}.wz-hell p{color:var(--ink-2);max-width:68ch}.wz-hell details{border-block:1px solid var(--line-strong);margin-top:22px}.wz-hell summary{padding:14px 0;font-weight:600;cursor:pointer}.wz-hell li{margin-bottom:10px;max-width:75ch;color:var(--ink-2)}
+@media (min-width:1200px){#wzPf .rg{grid-template-columns:12.6em minmax(0,1fr) 7.4em;grid-template-areas:"l i o" "s i b";padding:7px 0;gap:0 16px;align-items:center}#wzPf .rg label{grid-area:l;font-size:1rem}#wzPf .rg small{grid-area:s}#wzPf .rg input{grid-area:i}#wzPf .rg output{grid-area:o;font-size:.95rem}#wzPf .rg b{grid-area:b;font-size:.92rem;min-height:1.5em}}
+.wz-hell .vgl{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,5vw,80px);align-items:start}.wz-hell .vgl h3{font-size:clamp(1.7rem,2.8vw,2.5rem);line-height:1.1}.wz-hell .rechnung{padding-top:0}.wz-hell .klein{font-size:.88rem}
+.vg-wahl{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}.vg-wahl button{min-height:42px;padding:6px 13px;border:1px solid var(--line-strong);border-radius:8px;background:none;color:var(--ink);cursor:pointer}.vg-wahl [aria-pressed=true]{background:#1d4f54;border-color:#1d4f54;color:#fff;font-weight:600}
+.vg{position:relative;list-style:none;margin:0 0 12px;padding:0}.vg li{position:absolute;inset:0 0 auto;height:38px;display:grid;grid-template-columns:8.6em minmax(0,1fr) 3.4em 4.6em;gap:12px;align-items:center;margin:0;max-width:none;transition:transform .35s;font-variant-numeric:tabular-nums}.vg i{display:block;height:20px}.vg u{display:block;height:100%;background:var(--neutral);border-radius:3px}.vg b,.vg em{text-align:right;font-style:normal;white-space:nowrap}.vg .wir{color:var(--ink);font-weight:700;z-index:1}.vg .wir u{background:#e0a63f}
+@media (max-width:899px){.wz-hell .vgl{grid-template-columns:minmax(0,1fr)}.vg li{grid-template-columns:8.6em minmax(0,1fr) 2.8em 4em;gap:7px;font-size:.92rem}.wz-regler{scroll-margin-top:235px}}@media (prefers-reduced-motion:reduce){.vg li{transition:none}}
+@media (max-width:1240px) and (min-width:900px){.wz-stand{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:899px){
+  .wz{display:block;padding:22px 20px 34px}.wz-text p{font-size:1.02rem}
+  .wz-bild{top:0;z-index:5;height:auto;display:grid;grid-template-columns:42% minmax(0,1fr);gap:14px;align-items:center;margin:14px -20px 12px;padding:8px 20px;background:#123c41;box-shadow:0 10px 16px -10px rgba(0,0,0,.6)}.wz-karte{height:158px}
+  .wz-stand{display:block;padding:0}.wz-stand p b{font-size:1.9rem}.wz-stand ul{display:none}#wzR{padding:6px 0}
+  .wz-tabs .lang{display:none}.wz-tabs .kurz{display:inline}.wz-tabs button{min-height:56px;padding:8px 11px}.wz-tabs b{font-size:.78rem}.wz-gruppe{padding:14px 16px 8px}.rg input{height:44px}
+}
+@media (max-width:860px){.wz-bild{top:calc(49px + env(safe-area-inset-top,0px))}}
+@media print{.wz-gruppe.zu{display:block}.wz-tabs,.wz-vor,.wz-karte,#wzR{display:none}.wz{display:block}.wz-bild{position:static;height:auto}.wz *,.wz-gruppe{color:#000!important;background:none!important}.rg input{display:none}}
+
+/* Selbst ausgleichen: genau auswählen, wo gespart wird */
+.wo-auf{grid-column:1/-1;justify-self:start;margin:8px 0 2px;min-height:40px;padding:5px 13px;border:1px solid #5a8a8b;border-radius:8px;background:none;color:#f3f7f5;font-weight:600;cursor:pointer}.wo-auf:hover{background:#2a6268}
+.wo-kurz{grid-column:1/-1;margin:6px 0 0;font-size:.92rem;color:#ffe9bd}.wo-kurz:empty{display:none}.wo{grid-column:1/-1;margin-top:10px;padding:12px 14px 6px;background:#17464b;border-radius:10px;min-width:0}.wo[hidden]{display:none}
+.wo-hin,.wo-geb{margin:0 0 8px;font-size:.88rem;color:#bfd6d3}.wo-geb{grid-column:1/-1;margin:8px 0 0;color:#ffe9bd}.wo-geb[hidden]{display:none}
+.wo-sicht{display:inline-flex;gap:4px;margin-bottom:10px;padding:3px;border-radius:9px;background:#0f3539}.wo-sicht button{border:0;border-radius:7px;background:none;color:#d5e4e1;min-height:36px;padding:4px 12px;cursor:pointer}.wo-sicht [aria-pressed=true]{background:#f3f7f5;color:#14302f;font-weight:600}
+.wo-z{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(90px,1fr) 8em;grid-template-areas:"n i o" "s i b";gap:0 14px;align-items:center;padding:5px 0;border-top:1px solid #2c5d62}.wo-z.t2{padding-left:20px}.wo-z.t3{padding-left:40px}.wo-z.t2,.wo-z.t3{background:rgba(0,0,0,.1)}
+.wo-z>button,.wo-z>span{grid-area:n;justify-self:start;text-align:left;font-size:.98rem;line-height:1.3;color:#f3f7f5;overflow-wrap:anywhere}.wo-z>button{position:relative;border:0;background:none;padding:4px 0 2px 20px;font-weight:600;cursor:pointer}.wo-z>button::before{content:"";position:absolute;left:3px;top:.72em;width:7px;height:7px;border:solid #ffd98a;border-width:0 2px 2px 0;transform:rotate(-45deg)}.wo-z>button[aria-expanded=true]::before{transform:rotate(45deg);top:.6em}.wo-z>button:hover{text-decoration:underline;text-underline-offset:4px}.wo-z>span{padding:4px 0 2px 20px}
+.wo-z small{grid-area:s;padding-left:20px}.wo-z input{grid-area:i}.wo-z output{grid-area:o;font-size:.9rem;font-weight:600;white-space:normal;line-height:1.25}.wo-z b{grid-area:b;font-size:.9rem;min-height:1.4em}
+.rg:has(.wo-z) >b{color:#ffd98a}.wo-z:not(.minus) input{--f:#ffd98a!important}.wo-z:not(.minus) b{color:#ffd98a!important}.wo-z.minus input{--f:#ff9a76!important}.wo-z.minus b{color:#ff9a76}
+@media (max-width:560px),(min-width:900px) and (max-width:1240px){.wo{margin-inline:-8px;padding-inline:10px}.wo-z{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"n o" "i i" "s b"}.wo-z output{max-width:7.5em}.wo-z.t2{padding-left:12px}.wo-z.t3{padding-left:24px}}
+@media print{.wo-auf,.wo{display:none}}
+
+/* Seiten unter „Vertiefen“ und „Nachschlagen“ (seiten.js) */
+.leiste{display:flex;gap:2px;align-items:center;overflow-x:auto;scrollbar-width:none;padding:0 clamp(20px,4vw,64px);max-width:1640px;margin-inline:auto;position:relative}.leiste::-webkit-scrollbar{display:none}
+.leiste b{flex:none;color:#bfd6d3;font-weight:500;margin-right:14px}.nacht .leiste a{flex:none;color:#f3f7f5;text-decoration:none;padding:9px 13px;border-radius:6px;font-size:.95rem}.nacht .leiste a:hover{background:#1d4f54}.nacht .leiste [aria-current]{background:#ffd98a;color:#14302f;font-weight:600}
+.bh,.vollgrafik{max-width:1640px;margin-inline:auto;padding:clamp(24px,3vw,44px) clamp(20px,4vw,64px) clamp(36px,4.5vw,68px)}.vollgrafik{padding-top:0}.bh:has(+.vollgrafik){padding-bottom:clamp(16px,2vw,28px)}
+.bh h2{font-size:clamp(2rem,1.2rem + 2.4vw,3.5rem);line-height:1.05;font-weight:750;letter-spacing:-.02em;margin-bottom:12px;max-width:22em}.bh-text p{font-size:1.1rem;line-height:1.55;color:#d5e4e1;max-width:46em;margin:0}.bh-text p b{color:#fff}.bh-text+*{margin-top:clamp(22px,2.4vw,36px)}
+.nacht .gl{color:#ffe9bd;text-decoration-color:#ffd98a}.nacht .rot{color:#ff9a76}.nacht .mint{color:#8fe0d6}.nacht h3{font-size:1.35rem;line-height:1.2;margin:0 0 10px}.nacht select{background:#1d4f54;color:#f3f7f5;border:1px solid #5a8a8b;border-radius:8px;min-height:44px;padding:0 12px;max-width:100%}
+.nseg{display:inline-flex;flex-wrap:wrap;gap:6px}.nseg button,.nk,.spiel{min-height:42px;padding:7px 14px;border:1px solid #5a8a8b;border-radius:8px;background:none;color:#f3f7f5;cursor:pointer;font-weight:500}.nseg button:hover,.nk:hover,.spiel:hover{background:#2a6268}.nseg [aria-pressed=true],.nseg [aria-pressed=true]:hover{background:#ffd98a;border-color:#ffd98a;color:#14302f;font-weight:600}
+.bonteil .nseg button{border-color:#7c6a3c;color:#20302e}.bonteil .nseg button:hover{background:#f4c866}.bonteil .nseg [aria-pressed=true]{background:#174c50;border-color:#174c50;color:#fff}
+.jr{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center}.jr label span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.jr label{position:relative;display:block}.jr input{accent-color:#ffd98a;display:block}.jr output{font:740 1.5rem/1 var(--f-display);min-width:2.6em;text-align:right;font-variant-numeric:tabular-nums}.spiel{min-width:7em}
+/* heller Teil */
+.hellteil{background:var(--bg)}.hellteil>.innen{padding-block:clamp(36px,4.6vw,68px);display:flex;flex-direction:column;gap:clamp(28px,3.4vw,48px)}.hellteil h3{font-size:1.45rem;line-height:1.2;margin:0 0 10px}.hellteil .abschnitt{font-size:clamp(1.6rem,2.4vw,2.2rem);margin:0 0 calc(-1*clamp(10px,1.6vw,26px))}.hellteil .abs-p{margin:0 0 -14px;color:var(--ink-2);max-width:68ch}
+.alt{display:flex;flex-direction:column;gap:clamp(26px,3vw,40px);min-width:0}.alt .grid{gap:clamp(26px,3vw,40px)}.alt .allein{grid-template-columns:minmax(0,1fr)!important}.hellteil .panel{background:none;border:0;border-top:2px solid var(--line-strong);border-radius:0;padding:18px 0 0}.hellteil .panel h3{font-size:1.25rem}.hellteil .panel .tbl-wrap{background:var(--surface)}
+.zreihe{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:22px clamp(20px,3vw,48px)}.zreihe span{display:block;font-weight:600}.zreihe b{display:block;font:740 clamp(1.7rem,2.6vw,2.4rem)/1.15 var(--f-display);letter-spacing:-.015em;margin:2px 0}.zreihe small{color:var(--ink-2);font-size:.92rem}
+.zwei{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,4vw,72px)}.zwei .ab{margin-top:28px}.zwei p{color:var(--ink-2)}
+.punkte{list-style:none;margin:0;padding:0}.punkte li{padding:14px 0;border-top:1px solid var(--line)}.punkte h4{font:680 1.08rem/1.3 var(--f-display);margin:0 0 4px}.punkte p{margin:0;color:var(--ink-2);max-width:66ch}.punkte.breit{columns:2;column-gap:clamp(28px,4vw,72px)}.punkte.breit li{break-inside:avoid}
+.auf-rot::before,.auf-mint::before{content:"";display:inline-block;width:.6em;height:.6em;margin-right:.45em;background:#d4581c}.auf-mint::before{background:#148a7c}
+.mehrz{border-top:1px solid var(--line-strong)}.mehrz summary{padding:13px 0;font-weight:600;cursor:pointer}.mehrdetail{align-self:flex-start;min-height:46px;padding:9px 18px;border:1.5px solid var(--accent);border-radius:8px;background:none;color:var(--accent);font-weight:600;cursor:pointer}.mehrdetail:hover{background:var(--accent-soft)}
+/* Kurven */
+.kurve{min-width:0;--kt:var(--ink-2);--kl:var(--line);--kz:var(--ink-3)}.nacht .kurve{--kt:#bfd6d3;--kl:#2c5d62;--kz:#7fa9a8}.k-leg{display:flex;flex-wrap:wrap;gap:4px 22px;align-items:baseline;font-size:.93rem;color:var(--kt);min-height:3em;align-content:flex-end;margin-bottom:6px}.k-leg b{font:740 1.25rem/1.2 var(--f-display);color:inherit;min-width:5.2em}.nacht .k-leg b{color:#fff}.k-leg small{font:500 .85rem var(--f-body)}.k-leg i{display:inline-block;width:18px;height:3px;background:var(--c);vertical-align:.26em;margin-right:7px}.k-leg i.st{background:repeating-linear-gradient(90deg,var(--c) 0 5px,transparent 5px 8px)}.k-leg em{font-style:normal;font-weight:650;margin-left:8px;color:var(--ink);font-variant-numeric:tabular-nums}.nacht .k-leg em{color:#fff}
+.k-bild{touch-action:pan-y;cursor:crosshair;border-radius:4px}.k-bild svg{display:block}.k-bild text{fill:var(--kt);font-size:13px;font-variant-numeric:tabular-nums}.k-bild path{fill:none;stroke-linejoin:round;stroke-linecap:round}.k-bild .gl0{stroke:var(--kl)}.k-bild .null{stroke:var(--kz)}.k-bild .planfeld{fill:currentColor;opacity:.045}.k-bild .zeiger{stroke:var(--kz);stroke-dasharray:2 3}
+/* Neu im Haushalt 2027 */
+.st-wahl{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}.st-wahl>span{color:#d5e4e1}
+.st{display:flex;gap:clamp(4px,.7vw,12px);height:clamp(380px,46vh,500px);margin-top:18px}.st-s{flex:1 1 0;min-width:0;display:flex;flex-direction:column;border:0;background:none;color:#f3f7f5;padding:0;cursor:pointer;border-radius:8px}.st-f{position:relative;flex:1;border-bottom:1px solid #5a8a8b}.st-f i{position:absolute;inset:auto 0 calc(var(--a)*1%);height:calc(var(--h)*1%);border-radius:3px;background:#7fa9a8;animation:st-auf .5s calc(var(--n)*70ms) both}.rauf .st-f i{background:#ff9a76}.runter .st-f i{background:#8fe0d6}.ziel .st-f i{background:#ffd98a}@keyframes st-auf{from{opacity:0;transform:translateY(14px)}}
+.st-f b{position:absolute;inset:auto 0 calc((var(--a) + var(--h))*1% + 5px);text-align:center;font:700 clamp(.95rem,1.25vw,1.2rem)/1 var(--f-display);font-variant-numeric:tabular-nums}.st-n{height:4.6em;padding:9px 2px 0;font-size:.88rem;line-height:1.25;color:#d5e4e1;hyphens:auto;overflow-wrap:break-word}.st-s:hover,.st-s[aria-pressed=true]{background:#1a494e}.st-s[aria-pressed=true] .st-n{color:#fff;font-weight:600}
+.st-info{min-height:8.6em;margin-top:18px;padding-top:16px;border-top:1px solid #2c5d62;display:grid;grid-template-columns:minmax(0,24em) minmax(0,1fr);gap:8px 40px}.st-info>p:only-child{grid-column:1/-1}.st-info p{margin:0;color:#d5e4e1;max-width:62em}.st-info p b.rot,.st-info p b.mint{display:block;font:700 1.3rem/1.25 var(--f-display);margin-bottom:4px}.st-info ul{list-style:none;margin:0;padding:0}.st-info li{display:grid;grid-template-columns:minmax(0,1fr) auto 4.4em;gap:14px;padding:5px 0;border-bottom:1px solid #2c5d62}.st-info small{color:#bfd6d3;font-size:.88rem}.st-info li b{text-align:right;font-variant-numeric:tabular-nums}
+.erw{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:20px clamp(28px,4vw,72px);align-items:center}.erw p{color:var(--ink-2);margin:0}.erw ol{list-style:none;margin:0;padding:0}.erw li{display:grid;grid-template-columns:8.4em minmax(0,1fr) 6.6em;gap:12px;align-items:center;padding:6px 0}.erw i{height:22px;background:var(--neutral);border-radius:3px}.erw li:last-child i{background:#e8960c}.erw b{font-variant-numeric:tabular-nums;text-align:right}
+/* Rücklage */
+.rk{display:grid;grid-template-columns:minmax(0,400px) minmax(0,1fr);gap:clamp(28px,4vw,72px);align-items:start}.rk-bild canvas{display:block;width:100%}.rk-zahl b{display:block;font:760 clamp(2.6rem,4.4vw,4rem)/1 var(--f-display);letter-spacing:-.02em;color:#ffd98a;font-variant-numeric:tabular-nums}.rk-zahl span{display:block;margin:8px 0 16px;color:#d5e4e1;min-height:3.1em}
+.rk-wahl{margin-top:22px}.rk-wahl h3{font-size:1.05rem}.rk-wahl button{display:flex;justify-content:space-between;gap:12px;width:100%;min-height:44px;align-items:center;border:0;border-top:1px solid #2c5d62;background:none;color:#f3f7f5;padding:6px 12px;text-align:left;cursor:pointer}.rk-wahl button b{white-space:nowrap}.rk-wahl button:hover{background:#1d4f54}.rk-wahl [aria-pressed=true]{background:#ffd98a!important;color:#14302f;font-weight:600}.rk-wahl label{display:grid;grid-template-columns:1fr auto;border-top:1px solid #2c5d62;padding:10px 12px 0}.rk-wahl label input{grid-column:1/-1;accent-color:#ffd98a}.rk-n{color:#bfd6d3;font-size:.93rem;min-height:3em}
+/* Flächenkarten */
+.tm{position:relative;width:100%}.tm button{position:absolute;overflow:hidden;border:0;border-radius:4px;padding:0;display:flex;flex-direction:column;justify-content:flex-start;align-items:flex-start;text-align:left;color:#14302f;font:600 13.5px/18px var(--f-body);cursor:pointer;overflow-wrap:break-word;hyphens:auto}.tm button b{display:block;padding:0 8px;font-weight:750;font-variant-numeric:tabular-nums}.tm button span{max-width:100%;padding:0 8px;margin-top:6px;display:-webkit-box;-webkit-box-orient:vertical;overflow:hidden}.tm button:hover{filter:brightness(1.1)}.tm [aria-pressed=true]{box-shadow:inset 0 0 0 3px #fff;z-index:2}.tm :focus-visible{z-index:3}
+.hs{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:clamp(28px,4vw,64px);align-items:end}.hs-stand{align-self:start}.hs-stand>p{margin:0}.hs-stand p b{display:block;font:760 clamp(2.6rem,4.2vw,3.8rem)/1 var(--f-display);letter-spacing:-.02em;font-variant-numeric:tabular-nums}.hs-stand p span{display:block;color:#d5e4e1;margin-top:8px;min-height:4.7em}.hs-stand ul{list-style:none;padding:0;margin:12px 0 18px}.hs-stand li{display:flex;align-items:center;gap:10px;padding:5px 0;border-top:1px solid #2c5d62}.hs-stand li b{margin-left:auto;font-variant-numeric:tabular-nums}.hs-stand li i{width:13px;height:13px;background:#8fe0d6;border-radius:2px}.hs-stand li.s i{background:#ffd98a}.hs-info{margin-top:18px;min-height:9em}.hs-info p{margin:0 0 8px;color:#d5e4e1}.hs-info .kl,.kl{font-size:.9rem;color:#bfd6d3!important}
+#hsK button{background:#8fe0d6;transition:left .5s,top .5s,width .5s,height .5s}#hsK .aus{background:#ffd98a}
+/* Personal */
+.pe{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,390px);gap:clamp(28px,4vw,64px);align-items:start}.pe-steuer{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;margin-bottom:16px}.pe-steuer .jr{flex:1;min-width:270px;max-width:420px}.pe-feld{display:flex;flex-wrap:wrap;gap:10px;align-items:stretch}.pe-feld button{border:0;background:#17464b;color:#f3f7f5;border-radius:8px;padding:11px 13px;text-align:left;cursor:pointer;display:flex;flex-direction:column;gap:9px;max-width:100%}.pe-feld button:hover{background:#1d4f54}.pe-feld [aria-pressed=true]{background:#2a6268;box-shadow:inset 0 0 0 2px #ffd98a}.pe-t{font-size:.93rem;line-height:1.25}.pe-t b{font-variant-numeric:tabular-nums}.pe-f{display:flex;flex-wrap:wrap;gap:4px 3px;max-width:532px}.pe-feld.p .pe-f{max-width:228px}.pe-feld.p .pe-t{max-width:15em;font-size:.86rem}
+.pe-f i{--g:19px;width:16px;height:calc(var(--g)*1.9);background:linear-gradient(90deg,#ffd98a var(--t,100%),#3b6d71 0);-webkit-mask:radial-gradient(circle at 50% 5.5px,#000 5px,transparent 5.6px) no-repeat,linear-gradient(#000,#000) 50% 13px/14px 13px no-repeat,linear-gradient(#000,#000) 4px 13px/3.5px 100% no-repeat,linear-gradient(#000,#000) 8.5px 13px/3.5px 100% no-repeat;mask:radial-gradient(circle at 50% 5.5px,#000 5px,transparent 5.6px) no-repeat,linear-gradient(#000,#000) 50% 13px/14px 13px no-repeat,linear-gradient(#000,#000) 4px 13px/3.5px 100% no-repeat,linear-gradient(#000,#000) 8.5px 13px/3.5px 100% no-repeat}
+.pe-n{color:#bfd6d3;font-size:.92rem;margin:14px 0 0}.pe-info .gz{font:760 2.6rem/1 var(--f-display);color:#ffd98a;margin-right:4px}.pe-info p{margin:0 0 12px;color:#d5e4e1}.pe-info ul{list-style:none;margin:14px 0 6px;padding:0}.pe-info li{display:flex;justify-content:space-between;gap:12px;padding:5px 0;border-top:1px solid #2c5d62;font-size:.95rem}
+/* Themen */
+.fa{display:grid;grid-template-columns:minmax(0,330px) minmax(0,1fr);gap:clamp(28px,4vw,64px);align-items:start}.fa-liste button{display:grid;grid-template-columns:minmax(0,1fr) 62px 3.4em;gap:10px;align-items:center;width:100%;min-height:46px;border:0;border-top:1px solid #2c5d62;background:none;color:#f3f7f5;text-align:left;padding:5px 10px;cursor:pointer;line-height:1.25}.fa-liste button:hover{background:#1d4f54}.fa-liste [aria-pressed=true]{background:#1d4f54;box-shadow:inset 4px 0 #ffd98a;font-weight:650}.fa-liste b{text-align:right;font-variant-numeric:tabular-nums}.fa-liste p{font-size:.88rem;color:#bfd6d3;text-align:right;margin:8px 10px}.fa-liste polyline{fill:none;stroke:#ffd98a;stroke-width:2.2;stroke-linejoin:round}.fa-liste .pl{stroke-dasharray:3 3}.fa-wahl{display:none}
+.fa-buehne>h3{font-size:clamp(1.4rem,2.2vw,2rem)}.fa-buehne>p{color:#d5e4e1;max-width:52em;margin:0 0 16px}.fa-zahlen{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:16px 28px;margin-top:22px}.fa-zahlen span{color:#d5e4e1}.fa-zahlen b{display:block;font:740 1.55rem/1.2 var(--f-display)}.fa-zahlen small{color:#bfd6d3;font-size:.88rem}.fa .nk{margin-top:10px}
+/* Vergleich */
+.vk{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(28px,4vw,64px);align-items:start}.vk-liste button{display:grid;grid-template-columns:minmax(0,16em) minmax(0,1fr) 5em;gap:14px;align-items:center;width:100%;min-height:36px;border:0;background:none;color:#f3f7f5;text-align:left;padding:2px 10px;border-radius:6px;cursor:pointer;line-height:1.2}.vk-liste button:hover{background:#1d4f54}.vk-liste [aria-pressed=true]{background:#2a6268}.vk-liste b{text-align:right;font-variant-numeric:tabular-nums}.vk-s{position:relative;height:36px;background:linear-gradient(90deg,transparent calc(50% - .75px),#8fe0d6 0 calc(50% + .75px),transparent 0)}.vk-s u{position:absolute;top:16.5px;height:3px;background:#7fa9a8}.vk-s i{position:absolute;top:11px;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:#ffd98a}.vk-s i.aus{background:#123c41;border:3px solid #ffd98a}.vk-liste p{font-size:.88rem;color:#bfd6d3;margin:10px}
+.vk-info{position:sticky;top:18px}.vk-info p{color:#d5e4e1;margin:0 0 10px}.vk-z b{font:760 2.2rem/1.1 var(--f-display);color:#ffd98a}
+.kk .innen{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);align-items:center;gap:clamp(28px,5vw,80px)}.kk svg{width:100%;max-height:640px}.kk path{stroke:#ffd98a;stroke-width:5;stroke-linejoin:round;cursor:pointer;transition:fill .3s}#kkW{pointer-events:none}#kkW path{fill:none;stroke:#20302e;stroke-width:7}.kk path:focus{outline:none}.kk path:focus-visible{stroke:#fff;stroke-width:12}.kk text{font:600 27px var(--f-body);text-anchor:middle;pointer-events:none}.kk .w{font-weight:750;font-size:31px}.kk-z b{font:760 2.4rem/1.1 var(--f-display);display:block}.kk ol{list-style:none;margin:16px 0 0;padding:0}.kk li{display:grid;grid-template-columns:9.4em minmax(0,1fr) 3em;gap:10px;align-items:center;padding:2px 0;font-size:.95rem}.kk li i{height:13px;background:#a88f4e;border-radius:2px}.kk li.an{font-weight:700}.kk li.an i{background:#174c50}.kk li b{text-align:right;font-variant-numeric:tabular-nums}
+/* Produkte */
+.po-kopf{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 28px;align-items:end;margin-bottom:14px}.po-kopf label{display:grid;grid-template-columns:minmax(0,1fr);gap:4px;width:min(100%,420px)}.po-leg{display:flex;flex-wrap:wrap;gap:6px 20px;margin:0;color:#d5e4e1}.po-leg i{display:inline-block;width:13px;height:13px;border-radius:2px;margin-right:7px;vertical-align:-1px;background:#7fa9a8}.po-leg .rauf i,.po .tm .rauf{background:#ff9a76}.po-leg .runter i,.po .tm .runter{background:#8fe0d6}.po .tm .gleich{background:#7fa9a8}.po-n{color:#bfd6d3;margin:10px 0 0;font-size:.92rem}.po-u{margin-top:24px}.po-u div{display:flex;flex-wrap:wrap;gap:8px}.po-u button{min-height:42px;border:1px solid #5a8a8b;border-radius:8px;background:none;color:#f3f7f5;padding:6px 13px;cursor:pointer}.po-u button:hover{background:#2a6268}.po-u [aria-pressed=true]{background:#ffd98a;color:#14302f}.po-alt{scroll-margin-top:16px}
+/* Datenbank, Begriffe */
+.reiter{display:flex;gap:6px;flex-wrap:wrap}.nacht .reiter a{padding:11px 18px;border:1px solid #5a8a8b;border-radius:8px;text-decoration:none;color:#f3f7f5;font-weight:600}.nacht .reiter a:hover{background:#2a6268}.nacht .reiter [aria-current]{background:#ffd98a;color:#14302f;border-color:#ffd98a}
+.gk{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(28px,4vw,72px);align-items:start}.gk-t{display:grid;grid-template-columns:11rem minmax(0,1fr);column-gap:20px;align-items:baseline}.gk-t>b{font:760 clamp(1.7rem,2.5vw,2.3rem)/1.1 var(--f-display);white-space:nowrap;font-variant-numeric:tabular-nums;font-size:clamp(1.5rem,2.1vw,2rem);color:#ffd98a}.gk-t.rot>b{color:#ff9a76}.gk-t>.gw{justify-self:start;font:700 1.35rem/1.2 var(--f-display)}.gk-t small{grid-column:2;display:flex;flex-wrap:wrap;gap:0 14px;font-size:.95rem}.gk-z{display:block;color:#bfd6d3;padding:10px 0;margin:10px 0;border-top:1px solid #2c5d62}
+.gw{border:0;background:none;color:#f3f7f5;padding:4px 0;min-height:32px;cursor:pointer;text-decoration:underline;text-decoration-color:#5a8a8b;text-underline-offset:4px;text-align:left}.gw:hover{text-decoration-color:#ffd98a}.gw[aria-pressed=true]{color:#ffd98a;text-decoration-color:#ffd98a}.gk-text{position:sticky;top:18px;background:#1d4f54;border-radius:12px;padding:24px 26px;min-height:13em}.gk-text p{margin:0;font-size:1.08rem;line-height:1.6;color:#e6efed}
+.gsuche{display:grid;gap:6px;max-width:460px;font-weight:600;scroll-margin-top:90px}.gsuche input{min-height:50px;border:1px solid var(--line-strong);border-radius:8px;background:var(--surface);color:var(--ink);padding:0 14px;font-size:1.05rem}#gList{display:block;columns:2;column-gap:clamp(28px,4vw,72px);margin:0;background:none;border:0;padding:0}#gList div{break-inside:avoid;border-top:1px solid var(--line);padding:13px 0}#gList dt{font:680 1.1rem/1.3 var(--f-display);margin:0 0 4px}#gList dd{margin:0;color:var(--ink-2)}
+/* Bauteile mit eigenem Stil: Nachtfarben */
+.vollgrafik>div,#gInvest{color-scheme:dark;--ink:#f3f7f5;--ink-2:#d5e4e1;--ink-3:#bfd6d3;--ink2:#d5e4e1;--surface:#1a494e;--surface-2:#2a6268;--line:#2c5d62;--line-strong:#5a8a8b;--accent:#ffd98a;--accent-ink:#14302f;--accent-soft:#1d4f54;--stage:transparent;--on:#f3f7f5;--on2:#bfd6d3;--rule:#2c5d62;--r:10px;--up:#ff9a76;--down:#8fe0d6;--tot:#7fa9a8;--mist:#6d9695;--c0:#ffd98a;--c1:#8fe0d6;--c2:#ff9a76}
+#gInvest{--s1:#8fe0d6;--s2:#8fe0d6;--s3:#8fe0d6}
+@media (max-width:1100px){.pe,.vk{grid-template-columns:minmax(0,1fr)}.vk-info{position:static}}
+@media (max-width:899px){.rk,.hs,.fa,.gk{grid-template-columns:minmax(0,1fr)}.zwei,.erw{grid-template-columns:minmax(0,1fr)}.punkte.breit,#gList{columns:1}.kk .innen{grid-template-columns:minmax(0,1fr)}.fa-liste{display:none}.fa-wahl{display:grid;gap:4px;font-weight:600}.gk-text{position:static}
+  .st{height:auto;display:block}.st-s{display:grid;grid-template-columns:8.2em minmax(0,1fr);width:100%;min-height:44px;align-items:center;gap:10px;padding:3px 6px}.st-n{height:auto;padding:0;order:-1;text-align:left}.st-f{height:36px;border:0;border-left:1px solid #5a8a8b;margin-right:3.4em}.st-f i{inset:6px auto 6px calc(var(--a)*1%);height:auto;width:calc(var(--h)*1%)}.st-f b{inset:0 auto 0 calc((var(--a) + var(--h))*1% + 6px);line-height:36px;font-size:.95rem}.st-info{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:860px){.leiste{padding-top:12px}.leiste b{display:none}.leiste a{padding:11px 13px}}
+@media (max-width:600px){.vk-liste button{grid-template-columns:minmax(0,1fr) auto;min-height:56px;gap:0 10px}.vk-s{grid-column:1/-1;grid-row:2;height:26px}.vk-s u{top:11.5px}.vk-s i{top:6px}.gk-t{grid-template-columns:minmax(0,1fr)}.gk-t small{grid-column:1}.st-info li{grid-template-columns:minmax(0,1fr) auto}.st-info small{grid-column:1;grid-row:2}.kk text{font-size:34px}.kk .w{font-size:38px}.erw li{grid-template-columns:7.4em minmax(0,1fr) 5.8em}.pe-f i{--g:17px}.jr{gap:10px}.jr output{font-size:1.25rem}}
+@media (prefers-reduced-motion:reduce){.st-f i{animation:none}#hsK button{transition:none}}
+@media print{.leiste,.jr,.nseg,.nk,.mehrdetail,.po-kopf,.reiter,.gsuche{display:none!important}.nacht .bh *{color:#000!important}.kurve,.nacht .kurve{--kt:#333;--kl:#ccc;--kz:#666}.tm button,.pe-f i,.st-f i,.vk-s i,.vk-s u,.kk path{print-color-adjust:exact;-webkit-print-color-adjust:exact}.pe-feld button,.gk-text{background:none!important;border:1px solid #ccc}.hellteil .panel{break-inside:auto}}
+.nacht .gl::after{color:#ffd98a}#hsK{border-radius:6px;outline:1.5px dashed #5a8a8b;outline-offset:3px}.hs-bild p{color:#bfd6d3;font-size:.92rem;margin:12px 0 0}#faH{display:flex;flex-direction:column;gap:34px}.alt>.seg{align-self:flex-start}
+.hellteil .eyebrow,.hellteil .kpi .l,.hellteil .prod-list .pb{text-transform:none;letter-spacing:0;font-size:.85rem}.hellteil .prose h3:not(:first-child){margin-top:30px}.hellteil .kpi{background:none;border:0;padding:0}
+.bonteil .gl::after{color:#174c50}.nacht input[type=range]{color-scheme:dark}
+@media (max-width:899px){.rk-links,.hs-stand{display:contents}.rk,.hs{gap:16px}.rk-zahl span,.hs-stand p span{min-height:0;margin-bottom:0}.rk-bild,.hs-bild{order:1}.rk-wahl,.hs-info{order:2;margin-top:8px;min-height:0}.rk-n{order:3;margin:0}.hs-stand ul{margin:0}}
+@media print{.st-s[aria-pressed=true],.vk-liste [aria-pressed=true]{background:none!important}.tm button{transition:none!important}.hellteil .seg{display:none}}
+/* Aufklappen auf dem Handy, gleich wie FALTCSS in seiten.js */
+.falt,.falt-i{display:contents}.falt-k>button,.falt-k.neu{display:none}
+@media screen and (max-width:860px){.falt{display:block}.falt-k,.falt-k.neu{position:relative;display:flex;align-items:center;min-height:54px;padding-right:44px}.falt-k>:first-child{margin:0!important}
+.falt-k>button{all:unset;box-sizing:border-box;position:absolute;inset:0;display:block;cursor:pointer;color:inherit}.falt-k>button:focus-visible{outline:2px solid currentColor;outline-offset:2px}.falt-k>button::before,.falt-k>button::after{content:"";position:absolute;right:12px;top:calc(50% - 1px);width:16px;height:2px;background:currentColor;transition:transform .2s}.falt-k>button::after{transform:rotate(90deg)}.falt-k>[aria-expanded=true]::after{transform:none}
+.falt-i{display:block;height:0;overflow:hidden;visibility:hidden}.auf>.falt-i{height:auto;overflow:visible;visibility:visible;padding-bottom:16px}}
+@media (prefers-reduced-motion:reduce){.falt-k>button::after{transition:none}}
+@media screen and (max-width:860px){.hellteil .panel:has(>.falt){padding:0;border-top-width:1px}.hellteil .panel>.falt header{margin-top:4px}.punkte li:has(>.falt){padding:0}#alt:has(>.panel>.falt),.alt .grid:has(>.panel>.falt){gap:0}#alt>.seg{margin-bottom:18px}
+.pe-feld.b{gap:8px}.pe-feld.b button{flex:1 1 calc(50% - 4px);padding:9px 11px}.pe-feld .pe-f{zoom:.7}.pe-feld.b .pe-t{font-size:.86rem}}
+/* Die 1-€-Idee */
+.eu{display:grid;grid-template:"w k" auto "l k" 1fr/minmax(0,400px) minmax(0,1fr);gap:0 clamp(28px,4vw,72px)}.eu-w{grid-area:w}.eu-l{grid-area:l}.eu-k{grid-area:k;position:relative}.eu .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.eu-ort span{display:block;margin-bottom:6px;color:#d5e4e1}.eu-ort select{width:100%;min-height:52px;font-size:1.1rem}
+.eu-zahl{margin:24px 0 22px}.eu-zahl b{display:block;font:760 clamp(2.7rem,4.6vw,4.2rem)/1 var(--f-display);letter-spacing:-.02em;color:#ffd98a;font-variant-numeric:tabular-nums}.eu-zahl span{display:block;margin-top:10px;color:#d5e4e1;font-size:1.05rem;line-height:1.5;min-height:3em}
+.eu-r{display:grid;grid-template-columns:1fr auto;border-top:1px solid #2c5d62;padding:12px 0 10px}.eu-r output{font-weight:700;font-variant-numeric:tabular-nums}.eu-r input{grid-column:1/-1;width:100%;height:34px;margin:0;accent-color:#ffd98a}
+.eu-b canvas{display:block;width:100%;height:clamp(300px,40vh,400px)}.eu-f{display:flex;gap:16px 28px;justify-content:space-between;align-items:center;margin-top:12px}.eu-f p{margin:0;color:#bfd6d3;font-size:.95rem;max-width:52em}.eu-f button{flex:none}
+.eu-k svg{display:block;max-width:min(100%,calc((100vh - 190px)*.97),700px);min-width:min(100%,420px);margin:0 auto;cursor:pointer}.eu-k .g{fill:rgba(255,255,255,.03);stroke:#3a7074;stroke-width:5}.eu-k .o{fill:none;stroke-width:9;stroke-linecap:square;stroke:#cb9c55}.eu-k .o.hov{stroke:#ffd98a}.eu-k .o.on{stroke:#fff0cc;stroke-width:13;filter:drop-shadow(0 0 45px #ffb84d) drop-shadow(0 0 110px rgba(255,184,77,.75))}.eu-k text{fill:#fff;font-weight:700;stroke:#123c41;paint-order:stroke;stroke-linejoin:round;pointer-events:none}
+.eu-tip{position:absolute;pointer-events:none;background:#f3f7f5;color:#14302f;border-radius:6px;padding:7px 11px;font-size:.9rem;line-height:1.4;white-space:nowrap}
+.eu-b{border-top:1px solid #2c5d62;padding-top:clamp(20px,2.4vw,32px)}.eu-b h3{font-size:1.5rem}
+.bonteil .innen.eu-bsp{display:block}.eu-bsp h3{font-size:clamp(1.7rem,2.6vw,2.5rem);line-height:1.1;margin:0 0 12px}.eu-bk p{font-size:1.08rem;margin:0;max-width:46em}.eu-bsp ol{list-style:none;margin:clamp(22px,2.6vw,36px) 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px clamp(28px,3.4vw,56px)}.eu-bsp li{border-top:2px solid #174c50;padding-top:14px}.eu-bsp h4{font:680 1.12rem/1.3 var(--f-display);margin:0}.eu-bsp li b{display:block;font:760 clamp(1.7rem,2.3vw,2.2rem)/1.1 var(--f-display);letter-spacing:-.015em;color:#174c50;margin:6px 0 10px}.eu-bsp li p{margin:0 0 6px;font-size:.97rem}.eu-bsp a{color:#174c50}.eu-bsp .hand span{font-weight:650}
+.eu-ziel{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center;margin-top:clamp(28px,3vw,40px);padding-top:20px;border-top:2px solid #174c50}.eu-ziel label{font:680 1.12rem/1.3 var(--f-display)}.eu-ziel p{margin:0;font-size:1.05rem}.eu-ziel p b{font:760 1.5rem/1.2 var(--f-display);color:#174c50}.eu-e{display:flex;gap:10px;align-items:center;font-size:1.2rem;font-weight:600}.eu-e input{width:7.5em;min-height:50px;padding:6px 14px;font:inherit;border:1px solid #7c6a3c;border-radius:8px;background:#fff6e0;color:#20302e}.eu-klein{margin:20px 0 0;font-size:.93rem;max-width:66em}
+.eu-p{margin:0 0 16px;color:var(--ink-2);max-width:62ch}.eu-li{list-style:none;margin:0;padding:0}.eu-li button{display:grid;grid-template-columns:minmax(0,18em) minmax(0,1fr) 6.4em;gap:6px 16px;align-items:center;width:100%;min-height:44px;padding:5px 8px;border:0;border-top:1px solid var(--line);background:none;color:var(--ink);text-align:left;cursor:pointer}.eu-li button:hover{background:var(--surface-2)}.eu-li small{color:var(--ink-2);margin-left:10px;font-size:.86rem;white-space:nowrap}.eu-li i{height:18px;background:var(--accent);border-radius:0 3px 3px 0}.eu-li b{text-align:right;font-variant-numeric:tabular-nums}.eu-li [aria-pressed=true]{background:var(--accent-soft)}.eu-li [aria-pressed=true] i{background:#e8960c}
+@media(max-width:899px){.eu{grid-template:"w" "k" "l"/minmax(0,1fr)}.eu-k{margin-top:16px}.eu-k svg{max-width:560px}.eu-bsp ol{grid-template-columns:repeat(2,minmax(0,1fr))}.eu-b canvas{height:330px}.eu-f{flex-direction:column;align-items:flex-start}}
+@media(max-width:620px){.eu-bsp ol{grid-template-columns:minmax(0,1fr);gap:20px}.eu-li button{grid-template-columns:minmax(0,1fr) auto}.eu-li i{grid-column:1/-1;grid-row:2;height:9px}}
+@media print{.eu-k .o.on{stroke:#174c50!important;filter:none!important}.eu-k text{fill:#000!important;stroke:#fff!important}.eu-k svg{max-width:420px}.eu-r,.eu-b,.eu-ziel,.eu-li~.mehrdetail{display:none!important}.eu-bsp li,.punkte li,.eu-zahl{break-inside:avoid}}
+
 /* Druckfassung */
 @media print{
   @page{margin:14mm 12mm}
@@ -294,10 +536,11 @@ details.more[open] summary{margin-bottom:6px}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 
+<a class="sprung" href="#inhalt" id="sprung">Zum Inhalt springen</a>
 <div class="app">
   <nav class="nav" aria-label="Ansichten">
     <div class="bar"><a class="brand" id="brand" href="#start" aria-label="Haushaltsmonitor Bad Münstereifel, zur Startseite"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="var(--accent)"/><path d="M6 29V6h4v4h4V6h4v4h4V6h4v23h-6v-7.5a4 4 0 0 0-8 0V29zM14.5 12.5h3v4h-3z" fill="var(--accent-ink)" fill-rule="evenodd" transform="translate(16 16.5) scale(.82) translate(-16 -17.5)"/></svg><span class="bt"><small>Bad Münstereifel</small><h1>Haushaltsmonitor</h1><em>unabhängig · nicht amtlich</em></span></a><button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="navlist">Menü</button></div>
-    <div class="mode"><span>Ansicht</span><div class="seg" role="group" aria-label="Ansicht" id="modeSeg"><button type="button" data-m="einfach">Einfach</button><button type="button" data-m="experte">Erweitert</button></div></div>
+    <div class="mode"><span>Wie viel Detail?</span><div class="seg" role="group" aria-label="Wie viel Detail?" id="modeSeg"><button type="button" data-m="einfach">Einfach</button><button type="button" data-m="experte">Erweitert</button></div></div>
     <ul id="navlist"></ul>
     <div class="foot">
       <span class="ki-foot">KI-gestützte Analyse. Angaben ohne Gewähr; maßgeblich ist der Haushaltsplan der Stadt.</span>
@@ -306,7 +549,7 @@ details.more[open] summary{margin-bottom:6px}
       <span class="foot-links"><a href="#impressum">Impressum</a> · <a href="#impressum">Datenschutz</a></span>
     </div>
   </nav>
-  <main><div class="wrap tools-row"><div class="print-head" id="printHead"></div><span class="tool-msg" id="toolMsg" aria-live="polite"></span>
+  <main id="inhalt" tabindex="-1"><div class="wrap tools-row"><div class="print-head" id="printHead"></div><div id="suche"></div><span class="tool-msg" id="toolMsg" aria-live="polite"></span>
     <button class="tool-btn" id="shareBtn" type="button"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="m8.2 10.8 7.6-4.6M8.2 13.2l7.6 4.6"/></svg>Teilen</button>
     <button class="tool-btn" id="printBtn" type="button"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 9V3h10v6M7 17H4v-7a1 1 0 0 1 1-1h14a1 1 0 0 1 1 1v7h-3M7 14h10v7H7z"/></svg>Drucken</button></div>
   <div class="wrap" id="view"><div class="loading">Daten werden geladen …</div></div></main>
@@ -315,40 +558,51 @@ details.more[open] summary{margin-bottom:6px}
 
 <script src="chart.umd.js"></script>
 <script src="data-core.js"></script>
+<script src="data-start.js"></script>
+<script src="ansichten.js"></script>
+<script src="start.js"></script>
+<script src="data-kreis.js"></script>
+<script src="seiten.js"></script>
 <script>
 "use strict";
 /* ============ Grundlagen ============ */
 /* [id, Titel Einfach, Untertitel Einfach, Titel Erweitert, Untertitel Erweitert] */
 const VIEWS = [
   ["start","Der Haushalt in einer Minute","Start"],
-  ["ausgaben","Wofür gibt die Stadt Geld aus?","Kosten je Bereich"],
-  ["faelle","Besondere Fälle","eifelbad, Kreisumlage, Flut …","Besondere Fälle","Zeitreihen"],
-  ["rechner","Was zahle ich?","Steuerrechner"],
+  ["geldfluss","Wohin fließt das Geld?","Einnahmen und Ausgaben je Bereich","Geldfluss","Ergebnisplan Zuschussbedarf"],
+  ["faelle","Themen im Fokus","eifelbad, Kreisumlage, Flut …","Themen im Fokus","Zeitreihen"],
+  ["stadt","Stadt und Dörfer in Zahlen","Einwohner, Geburten, Umzüge, Alter, Vornamen, Stadtgebiet, Wahlbeteiligung","Stadt und Dörfer in Zahlen","Einwohner Ortschaften Bevölkerung Geflüchtete Alter Wald Fläche"],
+  ["euroidee","Die 1-€-Idee","Was ein Euro im Monat je Erwachsenem bringt","Die 1-€-Idee","Dorfverein Verein Beitrag Spende Euro Dorf"],
+  ["werkstatt","Haushalt selbst ausgleichen","Zum Ausprobieren","Haushalt selbst ausgleichen","Zum Ausprobieren"],
+  ["ruecklage","Wie lange reicht die Rücklage?","Eigenkapital","Allgemeine Rücklage","Eigenkapital"],
+  ["daten",null,null,"Datenbank und Download","alle Konten"],
   ["cockpit","Was ist neu im Haushalt 2027?","Überblick 2027","Cockpit 2027","Überblick"],
   ["entwicklung","Wie hat sich die Lage entwickelt?","2021 bis 2030","Entwicklung","2021–2030"],
-  ["investitionen","Was wird gebaut?","Investitionen","Investitionen","Teil B"],
+  ["investitionen","Wo wird investiert?","Investitionen","Investitionen","Teil B"],
   ["hsk","Wo spart die Stadt?","Haushaltssicherung","Haushaltssicherung","HSK"],
   ["vergleich","Wie stehen wir im Vergleich da?","andere Kommunen","Kommunalvergleich","Kennzahlen"],
   ["glossar","Begriffe erklärt","Glossar","Begriffe","Glossar"],
   ["quellen","Daten und Methode","Quellen","Daten & Methode","Quellen"],
-  ["versionen",null,null,"Haushalte im Vergleich","Sachkonten"],
   ["produkte",null,null,"Produkte","Teilpläne"],
-  ["massnahmen",null,null,"Maßnahmen 2027–29","Plan & HSK"],
   ["personal",null,null,"Personal","je Produkt"],
   ["impressum","Impressum","Datenschutz","Impressum","Datenschutz"]
 ];
-const GROUPS = {
-  einfach:[["Überblick",["start","ausgaben","rechner"]],["Vertiefen",["faelle","cockpit","entwicklung","investitionen","hsk","vergleich"]],["Hintergrund",["glossar","quellen","impressum"]]],
-  experte:[["Überblick",["cockpit","entwicklung"]],["Analysen",["versionen","produkte","faelle","investitionen","massnahmen","personal","hsk","vergleich"]],["Hintergrund",["glossar","quellen","impressum"]]]
-};
+const NAVT = {start:"Start",stadt:"Stadt und Dörfer",euroidee:"Die 1-€-Idee",geldfluss:"Geldfluss",werkstatt:"Selbst ausgleichen",entwicklung:"Entwicklung",ruecklage:"Rücklage",cockpit:"Neu im Haushalt 2027",investitionen:"Wo wird investiert?",faelle:"Themen im Fokus",hsk:"Wo spart die Stadt?",vergleich:"Andere Kommunen",daten:"Datenbank",produkte:"Produkte",personal:"Personal",glossar:"Begriffe erklärt",quellen:"Daten und Methode",impressum:"Impressum"};
+/* Ein Menü für alle. „Einfach / Erweitert“ steuert nur, wie viel auf den Seiten steht. */
+const MENUE = [["Überblick",["start","geldfluss","werkstatt","stadt","euroidee"]],["Vertiefen",["cockpit","entwicklung","ruecklage","hsk","investitionen","personal","faelle","vergleich"]],["Nachschlagen",["produkte","daten","glossar","quellen","impressum"]]];
+const GROUPS = {einfach:MENUE,experte:MENUE};
 const ORDER = Object.fromEntries(Object.entries(GROUPS).map(([m,gs])=>[m,gs.flatMap(x=>x[1])]));
-const BOTTOM = {einfach:["start","ausgaben","faelle","rechner"], experte:["cockpit","entwicklung","produkte","faelle"]};
-const SHORT = {start:"Start",ausgaben:"Ausgaben",faelle:"Fälle",rechner:"Rechner",cockpit:"Cockpit",entwicklung:"Verlauf",produkte:"Produkte"};
+const BOTTOM = {einfach:["start","geldfluss","faelle","werkstatt"],experte:["start","produkte","faelle","daten"]};
+const SHORT = {start:"Start",geldfluss:"Geldfluss",faelle:"Themen",werkstatt:"Ausgleichen",produkte:"Produkte",daten:"Daten"};
 const SITE = "https://tin1702.github.io/haushaltsmonitor-bad-muenstereifel/";
 const ICONS = {
   start:'<path d="M3 11 12 4l9 7v8.5a1.5 1.5 0 0 1-1.5 1.5H15v-6H9v6H4.5A1.5 1.5 0 0 1 3 19.5z"/>',
-  ausgaben:'<circle cx="12" cy="12" r="9"/><path d="M12 3v9l6.4 6.4"/>',
-  rechner:'<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8.5 7.5h7M8.5 11.5h.01M12 11.5h.01M15.5 11.5h.01M8.5 15h.01M12 15h.01M15.5 15h.01M8.5 18h.01M12 18h.01M15.5 18h.01"/>',
+  geldfluss:'<path d="M3 6c8 0 9 4 18 4M3 12c8 0 9-2 18-2M3 18c8 0 9-2 18-2"/>',
+  stadt:'<path d="M3 20h18M5 20v-8l4-3 4 3v8M13 20V6l3-2 3 2v14M8 20v-3h2v3"/>',
+  euroidee:'<circle cx="12" cy="12" r="9"/><path d="M15.5 8.5a4.6 4.6 0 1 0 0 7M7 11h6M7 13.5h6"/>',
+  werkstatt:'<path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/>',
+  ruecklage:'<path d="M4 5v15h16M8 9v8M12 12v5M16 14v3"/>',
+  daten:'<path d="M12 4v11M7.5 11 12 15.5 16.5 11M4 20h16"/>',
   faelle:'<circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.4-4.4"/>',
   cockpit:'<path d="M3.5 18a8.5 8.5 0 1 1 17 0"/><path d="m12 18 4.5-5.5"/>',
   entwicklung:'<path d="m3 17 6-6 4 3 8-8"/><path d="M15 6h6v6"/>',
@@ -421,7 +675,7 @@ function mioTick(v,i,t){ const st=t&&t.length>1?Math.abs(t[1].value-t[0].value):
 function yFmt(v,t){ return yUnit==="mio"? mioTick(v,0,t) : yUnit==="pct"? nf0.format(v)+" %" : yUnit==="eur"? nf0.format(v)+" €" : nf0.format(v); }
 function fmtTip(c){ const v=c.raw; return yUnit==="mio"? mio(v) : yUnit==="pct"? nf1.format(v)+" %" : yUnit==="eur"? nf0.format(v)+" €" : nf0.format(v); }
 function dropChart(id){ charts=charts.filter(c=>{ if(c._hm===id){ try{c.destroy();}catch(e){} return false; } return true; }); }
-function mk(id,cfg){ const el=document.getElementById(id); if(!el||!window.Chart) return null; dropChart(id); const old=Chart.getChart(el); if(old) old.destroy(); const c=new Chart(el,cfg); c._hm=id; charts.push(c); return c; }
+function mk(id,cfg){ const el=document.getElementById(id); if(!el||!window.Chart) return null; dropChart(id); const old=Chart.getChart(el); if(old) old.destroy(); const c=new Chart(el,cfg); c._hm=id; charts.push(c); zahlenZu(el,cfg); return c; }
 function noChart(){ return !window.Chart; }
 
 /* Versionsfächer: Ist + jede Haushaltsversion als eigene Linie */
@@ -440,22 +694,39 @@ function fanLegend(){
   return `<div class="legend"><span><i style="background:${css("--ink")};height:4px"></i>Ist</span>${DOCS.map((d,i)=>`<span><i style="background:${S[i]}"></i>Haushalt ${d}</span>`).join("")}</div>`;
 }
 
+/* ============ Große Grafiken (Geldfluss, Investitionen): eigene Dateien, erst bei Bedarf geladen ============ */
+const GRAFIK = {
+  stadt:{teile:["data-stadt.js","data-flaeche.js","stadt.js"], da:()=>window.HH_STADT&&window.HH_FLAECHE&&window.zeigeStadt, los:el=>window.zeigeStadt(el,window.HH_STADT)},
+  zeitvergleich:{teile:["data-zeitvergleich.js","zeitvergleich.js"], da:()=>window.HH_ZEIT&&window.zeigeZeitvergleich, los:el=>{ const g=window.zeigeZeitvergleich(el,window.HH_ZEIT); faltZeit(el); return g; }},
+  geldfluss:{teile:["data-geldfluss.js","geldfluss.js"], da:()=>window.HH_FLUSS&&window.zeigeGeldfluss, los:el=>window.zeigeGeldfluss(el,window.HH_FLUSS,{alles:MODE==="experte",teil:hashTeil()})},
+  investitionen:{teile:["data-investitionen.js","investitionsgrafik.js"], da:()=>window.HH_INVEST&&window.zeigeInvestitionen, los:el=>{ const g=window.zeigeInvestitionen(el,window.HH_INVEST); faltInvest(el); return g; }}
+};
+let grafikAn=null;
+function grafikWeg(){ if(grafikAn){ grafikAn.destroy(); grafikAn=null; } }
+function ladeSkript(src){ return new Promise((res,rej)=>{ const s=document.createElement("script"); s.src=src; s.onload=res; s.onerror=()=>{ s.remove(); rej(new Error(src)); }; document.head.appendChild(s); }); }
+function grafik(host,name){
+  const G=GRAFIK[name];
+  if(G.da()){ host.innerHTML=""; grafikAn=G.los(host); return; }
+  host.innerHTML='<div class="loading">Grafik wird geladen …</div>';
+  (G.lade=G.lade||Promise.all(G.teile.map(ladeSkript))).then(()=>{ if(host.isConnected) grafik(host,name); })
+    .catch(()=>{ G.lade=null; if(host.isConnected) host.innerHTML='<div class="loading">Die Grafik konnte nicht geladen werden. Bitte die Seite neu laden.</div>'; });
+}
+
 /* ============ Router ============ */
-function curView(){ const def=ORDER[MODE][0], h=(location.hash||"#"+def).slice(1).split("/")[0]; return VIEWS.find(x=>x[0]===h)?h:def; }
+function curView(){ if(/^#versionen(\/|$)/.test(location.hash)) history.replaceState(null,"","#daten/vergleich"); if(/^#massnahmen(\/|$)/.test(location.hash)) history.replaceState(null,"","#investitionen"); if(/^#rechner(\/|$)/.test(location.hash)) history.replaceState(null,"","#werkstatt/grundsteuer"); if(/^#ausgaben(\/|$)/.test(location.hash)){ const n=hashTeil(), b=BEREICHE.find(x=>x[0]===n); history.replaceState(null,"","#geldfluss"+(b?"/"+({V04:"v04",V05:"v05",V09:"v09"}[b[1][0]]||b[1][0].toLowerCase()):"")); } const def=ORDER[MODE][0], h=(location.hash||"#"+def).slice(1).split("/")[0]; return VIEWS.find(x=>x[0]===h)?h:def; }
 function nav(){
   const order=ORDER[MODE];
   const v=curView();
   document.body.dataset.mode=MODE;
   document.querySelectorAll("#modeSeg button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.m===MODE));
-  const lab=id=>{ const x=VIEWS.find(y=>y[0]===id); return MODE==="experte"?[x[3]||x[1],x[4]||x[2]]:[x[1]||x[3],x[2]||x[4]]; };
-  const li=id=>{ const [t,k]=lab(id); return `<li><a href="#${id}" ${id===v?'aria-current="page"':""}>${icon(id)}<span class="tx"><span>${t}</span><span class="k">${k}</span></span></a></li>`; };
+  const li=id=>{ return `<li><a href="#${id}" ${id===v?'aria-current="page"':""}>${icon(id)}<span class="tx">${NAVT[id]}</span></a></li>`; };
   document.getElementById("navlist").innerHTML=GROUPS[MODE].map(([gn,ids])=>`<li class="grp">${gn}</li>`+ids.map(li).join("")).join("")+(order.includes(v)?"":`<li class="grp">Aktuelle Seite</li>`+li(v));
   document.getElementById("brand").setAttribute("href","#"+order[0]);
   document.getElementById("bottombar").innerHTML=BOTTOM[MODE].map(id=>`<a href="#${id}" ${id===v?'aria-current="page"':""}>${icon(id)}<span>${SHORT[id]}</span></a>`).join("")
     +`<button type="button" id="moreBtn" aria-expanded="false" aria-controls="navlist"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>Mehr</span></button>`;
   document.getElementById("moreBtn").onclick=()=>{ openMenu(true); window.scrollTo(0,0); };
   document.querySelector(".nav").classList.remove("open"); document.getElementById("menuBtn").setAttribute("aria-expanded","false");
-  killCharts();
+  killCharts(); grafikWeg();
   const el=document.getElementById("view");
   el.innerHTML="";
   if(!D.full && !CORE_OK.has(v)){
@@ -463,8 +734,10 @@ function nav(){
     loadFull().then(()=>{ if(curView()===v) nav(); }).catch(()=>{ el.innerHTML='<div class="loading">Die Datei data-detail.js konnte nicht geladen werden. Bitte die Seite neu laden.</div>'; });
     return;
   }
+  document.body.dataset.view=v;
   RENDER[v](el);
-  if(MODE==="experte"){ const x=VIEWS.find(y=>y[0]===v), h2=el.querySelector("h2"); if(x&&x[1]&&x[3]&&h2) h2.textContent=x[3]; }
+  if(MODE==="experte"){ const x=VIEWS.find(y=>y[0]===v), h2=el.querySelector("h2"); if(x&&x[1]&&x[3]&&h2&&v!=="start") h2.textContent=x[3]; }
+  document.title=(v==="start"?"":NAVT[v]+" · ")+"Haushaltsmonitor Bad Münstereifel";
   window.scrollTo(0,0);
 }
 
@@ -492,7 +765,7 @@ function vCockpit(el){
     ${kpi(gl("Ordentliches Ergebnis"),mioA(v27(z18)),`${v27(z18)<0?"Fehlbetrag":"Überschuss"} im laufenden Betrieb<br>Plan 2026: ${saldoW(g(z18,"2027","A",2026))}`)}
     ${kpi(gl("Investition","Investitionen 2027"),mioA(inv27),`davon ${mioA(ein27)} ${gl("Fördermittel","Fördermittel")} und andere Einzahlungen`)}
     ${kpi(gl("Liquiditätskredit","Neue Liquiditätskredite"),mioA(s27.ez_fin),`Höchstbetrag ${nf0.format(s27.liquiditaetskredit_max/1e6)} Mio. € (2026: ${nf0.format(s26.liquiditaetskredit_max/1e6)} Mio. €)`)}
-    ${kpi(gl("Grundsteuer B"),nf0.format(s27.hebesatz_grundsteuer_b)+" v.H.",`${gl("Hebesatz")} · Kreis Ø ≈ 790 · NRW Ø ≈ 711 · <a href="#rechner">Rechner</a>`)}
+    ${kpi(gl("Grundsteuer B"),nf0.format(s27.hebesatz_grundsteuer_b)+" v.H.",`${gl("Hebesatz")} · Kreis Ø ≈ 790 · NRW Ø ≈ 711 · <a href="#werkstatt/grundsteuer">Vergleich</a>`)}
   </div>
   <div class="grid g-73">
     <section class="panel"><header><div><h3>Was den Fehlbetrag 2027 gegenüber dem Vergleichsjahr verändert</h3><p>Links der Wert des Vergleichsjahrs, rechts der Plan 2027. Blaue Balken verringern den Fehlbetrag, rote erhöhen ihn. Angaben in Mio. €.</p></div>
@@ -563,7 +836,10 @@ function drawDrivers(base){
 /* ============ Entwicklung ============ */
 function vEntwicklung(el){
   const lines=D.items.filter(it=>(it.p==="Ergebnisplan"||it.p==="Finanzplan")&&it.c==="GESAMT"&&!it.k);
-  el.innerHTML=`<div class="view-head"><div><div class="eyebrow">Gesamthaushalt</div><h2>Wie hat sich die Lage entwickelt?</h2>
+  el.innerHTML=`<div class="view-head"><div><div class="eyebrow">Zeitvergleich 2021 bis 2030</div><h2>Wie hat sich die Lage entwickelt?</h2>
+    <p>Wählen Sie zwei Jahre und sehen Sie, was seitdem mehr oder weniger geworden ist und warum sich der Fehlbetrag verändert.</p></div></div>
+  <div id="gZeit"></div>
+  <div class="view-head"><div><h2>Eine Zeile durch alle Haushalte</h2>
     <p>Die schwarze Linie zeigt, was tatsächlich herauskam (${gl("Ist")}). Jede farbige Linie ist ein Haushalt mit seinen Planwerten. So sieht man, wie sich die Erwartungen von Haushalt zu Haushalt verschoben haben.</p></div>
     <div class="controls"><div class="ctl xp"><label for="planSel">Plan</label><select id="planSel"><option>Ergebnisplan</option><option>Finanzplan</option></select></div>
     <div class="ctl"><label for="lineSel">Zeile</label><select id="lineSel"></select></div></div></div>
@@ -571,6 +847,7 @@ function vEntwicklung(el){
     ${fanLegend()}<div class="chart tall"><canvas id="cFan"></canvas></div><div id="fanTbl" hidden></div></section>
   <section class="panel xp"><header><div><h3>Ergebnisplan im Überblick</h3><p>Ist 2021–2025, Ansatz 2026–2027 und Planung 2028–2030 aus dem jeweils aktuellsten Dokument · in Mio. €</p></div></header>
   <div class="tbl-wrap"><table id="tOv"></table></div></section>`;
+  grafik(document.getElementById("gZeit"),"zeitvergleich");
   const ps=document.getElementById("planSel"), ls=document.getElementById("lineSel");
   const SIMPLE={28:"Jahresergebnis",1:"Steuern",2:"Zuweisungen vom Land und Bund",10:"Einnahmen (ordentliche Erträge)",17:"Ausgaben (ordentliche Aufwendungen)",11:"Personal",12:"Pensionen (Versorgung)",13:"Sach- und Dienstleistungen",14:"Abschreibungen",15:"Umlagen und Zuschüsse (Transferaufwand)",20:"Zinsen"};
   const RES=[18,22,26,28];
@@ -653,13 +930,13 @@ function vProdukte(el){
     <div class="grid" id="pDet" style="align-content:start"></div>
   </div>`;
   if(matchMedia("(max-width:860px)").matches) document.getElementById("pGrid").style.gridTemplateColumns="minmax(0,1fr)";
-  let sel=store("hm-prod")||"V125411";
+  let sel=D.produkte[hashTeil()]?hashTeil():(store("hm-prod")||"V125411"); hashSetzen("produkte",sel);
   const list=()=>{ const s=document.getElementById("pSort").value; let html="";
     const btn=x=>`<button type="button" data-c="${x.c}" aria-pressed="${x.c===sel}"><span class="nm">${esc(x.p.n)}<br><span class="muted small">${x.c.slice(1)}</span></span><span class="vl">${(x.a27??0)<0?"Zuschuss":"Überschuss"} ${teur(Math.abs(x.a27??0))} T€<br><span class="${(x.a27-x.a26)>=0?"up":"down"}">${sgn((x.a27??0)-(x.a26??0))}</span></span></button>`;
     if(s==="pb") pbs.forEach(pb=>{ const xs=prods.filter(x=>x.p.pb===pb); html+=`<div class="pb">${pb.slice(1)} ${esc(xs[0].p.pbn)}</div>`+xs.map(btn).join(""); });
     else html=[...prods].sort((a,b)=> s==="d"? Math.abs((b.a27??0)-(b.a26??0))-Math.abs((a.a27??0)-(a.a26??0)) : (a.a27??0)-(b.a27??0)).map(btn).join("");
     const L=document.getElementById("pList"); L.innerHTML=html;
-    L.querySelectorAll("button").forEach(b=>b.onclick=()=>{sel=b.dataset.c; store("hm-prod",sel); L.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.c===sel)); det();});
+    L.querySelectorAll("button").forEach(b=>b.onclick=()=>{sel=b.dataset.c; store("hm-prod",sel); hashSetzen("produkte",sel); L.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.c===sel)); det();});
   };
   const det=()=>{
     killCharts();
@@ -672,14 +949,14 @@ function vProdukte(el){
         <dt>Ergebnis 2027</dt><dd>${saldoW(v27(it),"Zuschussbedarf","Überschuss")} (Ansatz 2026: ${saldoW(g(it,"2027","A",2026),"Zuschussbedarf","Überschuss")}, Ist 2025: ${saldoW(g(it,"2027","E",2025),"Zuschussbedarf","Überschuss")})</dd></dl>
         ${inf.besch?`<p class="small muted" style="margin:10px 0 0;max-width:90ch">${esc(inf.besch)}</p>`:""}</section>
       <section class="panel"><header><div><h3>Ergebnis vor interner Leistungsverrechnung</h3><p>Ist und alle Haushaltsversionen</p></div></header>${fanLegend()}<div class="chart short"><canvas id="cProd"></canvas></div></section>
-      <section class="panel"><header><div><h3>Sachkonten</h3><p>in T€ · Δ = Ansatz 2027 gegenüber Ansatz 2026</p></div></header>
+      <section class="panel"><header><div><h3>Sachkonten</h3><p>in T€ · Δ = Ansatz 2027 gegenüber Ansatz 2026</p></div><a href="#daten/${encodeURIComponent("p=2&c="+sel)}">In der Datenbank öffnen</a></header>
         <div class="tbl-wrap" style="max-height:420px"><table><thead><tr><th class="l">Konto</th><th>Ist 2023</th><th>Ist 2024</th><th>Ist 2025</th><th>Ans. 2026</th><th>Ans. 2027</th><th>Δ</th><th>Plan 2028</th><th>Plan 2030</th></tr></thead>
         <tbody>${accts.map(x=>{const a=v27(x)??0,b=g(x,"2027","A",2026)??0; return `<tr><td class="l"><span class="muted small">${x.k}</span> ${esc(x.b)}</td><td>${teur(ist(x,2023))}</td><td>${teur(ist(x,2024))}</td><td>${teur(ist(x,2025))}</td><td>${teur(b)}</td><td><b>${teur(a)}</b></td><td class="${(x.k[0]==="4"?a-b:b-a)>0?"up":(a-b)?"down":""}">${sgn(a-b)}</td><td>${teur(g(x,"2027","P",2028))}</td><td>${teur(g(x,"2027","P",2030))}</td></tr>`}).join("")}</tbody></table></div>
         <p class="note">Blau = Wirkung verbessert das Ergebnis (mehr Ertrag oder weniger Aufwand), rot = verschlechtert.</p></section>
       ${erl.length?`<section class="panel"><header><div><h3>Erläuterungen im Haushalt 2027</h3></div></header><div class="erl">${erl.map(e=>`<div><b>${e.k} ${esc(e.kb)}</b>${esc(e.t)}</div>`).join("")}</div></section>`:""}`;
     drawFan("cProd",it);
   };
-  document.getElementById("pSort").onchange=list; list(); det();
+  document.getElementById("pSort").onchange=list; list(); det(); const sb=document.querySelector('#pList [aria-pressed="true"]'); if(sb) document.getElementById("pList").scrollTop=sb.offsetTop-120;
 }
 
 /* ============ Investitionen ============ */
@@ -689,8 +966,11 @@ function vInvest(el){
     return {m,a27:a.A2027||0,e27:e.A2027||0,a28:a.P2028||0,a29:a.P2029||0,a30:a.P2030||0,ges:a.Gesamt||0,p27:(m.v["2026"]?(p26.P2027??0):null),in27:!!m.v["2027"],in26:!!m.v["2026"]};
   }).filter(r=>r.in27);
   const tot=k=>rows.reduce((s,r)=>s+(r[k]||0),0);
-  el.innerHTML=`<div class="view-head"><div><div class="eyebrow">Investitionen 2027 · Teilfinanzpläne</div><h2>Was wird gebaut?</h2>
-    <p>Alle ${gl("Investition","Investitionen")} über 15.000 € aus dem Haushalt 2027: was sie kosten, wie viel ${gl("Fördermittel")} es dafür gibt und was sich gegenüber dem Haushalt 2026 geändert hat.</p></div></div>
+  el.innerHTML=`<div class="view-head"><div><div class="eyebrow">Investitionen 2022 bis 2030 · Teilfinanzpläne</div><h2>Wo wird investiert?</h2>
+    <p>Jedes Feld ist ein Vorhaben. Je größer das Feld, desto höher der Betrag. Ein Klick zeigt Kosten, ${gl("Fördermittel")} und wie sich der Plan verändert hat.</p></div></div>
+  <div id="gInvest"></div>
+  <div class="view-head"><div><h2>Der Haushalt 2027 im Einzelnen</h2>
+    <p>Alle ${gl("Investition","Investitionen")} über 15.000 € aus dem Haushalt 2027: was sie kosten, wie viel Förderung es dafür gibt und was sich gegenüber dem Haushalt 2026 geändert hat.</p></div></div>
   <div class="kpis k4">
     ${kpi("Auszahlungen 2027",mio1(tot("a27"))+" Mio. €","Einzelmaßnahmen > 15 T€")}
     ${kpi("Einzahlungen 2027",mio1(tot("e27"))+" Mio. €","Zuwendungen/Fördermittel")}
@@ -719,7 +999,9 @@ function vInvest(el){
   const draw=()=>{ const q=document.getElementById("iQ").value.toLowerCase();
     const rs=rows.filter(r=>(r.m.nr+" "+r.m.b).toLowerCase().includes(q)).sort((a,b)=>b.a27-a.a27);
     document.getElementById("iTbl").innerHTML=`<thead><tr><th class="l">Maßnahme</th><th class="l" style="min-width:120px">Produkt</th><th>Ausz. 2027</th><th>Einz. 2027</th><th>Förderquote</th><th>2028</th><th>2029</th><th>2030</th><th>Gesamtkosten</th><th class="l" style="min-width:150px">Status</th></tr></thead><tbody>${rs.map(r=>{const [c,t]=status(r);return `<tr><td class="l"><span class="muted small">${r.m.nr}</span> ${esc(r.m.b)}</td><td class="l small">${esc(D.produkte[r.m.c]?.n||r.m.c)}</td><td><b>${teur(r.a27)}</b></td><td>${teur(r.e27)}</td><td>${r.a27?nf0.format(Math.min(999,r.e27/r.a27*100))+" %":"–"}</td><td>${teur(r.a28)}</td><td>${teur(r.a29)}</td><td>${teur(r.a30)}</td><td>${teur(r.ges)}</td><td class="l"><span class="chip ${c}">${t}</span></td></tr>`}).join("")}</tbody>`; };
-  document.getElementById("iQ").oninput=draw; draw();
+  document.getElementById("iQ").oninput=draw; const nr=hashTeil(); if(nr) document.getElementById("iQ").value=nr; draw();
+  if(nr) [400,1200].forEach(t=>setTimeout(()=>{ const q=document.getElementById("iQ"); if(q&&q.value===nr) q.closest(".panel").scrollIntoView({block:"start"}); },t));
+  grafik(document.getElementById("gInvest"),"investitionen");
 }
 
 /* ============ Maßnahmen 2027–2029 ============ */
@@ -747,7 +1029,7 @@ function vMass(el){
   if(tab==="hsk") massHSK(body,M); else massInv(body,M);
 }
 function massInv(body,M){
-  const rows=M.massnahmen, S=SER();
+  const rows=M.massnahmen, S=SER(), GES=r=>D.inv.find(x=>x.nr===r.nr)?.v["2027"]?.aus?.Gesamt;
   const fz=item("Finanzplan","GESAMT","Z30"), fe=item("Finanzplan","GESAMT","Z23");
   const sumY=(it,d,ys)=>ys.reduce((s,y)=>s+(vAny(it,d,y)||0),0);
   const a3=sumY(fz,"2027",[2027,2028,2029]), a3old=sumY(fz,"2026",[2027,2028,2029]), e3=sumY(fe,"2027",[2027,2028,2029]);
@@ -802,9 +1084,9 @@ function massInv(body,M){
     const rs=rows.filter(r=>okArt(r)&&(!st||(st==="chg"?!["unverändert","laufend"].includes(r.status):r.status===st))&&(!t||r.thema===t)&&(r.nr+" "+r.name).toLowerCase().includes(q))
       .sort((a,b)=>(b.summe3-a.summe3)||(b.esumme3-a.esumme3));
     const tot=k=>rs.reduce((s,r)=>s+(k(r)||0),0);
-    document.getElementById("mTbl").innerHTML=`<thead><tr><th class="l">Maßnahme</th><th class="l" style="min-width:130px">Themenfeld</th><th>2027</th><th>2028</th><th>2029</th><th>2030</th><th>Summe 27–29</th><th>Förderung 27–29</th><th>Eigenanteil</th><th>ggü. HH 2026</th><th class="l" style="min-width:150px">Status</th><th>Seite</th></tr></thead>
-      <tbody>${rs.map(r=>`<tr class="click" data-nr="${esc(r.nr+"|"+r.name)}"><td class="l"><span class="muted small">${esc(r.nr)}</span> ${esc(r.name)}</td><td class="l small">${esc(r.thema)}</td>${r.A.map(v=>`<td>${teur(v)}</td>`).join("")}<td><b>${teur(r.summe3)}</b></td><td>${teur(r.esumme3)}</td><td>${teur(r.summe3-r.esumme3)}</td><td class="${r.delta_win>0?"down":r.delta_win<0?"up":""}">${r.delta_win==null?"–":sgn(r.delta_win)}</td><td class="l"><span class="chip ${STATUS_CHIP[r.status]??""}">${esc(r.status)}</span></td><td class="muted">${r.seite_prog||r.seite_b||""}</td></tr>`).join("")}
-      <tr><td class="l"><b>Summe (${rs.length})</b></td><td></td>${[0,1,2,3].map(i=>`<td><b>${teur(tot(r=>r.A[i]))}</b></td>`).join("")}<td><b>${teur(tot(r=>r.summe3))}</b></td><td><b>${teur(tot(r=>r.esumme3))}</b></td><td><b>${teur(tot(r=>r.summe3-r.esumme3))}</b></td><td><b>${sgn(tot(r=>r.delta_win))}</b></td><td></td><td></td></tr></tbody>`;
+    document.getElementById("mTbl").innerHTML=`<thead><tr><th class="l">Maßnahme</th><th class="l" style="min-width:130px">Themenfeld</th><th>2027</th><th>2028</th><th>2029</th><th>2030</th><th>Summe 27–29</th><th>Förderung 27–29</th><th>Eigenanteil</th><th>Gesamtkosten</th><th>ggü. HH 2026</th><th class="l" style="min-width:150px">Status</th><th>Seite</th></tr></thead>
+      <tbody>${rs.map(r=>`<tr class="click" data-nr="${esc(r.nr+"|"+r.name)}"><td class="l"><span class="muted small">${esc(r.nr)}</span> ${esc(r.name)}</td><td class="l small">${esc(r.thema)}</td>${r.A.map(v=>`<td>${teur(v)}</td>`).join("")}<td><b>${teur(r.summe3)}</b></td><td>${teur(r.esumme3)}</td><td>${teur(r.summe3-r.esumme3)}</td><td>${GES(r)?teur(GES(r)):"–"}</td><td class="${r.delta_win>0?"down":r.delta_win<0?"up":""}">${r.delta_win==null?"–":sgn(r.delta_win)}</td><td class="l"><span class="chip ${STATUS_CHIP[r.status]??""}">${esc(r.status)}</span></td><td class="muted">${r.seite_prog||r.seite_b||""}</td></tr>`).join("")}
+      <tr><td class="l"><b>Summe (${rs.length})</b></td><td></td>${[0,1,2,3].map(i=>`<td><b>${teur(tot(r=>r.A[i]))}</b></td>`).join("")}<td><b>${teur(tot(r=>r.summe3))}</b></td><td><b>${teur(tot(r=>r.esumme3))}</b></td><td><b>${teur(tot(r=>r.summe3-r.esumme3))}</b></td><td></td><td><b>${sgn(tot(r=>r.delta_win))}</b></td><td></td><td></td></tr></tbody>`;
     document.querySelectorAll("#mTbl tr.click").forEach(tr=>tr.onclick=()=>{ document.querySelectorAll("#mTbl tr.sel").forEach(x=>x.classList.remove("sel")); tr.classList.add("sel"); massDetail(rows.find(r=>r.nr+"|"+r.name===tr.dataset.nr)); });
   };
   ["mArt","mSt","mTh"].forEach(id=>document.getElementById(id).onchange=draw); document.getElementById("mQ").oninput=draw; draw();
@@ -843,14 +1125,14 @@ function massHSK(body,M){
     <div class="chart" style="height:${Math.max(220,chg.length*30+40)}px"><canvas id="cHskChg"></canvas></div>
     <p class="note">Der Zuwachs kommt vor allem aus zwei Annahmen: höhere Gewerbesteuer-Hebesätze (540 v.H. ab 2028, 560 v.H. ab 2033) und deutlich weniger Flüchtlingsaufwand. Beide hängen nicht allein von der Stadt ab.</p></section>
   <section class="panel"><header><div><h3>Alle Konsolidierungsmaßnahmen</h3><p>Ergebnisverbesserung in T€ (positiv = mehr Ertrag oder weniger Aufwand) · Zeile anklicken für die Beschreibung</p></div></header>
-    <div class="tbl-wrap"><table id="hTbl"><thead><tr><th class="l">Maßnahme</th><th class="l" style="min-width:110px">Typ</th><th>2027</th><th>2028</th><th>2029</th><th>Summe</th><th>HSK 2026</th><th>Veränderung</th><th>HSK 2025</th><th class="l" style="min-width:110px">Status</th></tr></thead>
+    <div class="tbl-wrap"><table id="mhTbl"><thead><tr><th class="l">Maßnahme</th><th class="l" style="min-width:110px">Typ</th><th>2027</th><th>2028</th><th>2029</th><th>Summe</th><th>HSK 2026</th><th>Veränderung</th><th>HSK 2025</th><th class="l" style="min-width:110px">Status</th></tr></thead>
     <tbody>${[...H].sort((a,b)=>s(b,"w27")-s(a,"w27")).map(h=>{const d=s(h,"w27")-s(h,"w26");return `<tr class="click" data-nr="${h.nr}"><td class="l"><span class="muted small">${h.nr}</span> ${esc(h.name)}<div class="muted small">${esc(h.produkt)} · ${esc(h.art)}</div></td><td class="l small">${esc(h.typ)}</td>${h.w27.map(v=>`<td>${teur(v)}</td>`).join("")}<td><b>${teur(s(h,"w27"))}</b></td><td>${teur(s(h,"w26"))}</td><td class="${d>0?"up":d<0?"down":""}">${sgn(d)}</td><td>${teur(s(h,"w25"))}</td><td class="l"><span class="chip ${STATUS_CHIP[h.status]??""}">${esc(h.status)}</span></td></tr><tr hidden data-d="${h.nr}"><td class="l small" colspan="10" style="white-space:normal">${esc(h.beschreibung||"Keine Beschreibung im HSK.")}</td></tr>`}).join("")}
     <tr><td class="l"><b>Summe</b></td><td></td>${[0,1,2].map(i=>`<td><b>${teur(H.reduce((a,h)=>a+h.w27[i],0))}</b></td>`).join("")}<td><b>${teur(t27)}</b></td><td><b>${teur(t26)}</b></td><td><b>${sgn(t27-t26)}</b></td><td><b>${teur(t25)}</b></td><td></td></tr></tbody></table></div>
     <p class="note">Quelle: Maßnahmenlisten der HSK-Fortschreibungen in den Haushalten 2025, 2026 und 2027. „Höher“ heißt: die Maßnahme soll mehr zur Konsolidierung beitragen als im HSK 2026 angenommen.</p></section>`;
   yUnit="mio";
   mk("cHskChg",{type:"bar",data:{labels:chg.map(h=>h.nr+" "+(h.name.length>32?h.name.slice(0,31)+"…":h.name)),datasets:[{label:"Veränderung ggü. HSK 2026",data:chg.map(h=>s(h,"w27")-s(h,"w26")),backgroundColor:chg.map(h=>s(h,"w27")-s(h,"w26")>=0?css("--pos"):css("--neg")),borderRadius:4,barPercentage:.75}]},
     options:baseOpts({indexAxis:"y",interaction:{mode:"index",axis:"y",intersect:false},plugins:{legend:{display:false},tooltip:{backgroundColor:css("--surface"),titleColor:css("--ink"),bodyColor:css("--ink-2"),borderColor:css("--line-strong"),borderWidth:1,callbacks:{label:c=>" "+sgn(c.raw,mio)}}},scales:{x:{grid:{color:css("--line")},ticks:{color:css("--ink-3"),callback:mioTick}},y:{grid:{display:false},ticks:{color:css("--ink-2"),font:{size:11}}}}})});
-  document.querySelectorAll("#hTbl tr.click").forEach(tr=>tr.onclick=()=>{ const d=document.querySelector(`#hTbl tr[data-d="${tr.dataset.nr}"]`); d.hidden=!d.hidden; tr.classList.toggle("sel",!d.hidden); });
+  document.querySelectorAll("#mhTbl tr.click").forEach(tr=>tr.onclick=()=>{ document.querySelectorAll("#mhTbl tr.sel").forEach(x=>x.classList.remove("sel")); tr.classList.add("sel");  const d=document.querySelector(`#mhTbl tr[data-d="${tr.dataset.nr}"]`); d.hidden=!d.hidden; tr.classList.toggle("sel",!d.hidden); });
 }
 
 /* ============ Personal je Produkt ============ */
@@ -905,7 +1187,7 @@ function vPers(el){
     <div class="tbl-wrap"><table id="pTbl"></table></div>
     <p class="note">Ist 2021–2025 = Spalte „Ergebnis“ des jeweils zwei Jahre späteren Haushalts (Ist 2025 vorläufig). 2026/2027 Ansatz, 2028–2030 Planung lt. Haushalt 2027. Die Summe aller Produkte stimmt in jedem Jahr mit Zeile 11 des Gesamtergebnisplans überein. Stellen = Summe der Stellenanteile in der Produktbeschreibung; 2027 sind zusätzlich 18,88 Pool-Stellen bei „Personalsteuerung“ ausgewiesen, deren Kosten auf den Fachprodukten liegen. Aufwand je Stelle ist deshalb nur ein Richtwert.</p></section>
   <section class="panel" id="pDet" hidden></section>`;
-  el.querySelectorAll(".seg button").forEach(b=>b.onclick=()=>{ store("hm-pers-m",b.dataset.m); nav(); });
+  el.querySelectorAll(".seg button").forEach(b=>b.onclick=()=>{ store("hm-pers-m",b.dataset.m); persTabelle(); });
   yUnit="mio";
   const gr=P.gruppen.filter(g=>g[0]!=="versorgung");
   const stackOpts=baseOpts({scales:{x:{stacked:true,grid:{display:false},ticks:{color:css("--ink-2")}},y:{stacked:true,grid:{color:css("--line")},border:{display:false},ticks:{color:css("--ink-3"),callback:mioTick}}}});
@@ -963,7 +1245,7 @@ function persDetail(p,m){
 /* ============ HSK ============ */
 function vHSK(el){
   const H=D.hsk.filter(h=>h.liste==="Maßnahmen");
-  const beitrag=(h,y)=>{const v=h.werte[y]; if(v==null) return 0; return h.typ==="Aufwandsreduzierung"?-v: h.typ==="Ertragssteigerung"?v: Math.abs(v);};
+  const beitrag=(h,y)=>{const v=h.werte[y]; if(v==null) return 0; return h.typ==="Aufwandsreduzierung"?0-v: h.typ==="Ertragssteigerung"?v: Math.abs(v);};
   const hh=["2024","2025","2026","2027"], yrs=[2024,2025,2026,2027,2028,2029,2030,2031,2032,2033];
   const by=(d)=>H.filter(h=>h.doc==="Haushalt_"+d);
   const m27=by("2027"), m26=by("2026");
@@ -993,10 +1275,10 @@ function vHSK(el){
     if(f==="chg") rs=rs.filter(r=>r.b26==null||Math.abs(r.b27-r.b26)>=500);
     if(f==="del") rs=rs.filter(r=>r.del);
     document.getElementById("hTbl").innerHTML=`<thead><tr><th class="l" style="min-width:60px">Nr.</th><th class="l">Maßnahme</th><th class="l" style="min-width:90px">Art</th><th>2027 lt. HSK 2024</th><th>2027 lt. HSK 2026</th><th>2027 lt. HSK 2027</th><th>Δ zu 2026</th><th>2033</th><th class="l" style="min-width:110px">Status</th></tr></thead><tbody>${rs.map(r=>`<tr class="click" data-n="${r.h.nr}"><td class="l">${r.h.nr}</td><td class="l">${esc(r.h.bez)}<br><span class="muted small">${esc(r.h.produkt||"")}</span></td><td class="l small">${esc(r.h.art||"")}<br>${esc(r.h.typ||"")}</td><td>${teur(r.b24)}</td><td>${teur(r.b26)}</td><td><b>${teur(r.b27)}</b></td><td class="${r.b26!=null&&r.b27-r.b26>0?"up":r.b26!=null&&r.b27-r.b26<0?"down":""}">${r.b26==null?"neu":sgn(r.b27-r.b26)}</td><td>${teur(r.b33)}</td><td class="l">${r.del?'<span class="chip crit">gestrichen</span>':Math.abs(r.b27-(r.b26??r.b27))>=500?'<span class="chip warn">geändert</span>':'<span class="chip">unverändert</span>'}</td></tr>`).join("")}</tbody>`;
-    document.querySelectorAll("#hTbl tr.click").forEach(tr=>tr.onclick=()=>{const h=m27.find(x=>x.nr===tr.dataset.n); document.getElementById("hDesc").innerHTML=`<h3>${h.nr} ${esc(h.bez)}</h3><p>${esc(h.beschreibung)}</p>${h.bemerkung?`<p><b>Bemerkung:</b> ${esc(h.bemerkung)}</p>`:""}`;});
+    document.querySelectorAll("#hTbl tr.click").forEach(tr=>tr.onclick=()=>{ hashSetzen("hsk",tr.dataset.n); document.querySelectorAll("#hTbl tr.sel").forEach(x=>x.classList.remove("sel")); tr.classList.add("sel"); const h=m27.find(x=>x.nr===tr.dataset.n); document.getElementById("hDesc").innerHTML=`<h3>${h.nr} ${esc(h.bez)}</h3><p>${esc(h.beschreibung)}</p>${h.bemerkung?`<p><b>Bemerkung:</b> ${esc(h.bemerkung)}</p>`:""}`;});
   };
   el.querySelectorAll(".seg button").forEach(b=>b.onclick=()=>{f=b.dataset.f; el.querySelectorAll(".seg button").forEach(x=>x.setAttribute("aria-pressed",x===b)); draw();});
-  draw();
+  draw(); { const n=hashTeil(), tr=n&&document.querySelector(`#hTbl tr[data-n="${CSS.escape(n)}"]`); if(tr){ tr.click(); spaeter(()=>document.getElementById("hDesc").scrollIntoView({block:"center",behavior:sanft()})); } }
 }
 
 /* ============ Kommunalvergleich ============ */
@@ -1026,12 +1308,12 @@ function vVergleich(el){
   const latest=p=>{ const ys=Object.keys(p.werte).filter(y=>p.werte[y].bam!=null&&p.werte[y].mittel!=null); const y=ys.includes("2027")?"2027":ys[ys.length-1]; return {y,b:p.werte[y]?.bam,m:p.werte[y]?.mittel}; };
   el.innerHTML=`<div class="view-head"><div><div class="eyebrow">Kommunalvergleich</div><h2>Wie stehen wir im Vergleich da?</h2>
     <p>Die Vergleichswerte aus dem Vorbericht beziehen sich auf den Mittelwert der kreisangehörigen Kommunen in NRW mit 15.000 bis 20.000 Einwohnern. Dazu kommen die Hebesätze der Nachbarkommunen im Kreis Euskirchen.</p></div></div>
-  <section class="panel"><header><div><h3>Bad Münstereifel gegenüber dem Mittelwert</h3><p>Jeweils 2027 (Plan) bzw. das letzte verfügbare Jahr · Klick auf eine Zeile zeigt den Verlauf</p></div></header>
+  <section class="panel"><header><div><h3>Bad Münstereifel gegenüber dem Mittelwert</h3><p>Jeweils 2027 (Plan) bzw. das letzte verfügbare Jahr · Klick auf eine Zeile zeigt den Verlauf. Höher heißt nicht automatisch besser oder schlechter.</p></div></header>
     <div class="tbl-wrap" style="max-height:none"><table id="kTbl"></table></div></section>
   <div class="grid g2">
     <section class="panel"><header><div><h3 id="kTitle"></h3><p id="kSub"></p></div></header>
       <div class="legend"><span><i style="background:${css("--s1")}"></i>Bad Münstereifel</span><span><i style="background:${css("--ink-3")}"></i>Mittelwert 15.000–20.000 EW</span></div>
-      <div class="chart"><canvas id="cK"></canvas></div><p class="note">E = Ergebnis, P = Plan. Werte aus den Grafiken des Vorberichts 2027 (gerundet).</p></section>
+      <div class="chart"><canvas id="cK"></canvas></div><p class="note">Werte aus den Grafiken des Vorberichts 2027 (gerundet).</p></section>
     <section class="panel"><header><div><h3 id="kreisTitle">Hebesätze im Kreis Euskirchen 2026/27</h3><p>${gl("Hebesatz","Hebesätze")} in v.H., Bad Münstereifel hervorgehoben</p></div>
       <div class="seg" role="group" aria-label="Steuerart"><button type="button" data-t="b" aria-pressed="true">Grundsteuer B</button><button type="button" data-t="gew" aria-pressed="false">Gewerbesteuer</button><button type="button" data-t="a" aria-pressed="false">Grundsteuer A</button></div></header>
       <div class="chart"><canvas id="cKreis"></canvas></div>
@@ -1039,23 +1321,23 @@ function vVergleich(el){
   </div>`;
   const tb=document.getElementById("kTbl");
   tb.innerHTML=`<thead><tr><th class="l">Kennzahl</th><th>Jahr</th><th>Bad Münstereifel</th><th>Mittelwert</th><th>Abweichung<br><span class="muted small">Quoten in ${gl("Pp.","Prozentpunkten")}</span></th><th class="l">Einordnung</th></tr></thead><tbody>${P.map((p,i)=>{const l=latest(p),u=(KZ_TXT[p.titel]||["num",""])[0]; const d=l.m==null||l.b==null?null:u==="pct"?(l.b-l.m):((l.b-l.m)/Math.abs(l.m)*100); const fmt=v=>v==null?"–":u==="pct"?nf1.format(v)+" %":u==="eur"?nf0.format(v)+" €":nf1.format(v);
-    return `<tr class="click" data-i="${i}"><td class="l">${esc(p.titel.replace(" in der langfristigen Entwicklung",""))}</td><td>${l.y}</td><td><b>${fmt(l.b)}</b></td><td>${fmt(l.m)}</td><td class="${d>0?"up":d<0?"down":""}">${d==null?"–":(d>0?"+":"")+(u==="pct"?nf1.format(d)+" Pp.":nf0.format(d)+" %")}</td><td class="l small muted">${esc((KZ_TXT[p.titel]||["",""])[1])}</td></tr>`}).join("")}</tbody>`;
+    return `<tr class="click" data-i="${i}"><td class="l">${esc(p.titel.replace(" in der langfristigen Entwicklung",""))}<span class="nurm small muted"> (${l.y})</span></td><td>${l.y}</td><td><b>${fmt(l.b)}</b></td><td>${fmt(l.m)}</td><td>${d==null?"–":(d>0?"+":"")+(u==="pct"?nf1.format(d)+" Pp.":nf0.format(d)+" %")}</td><td class="l small muted">${esc((KZ_TXT[p.titel]||["",""])[1])}</td></tr>`}).join("")}</tbody>`;
   const draw=i=>{ const p=P[i], u=(KZ_TXT[p.titel]||["num"])[0]; yUnit=u; dropChart("cK");
     const ys=Object.keys(p.werte);
     const l=latest(p), nmK=p.titel.replace(" in der langfristigen Entwicklung","");
     let stK=nmK; if(l.b!=null&&l.m!=null&&l.m!==0){ if(u==="pct"){ const d=l.b-l.m; stK=`${nmK}: Bad Münstereifel ${nf1.format(l.b)} %, Mittelwert ${nf1.format(l.m)} % (${l.y})`; } else { const d=(l.b-l.m)/Math.abs(l.m)*100; stK=`${nmK}: ${Math.abs(d)<3?"etwa wie der Mittelwert":nf0.format(Math.abs(d))+" % "+(d>0?"über":"unter")+" dem Mittelwert"} (${l.y})`; } }
     document.getElementById("kTitle").textContent=stK;
     document.getElementById("kSub").textContent=(KZ_TXT[p.titel]||["",""])[1];
-    mk("cK",{type:"line",data:{labels:ys.map(y=>(p.typ[y]||"E")+"'"+y),datasets:[{label:"Bad Münstereifel",data:ys.map(y=>p.werte[y].bam??null),borderColor:css("--s1"),backgroundColor:css("--s1"),borderWidth:3,pointRadius:4,spanGaps:true},{label:"Mittelwert",data:ys.map(y=>p.werte[y].mittel??null),borderColor:css("--ink-3"),backgroundColor:css("--ink-3"),borderWidth:2,borderDash:[5,4],pointRadius:3,spanGaps:true}]},options:baseOpts()});
+    mk("cK",{type:"line",data:{labels:ys.map(y=>[y,(p.typ[y]||"E")==="E"?"Ist":"Plan"]),datasets:[{label:"Bad Münstereifel",data:ys.map(y=>p.werte[y].bam??null),borderColor:css("--s1"),backgroundColor:css("--s1"),borderWidth:3,pointRadius:4,spanGaps:true},{label:"Mittelwert",data:ys.map(y=>p.werte[y].mittel??null),borderColor:css("--ink-3"),backgroundColor:css("--ink-3"),borderWidth:2,borderDash:[5,4],pointRadius:3,spanGaps:true}]},options:baseOpts()});
     tb.querySelectorAll("tr").forEach(tr=>tr.classList.toggle("sel",tr.dataset.i==String(i))); };
-  tb.querySelectorAll("tr.click").forEach(tr=>tr.onclick=()=>draw(+tr.dataset.i));
+  tb.querySelectorAll("tr.click").forEach(tr=>tr.onclick=()=>{ draw(+tr.dataset.i); document.getElementById("cK").closest(".panel").scrollIntoView({block:"center",behavior:sanft()}); });
   draw(Math.max(0,P.findIndex(p=>p.titel==="Gewerbesteuer je Einwohner")));
   const kreis=t=>{ yUnit="num"; dropChart("cKreis");
     const rs=D.kreis.filter(k=>k[t]!=null).sort((a,b)=>b[t]-a[t]); const avg=rs.reduce((s,k)=>s+k[t],0)/rs.length;
     mk("cKreis",{type:"bar",data:{labels:rs.map(k=>k.g),datasets:[{label:{b:"Grundsteuer B",gew:"Gewerbesteuer",a:"Grundsteuer A"}[t],data:rs.map(k=>k[t]),backgroundColor:rs.map(k=>k.g==="Bad Münstereifel"?css("--s2"):css("--neutral")),borderRadius:3,maxBarThickness:22}]},
       options:baseOpts({indexAxis:"y",interaction:{mode:"index",axis:"y",intersect:false},plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>` ${nf0.format(c.raw)} v.H. · ${rs[c.dataIndex].q}`}}},scales:{x:{grid:{color:css("--line")},ticks:{color:css("--ink-3"),callback:v=>nf0.format(v)}},y:{grid:{display:false},ticks:{color:css("--ink-2")}}}})});
     const bam=D.kreis.find(k=>k.g==="Bad Münstereifel")[t]; const rank=rs.findIndex(k=>k.g==="Bad Münstereifel")+1;
-    document.getElementById("kreisTitle").textContent=`${{b:"Grundsteuer B",gew:"Gewerbesteuer",a:"Grundsteuer A"}[t]}: Bad Münstereifel hat ${rank===1?"den höchsten":"den "+rank+".-höchsten"} Hebesatz der ${rs.length} erfassten Kommunen im Kreis`;
+    document.getElementById("kreisTitle").textContent=`${{b:"Grundsteuer B",gew:"Gewerbesteuer",a:"Grundsteuer A"}[t]}: Bad Münstereifel hat ${(n=>["","den höchsten","den zweithöchsten","den dritthöchsten","den vierthöchsten","den fünfthöchsten"][n]||"den "+n+".-höchsten")(rank)} Hebesatz der ${rs.length} erfassten Kommunen im Kreis`;
     document.getElementById("kreisNote").textContent=`Bad Münstereifel: ${nf0.format(bam)} v.H., Rang ${rank} von ${rs.length}; Kreismittel der erfassten Kommunen ${nf0.format(avg)} v.H.`+(t==="b"?" NRW-Mittel 2026 rund 711 v.H. (BdSt NRW).":t==="gew"?" NRW-Median 2026: 455 v.H.":"")+" Quellen: Satzungen bzw. BdSt NRW, zusammengestellt über hebesatzkarte.de und grundsteuer-ratgeber.de (nicht amtlich).";
   };
   el.querySelectorAll(".seg button").forEach(b=>b.onclick=()=>{el.querySelectorAll(".seg button").forEach(x=>x.setAttribute("aria-pressed",x===b)); kreis(b.dataset.t);});
@@ -1078,13 +1360,13 @@ function vQuellen(el){
     <ul><li><b>Ansatz</b>: beschlossener bzw. geplanter Wert für das Haushaltsjahr; <b>Planung</b>: mittelfristige Planung der Folgejahre; <b>Ist/Ergebnis</b>: tatsächliches Jahresergebnis.</li>
     <li><b>Vorzeichen</b>: Fehlbeträge sind negativ. In Veränderungsspalten bedeutet Blau eine Verbesserung des Ergebnisses.</li>
     <li><b>Globaler Minderaufwand</b>: pauschale Kürzung der Aufwendungen nach § 75 GO NRW (2027: 1,07 Mio. €).</li></ul>
+    <h3>Stadt und Dörfer</h3><p>Einwohner, Geburten, Umzüge und Wahlbeteiligung stammen nicht aus dem Haushalt, sondern aus offenen Daten. Quellen, Stand und Lizenzen stehen am Ende der Seite <a href="#stadt">Stadt und Dörfer</a>.</p>
     <h3>Grenzen</h3>
     <p>Die Vergleichswerte zu anderen Kommunen sind aus den Grafiken des Vorberichts gelesen und dort gerundet. Hebesätze der Nachbarkommunen stammen aus nicht amtlichen Zusammenstellungen (Stand 2026) und sollten vor einer Verwendung in Vorlagen bei den Kommunen geprüft werden.</p>
   </section>
   <section class="panel prose">
-    <h3 style="margin-top:0">Datenbank</h3>
-    <p>Alle Einzelwerte liegen zusätzlich als SQLite-Datenbank und CSV im Projektordner (<code>daten/haushalt_bam.sqlite</code>, <code>daten/planwerte_lang.csv</code>), mit Seitenangabe zu jedem Wert.</p>
-    <ul><li><code>planwert</code>: ${nf0.format(202646)} Werte (Haushalt × Plan × Produkt × Konto × Jahr)</li><li><code>massnahme</code>, <code>hsk</code>, <code>erlaeuterung</code>, <code>produktinfo</code></li><li><code>satzung</code>, <code>kennzahl_vergleich</code>, <code>bilanz</code>, <code>planstellen</code>, <code>gebuehrenhaushalt</code>, <code>freiwillige_leistung</code>, <code>kreis_hebesatz</code></li></ul>
+    <h3 style="margin-top:0">Alle Daten zum Nachprüfen</h3>
+    <p>In der <a href="#daten">Datenbank</a> lassen sich alle Konten und Produkte durchsuchen. Zu jeder Zeile steht die Seite im PDF des Haushaltsplans. Dort gibt es auch alle ${nf0.format(202646)} Einzelwerte, die Maßnahmen der Haushaltssicherung, die Erläuterungen und den Kommunalvergleich als CSV zum Herunterladen.</p>
     <h3>Planstellen</h3>
     <div class="tbl-wrap"><table><thead><tr><th class="l">Jahr</th><th>Beamte</th><th>Tariflich</th><th>Gesamt</th></tr></thead><tbody>${(vb.planstellen||[]).map(p=>`<tr><td class="l">${p.jahr}</td><td>${nf2.format(p.beamte)}</td><td>${nf2.format(p.tarif)}</td><td><b>${nf2.format(p.gesamt)}</b></td></tr>`).join("")}</tbody></table></div>
     <h3>Gebührenhaushalte 2027</h3>
@@ -1230,173 +1512,13 @@ function strip100(rows,aria){
 const barLabels=(idx,fmt)=>({id:"barLabels",afterDatasetsDraw(ch){
   const meta=ch.getDatasetMeta(0), ds=ch.data.datasets[0], c=ch.ctx; c.save();
   c.font=`600 12px ${Chart.defaults.font.family}`; c.fillStyle=css("--ink"); c.textAlign="center";
-  idx.forEach(i=>{ const el=meta.data[i], v=ds.data[i]; if(!el||v==null) return; const neg=v<0; c.textBaseline=neg?"top":"bottom"; c.fillText(fmt(v),el.x,neg?el.y+4:el.y-4); });
+  idx.forEach(i=>{ const el=meta.data[i], v=ds.data[i]; if(!el||v==null) return; c.textAlign=el.x>ch.chartArea.right-16?"right":"center"; const neg=v<0; c.textBaseline=neg?"top":"bottom"; c.fillText(fmt(v),c.textAlign==="right"?Math.max(el.x,ch.chartArea.right):el.x,neg?el.y+4:c.textAlign==="right"?el.y-14:el.y-4); });
   c.restore(); }});
-function vStart(el){
-  const z28=Z(28), fb=v27(z28), W=woher(), H=wohin();
-  const ein=W.tot, aus=ein-fb, s27=D.satzung.find(s=>s.jahr===2027);
-  const yrs=[2021,2022,2023,2024,2025,2026,2027,2028,2029,2030], vals=yrs.map(y=>cur(z28,y));
-  const allNeg=vals.every(v=>v!=null&&v<0);
-  const plain=h=>String(h).replace(/<[^>]+>/g,"").trim();
-  const prokopf=v=>nf0.format(Math.round(Math.abs(v)/EW()))+" €";
-  /* Einnahmen: größte sechs, Rest zusammengefasst */
-  const ws=W.rows.filter(r=>r.v>0), ein6=ws.slice(0,6).map(r=>({label:r.l,plain:plain(r.l),v:r.v}));
-  const wRest=ws.slice(6).reduce((t,r)=>t+r.v,0); if(wRest>0) ein6.push({label:"Weitere Einnahmen",plain:"Weitere Einnahmen",v:wRest,other:true});
-  /* Ausgaben nach Abzug von Gebühren und Zuschüssen: Kreis, größte fünf Bereiche, Zinsen, Rest */
-  const br=[...H.rows].filter(r=>r.v>0).sort((p,q)=>q.v-p.v);
-  const aus6=[{label:gl("Kreisumlage","An den Kreis Euskirchen"),plain:"An den Kreis Euskirchen",v:H.uml},...br.slice(0,5).map(r=>({label:esc(r.n),plain:r.n,v:r.v}))];
-  if(H.fin>0) aus6.push({label:"Zinsen und Übriges",plain:"Zinsen und Übriges",v:H.fin});
-  const bRest=br.slice(5).reduce((t,r)=>t+r.v,0); if(bRest>0) aus6.push({label:"Weitere städtische Aufgaben",plain:"Weitere städtische Aufgaben",v:bRest,other:true});
-  const sE=share100(ein6).eur, sA=share100(aus6).eur;
-  const wh=[{n:"An den Kreis Euskirchen",s:gl("Kreisumlage","Kreisumlage, Jugendamtsumlage, ÖPNV-Umlage"),v:H.uml,cls:"hl"},...br.map(r=>({n:r.n,s:esc(r.s),v:r.v}))];
-  el.innerHTML=`
-  <div class="view-head has-note"><div><div class="eyebrow">Der Haushalt in einer Minute · ${gl("Entwurf","Entwurf")} 2027 vom 02.11.2026</div>
-    <h2 class="hero">Im Haushalt 2027 fehlen <em>${mioA(fb)}</em>, rund <em>${prokopf(fb)}</em> pro Kopf.</h2>
-    <p>Bad Münstereifel plant für 2027 mit Einnahmen von ${mioA(ein)} und Ausgaben von ${mioA(aus)}. Die Hochwasser-Erstattungen von Land und Bund sind hier nicht mitgezählt, weil ihnen Ausgaben in gleicher Höhe gegenüberstehen.</p></div>
-  <aside class="ki-note" role="note"><b>Hinweis: KI-Analysetool</b>Diese Auswertung wurde mit Hilfe künstlicher Intelligenz erstellt und kann Fehler enthalten. Wichtige Werte bitte im Haushaltsplan der Stadt prüfen.</aside></div>
-  <div class="kpis k3">
-    ${kpi(gl("Ertrag","Einnahmen 2027"),mioA(ein),jeEW(ein))}
-    ${kpi(gl("Aufwand","Ausgaben 2027"),mioA(aus),jeEW(aus))}
-    ${kpi(gl("Haushaltsausgleich","Ausgleich geplant"),String(s27.ausgleich_jahr),"laut Haushaltssicherung ("+gl("HSK")+")")}
-  </div>
-  <div class="grid g2">
-    <section class="panel"><header><div><h3>Von 100 € Einnahmen sind ${sE[0]} € ${W.rows[0].p}</h3><p>Woher das Geld 2027 kommt · Plan 2027</p></div></header>
-      ${strip100(ein6,"Aufteilung von 100 € Einnahmen 2027")}
-      <details class="more"><summary>Alle Einnahmen mit Beträgen</summary>
-      ${bars(W.rows.map(r=>({label:r.l,sub:r.s,v:r.v,val:mioA(r.v),val2:nf0.format(Math.round(r.v/EW()))+" € je EW"})))}
-      <p class="note">Summe ${mioA(W.tot)}. Dazu kommen ${mioA(fb)}, die nicht gedeckt sind (Fehlbetrag).</p></details></section>
-    <section class="panel"><header><div><h3>Von 100 € gehen ${sA[0]} € an den Kreis Euskirchen</h3><p>Was 2027 nach Abzug von Gebühren und Zuschüssen bleibt und aus Steuern, allgemeinen Zuweisungen oder über den Fehlbetrag bezahlt wird</p></div></header>
-      ${strip100(aus6,"Aufteilung von 100 € Ausgaben nach Abzug von Gebühren und Zuschüssen 2027")}
-      <details class="more"><summary>Alle Bereiche mit Beträgen</summary>
-      ${bars(wh.map(r=>({label:esc(r.n),sub:r.s,v:r.v,cls:r.cls,val:mioA(r.v),val2:nf0.format(Math.round(r.v/EW()))+" € je EW"})))}</details>
-      <p class="note">${H.uml>H.sumB?`Die Umlagen an den Kreis (${mioA(H.uml)}) sind höher als der ${gl("Zuschussbedarf")} aller städtischen Aufgaben zusammen (${mioA(H.sumB)}). `:""}<a href="#ausgaben">Alle Bereiche im Detail</a> · Einzelne Posten wie das eifelbad: <a href="#faelle">Besondere Fälle</a></p></section>
-  </div>
-  <section class="panel"><header><div><h3>${allNeg?"Seit 2021 schließt jedes Jahr mit einem Fehlbetrag ab, laut Plan auch bis 2030":"Jahresergebnis 2021 bis 2030"}</h3><p>${gl("Jahresergebnis")} je Jahr in Mio. €</p></div></header>
-    <div class="legend"><span><i class="sq" style="background:var(--ink-2)"></i>${gl("Ist")} (bis 2025)</span><span><i class="sq" style="background:var(--s1)"></i>Plan (ab 2026)</span></div>
-    <div class="chart short"><canvas id="cStart" aria-label="Jahresergebnis 2021 bis 2030"></canvas></div>
-    <p class="note">Fehlbeträge verringern die ${gl("Allgemeine Rücklage","allgemeine Rücklage")}. Sie sinkt bis Ende 2027 voraussichtlich auf 21,7 Mio. € (2007: 94,2 Mio. €). Der Haushaltsausgleich ist für ${s27.ausgleich_jahr} vorgesehen.</p></section>
-  <div class="grid g3 cards">
-    <a class="card" href="#rechner"><b>Was zahle ich?</b><span>Grundsteuer und Gewerbesteuer selbst ausrechnen</span></a>
-    <a class="card" href="#investitionen"><b>Was wird gebaut?</b><span>Investitionen 2027, vom Hochwasserschutz bis zur Feuerwehr</span></a>
-    <a class="card" href="#hsk"><b>Wo spart die Stadt?</b><span>Die Maßnahmen der Haushaltssicherung</span></a>
-  </div>`;
-  yUnit="mio";
-  const o=baseOpts({plugins:{legend:{display:false},tooltip:baseOpts().plugins.tooltip}});
-  o.plugins.tooltip.callbacks={label:c=>" "+saldoW(c.raw)+(yrs[c.dataIndex]<=2025?" (Ist)":" (Plan)")};
-  o.scales.y.grace="18%";
-  const lab=[0,yrs.indexOf(2025),yrs.indexOf(2027),yrs.length-1];
-  mk("cStart",{type:"bar",data:{labels:yrs,datasets:[{label:"Jahresergebnis",data:vals,backgroundColor:yrs.map(y=>y<=2025?css("--ink-2"):css("--s1")),borderRadius:4,maxBarThickness:44}]},
-    options:o,plugins:[barLabels(lab,v=>nf1.format(v/1e6))]});
-}
+/* Startseite: siehe start.js */
 
-/* ============ Wofür gibt die Stadt Geld aus? ============ */
-function vAusgaben(el){
-  const H=wohin(), H26=wohin(it=>g(it,"2027","A",2026));
-  const rows=[...H.rows].sort((a,b)=>b.v-a.v);
-  const open=new Set();
-  el.innerHTML=`<div class="view-head"><div><div class="eyebrow">Plan 2027 · Teilergebnispläne</div><h2>Wofür gibt die Stadt Geld aus?</h2>
-    <p>Für jeden Bereich zeigt die Liste, was er 2027 unterm Strich kostet: Ausgaben abzüglich Gebühren, Eintrittsgeldern und Zuschüssen. Diesen ${gl("Zuschussbedarf")} bezahlt die Stadt aus Steuern und allgemeinen Zuweisungen. Die Kosten von Bauhof und Gebäudemanagement sind den Bereichen zugerechnet (${gl("Interne Leistungsverrechnung","interne Leistungsverrechnung")}).</p></div></div>
-  <div class="kpis k4">
-    ${kpi("Steuern und allgemeine Zuweisungen",mioA(H.deck),jeEW(H.deck))}
-    ${kpi(gl("Kreisumlage","An den Kreis"),mioA(H.uml),nf0.format(H.uml/H.deck*100)+" % der Steuern und Zuweisungen")}
-    ${kpi(gl("Zuschussbedarf","Städtische Aufgaben"),mioA(H.sumB),jeEW(H.sumB))}
-    ${kpi("Zinsen und Übriges",mioA(H.fin),"u. a. "+gl("Gewerbesteuerumlage")+", Zinsen")}
-  </div>
-  <section class="panel"><header><div><h3>${H.uml>H.sumB?"An den Kreis geht mehr Geld als in alle städtischen Aufgaben zusammen":"Zuschussbedarf je Bereich"}</h3><p>Zuschussbedarf 2027 in Mio. € und je Einwohner · Klick auf einen Bereich zeigt die einzelnen Aufgaben</p></div></header>
-    <div id="aBars"></div>
-    <p class="note">Rechnung: ${mioA(H.deck)} Steuern und allgemeine Zuweisungen − ${mioA(H.uml)} an den Kreis − ${mioA(H.sumB)} für städtische Aufgaben − ${mioA(H.fin)} Zinsen und Übriges = ${saldoW(H.deck-H.uml-H.sumB-H.fin)}. Nach dem ${gl("Globaler Minderaufwand","globalen Minderaufwand")} von 1,07 Mio. € bleibt der Fehlbetrag von 5,41 Mio. €. Einwohner: ${nf0.format(EW())} (2025).</p></section>`;
-  const max=Math.max(H.uml,...rows.map(r=>r.v));
-  const draw=()=>{
-    let html=bars([{label:"An den Kreis Euskirchen",sub:"allgemeine Kreisumlage, Jugendamtsumlage, ÖPNV-Umlage",v:H.uml,cls:"hl",val:mioA(H.uml),val2:jeEW(H.uml).replace(" je Einwohner"," je EW")}],max);
-    rows.forEach(r=>{
-      const r26=H26.rows.find(x=>x.n===r.n), d=r.v-(r26?r26.v:0);
-      html+=`<button type="button" class="bar-btn" data-n="${esc(r.n)}" aria-expanded="${open.has(r.n)}">`+bars([{label:esc(r.n),sub:esc(r.s),v:r.v,val:saldoW(-r.v,"Zuschuss","Überschuss"),val2:jeEW(r.v).replace(" je Einwohner"," je EW")+(Math.abs(d)>=50000?` · ${mio1(Math.abs(d))} Mio. € ${d>0?"mehr":"weniger"} als 2026`:"")}],max)+`</button>`;
-      if(open.has(r.n)){
-        const ps=Object.entries(D.produkte).filter(([c,p])=>p.e==="Produkt"&&r.cs.includes(p.pb)).map(([c,p])=>({c,p,v:netto(c),a:tz(c,17)+tz(c,28),e:tz(c,10)+tz(c,27)})).filter(x=>x.a||x.e).sort((a,b)=>a.v-b.v);
-        html+=`<div class="sub-list">${ps.map(x=>`<div class="sub-row"><span>${esc(x.p.n)}</span><span class="muted small">Kosten ${mioA(x.a)} · Einnahmen ${mioA(x.e)}</span><b>${saldoW(x.v,"Zuschuss","Überschuss")}</b></div>`).join("")}</div>`;
-      }
-    });
-    const box=document.getElementById("aBars"); box.innerHTML=html;
-    box.querySelectorAll(".bar-btn").forEach(b=>b.onclick=()=>{ const n=b.dataset.n; open.has(n)?open.delete(n):open.add(n); draw(); });
-  };
-  draw();
-}
-
-/* ============ Was zahle ich? Steuerrechner ============ */
+/* ============ Wohin fließt das Geld? ============ */
+/* Zahl aus einer Eingabe mit Komma lesen */
 function parseDE(s){ s=String(s||"").replace(/[\s€]/g,""); if(!s) return null; s=s.replace(/\.(?=\d{3}(\D|$))/g,"").replace(",","."); const v=parseFloat(s); return isNaN(v)?null:v; }
-function vRechner(el){
-  const s26=D.satzung.find(s=>s.jahr===2026), s27=D.satzung.find(s=>s.jahr===2027);
-  const a=k=>v27(item("Ergebnisplan","GESAMT",k))||0;
-  const T={
-    b:{n:"Grundsteuer B",k:"b",who:"für Wohn- und Geschäftsgrundstücke",
-       steps:[["2026",s26.hebesatz_grundsteuer_b,"Haushalt 2026"],["2027",s27.hebesatz_grundsteuer_b,"Entwurf Haushalt 2027"],["ab 2028",985,"geplant laut HSK"]],
-       ertrag:a("4012000"),nrw:[D.nrw.grstb_mittel_nrw,"NRW-Mittel 2026"]},
-    a:{n:"Grundsteuer A",k:"a",who:"für land- und forstwirtschaftliche Flächen",
-       steps:[["2026",s26.hebesatz_grundsteuer_a,"Haushalt 2026"],["2027",s27.hebesatz_grundsteuer_a,"Entwurf Haushalt 2027"]],
-       ertrag:a("4011000"),nrw:null},
-    gew:{n:"Gewerbesteuer",k:"gew",who:"für Gewerbebetriebe",
-       steps:[["2026",s26.hebesatz_gewerbesteuer,"Haushalt 2026"],["2027",s27.hebesatz_gewerbesteuer,"Entwurf Haushalt 2027"],["ab 2028",540,"geplant laut HSK"],["ab 2033",560,"geplant laut HSK"]],
-       ertrag:a("4013000"),nrw:[D.nrw.gewst_median_nrw,"NRW-Median 2026"]}
-  };
-  let t=store("hm-calc-t"); if(!T[t]) t="b";
-  let mode="mb";
-  el.innerHTML=`<div class="view-head"><div><div class="eyebrow">Steuerrechner</div><h2>Was zahle ich?</h2>
-    <p>Hier können Sie ausrechnen, wie viel Grundsteuer oder Gewerbesteuer Sie in Bad Münstereifel zahlen und was die geplanten Änderungen der ${gl("Hebesatz","Hebesätze")} für Sie bedeuten. Ihre Eingabe bleibt auf Ihrem Gerät und wird nicht gespeichert.</p></div>
-    <div class="seg" role="group" aria-label="Steuerart">${Object.values(T).map(x=>`<button type="button" data-t="${x.k}" aria-pressed="${x.k===t}">${x.n}</button>`).join("")}</div></div>
-  <div class="grid g-73">
-    <section class="panel calc">
-      <header><div><h3 id="rTitle"></h3><p id="rWho"></p></div></header>
-      <div class="seg" role="group" aria-label="Eingabe" id="rMode"><button type="button" data-m="mb" aria-pressed="true">Ich kenne den Messbetrag</button><button type="button" data-m="st" aria-pressed="false">Ich kenne meine Steuer 2026</button></div>
-      <label class="calc-in"><span id="rLab"></span><input id="rIn" type="text" inputmode="decimal" autocomplete="off" placeholder="z. B. 50,00"><small id="rHelp"></small></label>
-      <div id="rOut" aria-live="polite"></div>
-    </section>
-    <section class="panel"><header><div><h3>So funktioniert die Rechnung</h3></div></header>
-      <div class="prose small" id="rHow"></div></section>
-  </div>
-  <section class="panel"><header><div><h3 id="cmpTitle"></h3><p id="cmpSub"></p></div></header><div id="rCmp"></div>
-    <p class="note">Vergleich bei gleichem Messbetrag. In anderen Kommunen hätte dasselbe Grundstück wegen anderer Bodenrichtwerte meist einen anderen Messbetrag. Hebesätze der Nachbarkommunen aus Satzungen bzw. Zusammenstellungen des Bundes der Steuerzahler NRW (Stand 2026, nicht amtlich).</p></section>`;
-  const inp=document.getElementById("rIn");
-  const render=()=>{
-    const X=T[t], base=X.steps[0][1], raw=parseDE(inp.value);
-    const mb = raw==null?null:(mode==="mb"?raw:raw/(base/100));
-    document.getElementById("rTitle").textContent=X.n;
-    document.getElementById("rWho").textContent="Steuer "+X.who;
-    document.getElementById("rLab").innerHTML=mode==="mb"?`${gl("Messbetrag")} in €`:`Ihre ${esc(X.n)} pro Jahr 2026 in € (laut Bescheid)`;
-    document.getElementById("rHelp").textContent=mode==="mb"
-      ? (t==="gew"?"Steht im Gewerbesteuermessbescheid des Finanzamts.":"Steht im Grundsteuermessbescheid des Finanzamts und meist auch im Grundsteuerbescheid der Stadt.")
-      : `Wir rechnen daraus den Messbetrag zurück (Hebesatz 2026: ${nf0.format(base)} v.H.).`;
-    const f2=v=>nf2.format(v)+" €";
-    if(mb==null||mb<=0){ document.getElementById("rOut").innerHTML=`<p class="muted small" style="margin:12px 0 0">Geben Sie einen Betrag ein, dann erscheint hier Ihre Steuer.</p>`; }
-    else {
-      const st=X.steps.map(([j,h,q])=>({j,h,q,v:mb*h/100}));
-      const v27s=st[1].v;
-      document.getElementById("rOut").innerHTML=`
-        <div class="calc-big"><span>2027 zahlen Sie</span><b>${f2(v27s)}</b><span>im Jahr, also ${f2(v27s/4)} pro Quartal</span></div>
-        <div class="tbl-wrap" style="max-height:none"><table><thead><tr><th class="l">Jahr</th><th>Hebesatz</th><th>Steuer pro Jahr</th><th>Änderung zu 2026</th><th class="l">Stand</th></tr></thead>
-        <tbody>${st.map(s=>`<tr><td class="l">${s.j}</td><td>${nf0.format(s.h)} v.H.</td><td><b>${f2(s.v)}</b></td><td>${Math.abs(s.v-st[0].v)<0.005?"±0":((s.v>st[0].v?"+":"−")+f2(Math.abs(s.v-st[0].v)))}</td><td class="l small muted">${s.q}</td></tr>`).join("")}</tbody></table></div>
-        <p class="note">Messbetrag ${f2(mb)}. Geplante Hebesätze ab 2028 stehen im Haushaltssicherungskonzept; der Stadtrat beschließt sie jeweils mit der Haushaltssatzung.</p>`;
-    }
-    const hp=X.ertrag/st0(X);
-    document.getElementById("rHow").innerHTML=`<p><b>Steuer pro Jahr = ${gl("Messbetrag")} × ${gl("Hebesatz")} ÷ 100</b></p>
-      <p>Den Messbetrag setzt das Finanzamt fest. Den Hebesatz beschließt der Stadtrat jedes Jahr mit der Haushaltssatzung. Bei 960 v.H. und einem Messbetrag von 50 € sind das 50 × 960 ÷ 100 = 480 € im Jahr.</p>
-      ${t==="gew"?`<p>Der Messbetrag der Gewerbesteuer ist 3,5 % des Gewerbeertrags. Einzelunternehmen und Personengesellschaften haben einen Freibetrag von 24.500 €.</p>`:""}
-      <p>Für die Stadt bringt ein Hebesatzpunkt bei der ${esc(X.n)} rund ${nf0.format(Math.round(hp/10)*10)} € im Jahr, 10 Punkte also rund ${nf0.format(Math.round(hp*10/100)*100)} €. Geplant sind 2027 insgesamt ${mioA(X.ertrag)}.</p>`;
-    const ks=D.kreis.filter(k=>k[X.k]!=null).sort((x,y)=>y[X.k]-x[X.k]);
-    const rank=ks.findIndex(k=>k.g==="Bad Münstereifel")+1, avg=ks.reduce((s,k)=>s+k[X.k],0)/ks.length;
-    document.getElementById("cmpTitle").textContent=`Bad Münstereifel hat ${rank===1?"den höchsten":`den ${rank}.-höchsten`} Hebesatz der ${ks.length} erfassten Kommunen im Kreis Euskirchen`;
-    document.getElementById("cmpSub").textContent=mb&&mb>0?`Was Sie bei Ihrem Messbetrag von ${f2(mb)} anderswo zahlen würden`:`Hebesätze ${X.n} in v.H. · mit Messbetrag sehen Sie die Steuer in Euro`;
-    const cmp=ks.map(k=>({label:esc(k.g),v:k[X.k],cls:k.g==="Bad Münstereifel"?"hl":"ref",val:mb&&mb>0?f2(mb*k[X.k]/100):nf0.format(k[X.k])+" v.H.",val2:mb&&mb>0?nf0.format(k[X.k])+" v.H.":""}));
-    cmp.push({label:"Mittel der erfassten Kommunen im Kreis",v:avg,cls:"ref avg",val:mb&&mb>0?f2(mb*avg/100):nf0.format(avg)+" v.H.",val2:mb&&mb>0?nf0.format(avg)+" v.H.":""});
-    if(X.nrw) cmp.push({label:X.nrw[1],v:X.nrw[0],cls:"ref avg",val:mb&&mb>0?f2(mb*X.nrw[0]/100):nf0.format(X.nrw[0])+" v.H.",val2:mb&&mb>0?nf0.format(X.nrw[0])+" v.H.":""});
-    document.getElementById("rCmp").innerHTML=bars(cmp);
-  };
-  function st0(X){ return X.steps[1][1]; }
-  inp.oninput=render;
-  el.querySelectorAll('.view-head .seg button').forEach(b=>b.onclick=()=>{ t=b.dataset.t; store("hm-calc-t",t); el.querySelectorAll('.view-head .seg button').forEach(x=>x.setAttribute("aria-pressed",x===b)); render(); });
-  document.querySelectorAll("#rMode button").forEach(b=>b.onclick=()=>{ mode=b.dataset.m; document.querySelectorAll("#rMode button").forEach(x=>x.setAttribute("aria-pressed",x===b)); render(); });
-  render();
-}
-
 /* ============ Begriffe erklärt ============ */
 /* ============ Impressum ============ */
 /* Angaben hier eintragen. Felder in eckigen Klammern sind Platzhalter. */
@@ -1420,7 +1542,7 @@ function vImpressum(el){
     <p>${adr}</p>
     <h3>Über dieses Angebot</h3>
     <p>Der Haushaltsmonitor ist ein privates, nicht kommerzielles Informationsangebot. Er ist parteipolitisch neutral und wird von keiner Partei, Fraktion oder Organisation betrieben oder finanziert. Er ist kein Angebot der Stadt Bad Münstereifel.</p>
-    <p>Die Auswertungen beruhen ausschließlich auf öffentlich zugänglichen Haushaltsplänen und Jahresabschlüssen der Stadt (siehe <a href="#quellen">Daten und Methode</a>).</p>
+    <p>Die Auswertungen beruhen ausschließlich auf öffentlich zugänglichen Haushaltsplänen und Jahresabschlüssen der Stadt (siehe <a href="#quellen">Daten und Methode</a>). Die Seite <a href="#stadt">Stadt und Dörfer</a> nutzt offene Daten anderer Stellen, die dort am Ende genannt sind.</p>
     <h3>Hinweis zur KI-Unterstützung und Haftung</h3>
     <p>Die Daten wurden mit Unterstützung künstlicher Intelligenz aus den Haushalts-PDFs ausgelesen und ausgewertet. Trotz Prüfung können Fehler enthalten sein. Alle Angaben sind ohne Gewähr. Maßgeblich sind allein die von der Stadt Bad Münstereifel veröffentlichten Haushaltspläne und Beschlüsse. Hinweise auf Fehler bitte per E-Mail an die oben genannte Adresse.</p>
   </section>
@@ -1444,7 +1566,7 @@ function vGlossar(el){
   <section class="panel"><dl class="gloss" id="gList"></dl></section>`;
   const draw=()=>{ const q=document.getElementById("gQ").value.trim().toLowerCase();
     document.getElementById("gList").innerHTML=ks.filter(k=>!q||(k+" "+GLOSS[k]).toLowerCase().includes(q)).map(k=>`<div><dt>${esc(k)}</dt><dd>${esc(GLOSS[k])}</dd></div>`).join("")||'<p class="muted">Kein Begriff gefunden.</p>'; };
-  document.getElementById("gQ").oninput=draw; draw();
+  document.getElementById("gQ").oninput=draw; const g0=hashTeil(); if(GLOSS[g0]) document.getElementById("gQ").value=g0; draw();
 }
 
 /* ============ Besondere Fälle im Zeitverlauf ============ */
@@ -1637,7 +1759,7 @@ function vFaelle(el){
   let sel=store("hm-fall"); const ha=(location.hash.split("/")[1]||""); if(FAELLE.some(f=>f.id===ha)) sel=ha; if(!FAELLE.some(f=>f.id===sel)) sel="bad";
   const setHash=()=>{ if(curView()==="faelle") history.replaceState(null,"","#faelle/"+sel); }; setHash();
   let fan=false;
-  el.innerHTML=`<div class="view-head"><div><div class="eyebrow">Themen quer durch den Haushalt</div><h2>Besondere Fälle im Zeitverlauf</h2>
+  el.innerHTML=`<div class="view-head"><div><div class="eyebrow">Themen quer durch den Haushalt</div><h2>Themen im Fokus</h2>
     <p>Manche Themen verteilen sich auf mehrere Produkte und Konten oder gehen in der normalen Gliederung unter. Hier sind sie einzeln zusammengestellt, jeweils von 2021 bis 2030: bis 2025 das ${gl("Ist")}, ab 2026 der Plan aus dem Haushalt 2027.</p></div></div>
   <div class="case-tabs" role="tablist" aria-label="Fälle">${FAELLE.map(f=>`<button type="button" role="tab" data-id="${f.id}" aria-selected="${f.id===sel}"><b>${esc(f.t)}</b><span>${esc(f.s)}</span></button>`).join("")}</div>
   <div id="caseBody" style="display:flex;flex-direction:column;gap:20px"></div>`;
@@ -1677,8 +1799,8 @@ function vFaelle(el){
 /* ============ Daten laden ============
    data-core.js enthält Gesamtpläne und Summenzeilen (reicht für die meisten einfachen Ansichten),
    data-detail.js die Kontenzeilen und Zusatztabellen. Erzeugt von tools/split_data.py. */
-const RENDER = {start:vStart,faelle:vFaelle,ausgaben:vAusgaben,rechner:vRechner,glossar:vGlossar,cockpit:vCockpit,entwicklung:vEntwicklung,versionen:vVersionen,produkte:vProdukte,investitionen:vInvest,massnahmen:vMass,personal:vPers,hsk:vHSK,vergleich:vVergleich,quellen:vQuellen,impressum:vImpressum};
-const CORE_OK = new Set(["start","ausgaben","rechner","glossar","cockpit","entwicklung","versionen","investitionen","vergleich","quellen","impressum"]); // geprüft: Ausgabe mit Kerndaten = Ausgabe mit allen Daten
+const RENDER = {start:vStart,stadt:vStadt,euroidee:wEuro,ruecklage:wRuecklage,werkstatt:vWerkstatt,daten:wDaten,geldfluss:vGeldfluss,faelle:wFaelle,glossar:wGlossar,cockpit:mitMehr(wCockpit),entwicklung:mitMehr(wEntwicklung),produkte:wProdukte,investitionen:mitMehr(wInvest),personal:mitMehr(wPers),hsk:mitMehr(wHSK),vergleich:wVergleich,quellen:wQuellen,impressum:wImpressum};
+const CORE_OK = new Set(["start","stadt","euroidee","ruecklage","werkstatt","geldfluss","glossar","cockpit","entwicklung","vergleich","quellen","impressum"]); // geprüft: Ausgabe mit Kerndaten = Ausgabe mit allen Daten
 function unpack(P,docs){
   return P.items.map(([pi,c,k,z,b,vs,i])=>{ const v={};
     (vs||[]).forEach((row,di)=>{ if(!row) return; const o={}, cs=P.cols[docs[di]]; row.forEach((x,ci)=>{ if(x!=null) o[cs[ci]]=x; }); v[docs[di]]=o; });
@@ -1707,9 +1829,11 @@ function start(data,full){
 }
 /* Ansicht einfach / Fachleute, Menü auf dem Handy */
 document.querySelectorAll("#modeSeg button").forEach(b=>b.onclick=()=>{ MODE=b.dataset.m; store("hm-mode",MODE); if(!D) return;
-  const cur=(location.hash||"").slice(1).split("/")[0]; if(!ORDER[MODE].includes(cur)) location.hash=ORDER[MODE][0]; else nav(); });
+  nav(); });
 function openMenu(o){ const n=document.querySelector(".nav"); if(o==null) o=!n.classList.contains("open"); n.classList.toggle("open",o); document.getElementById("menuBtn").setAttribute("aria-expanded",o); const m=document.getElementById("moreBtn"); if(m) m.setAttribute("aria-expanded",o); }
 document.getElementById("menuBtn").onclick=()=>openMenu();
+sucheEin(document.getElementById("suche"));
+document.getElementById("sprung").onclick=e=>{ e.preventDefault(); document.getElementById("inhalt").focus(); };
 /* Teilen und Drucken */
 function shareLink(){ return SITE+(location.hash||""); }
 function toolMsg(t){ const m=document.getElementById("toolMsg"); m.textContent=t; clearTimeout(toolMsg.t); toolMsg.t=setTimeout(()=>m.textContent="",2500); }
