@@ -138,7 +138,7 @@ function draw(){const S=shown().filter(x=>cur[x.id]),x0=L,x1=W-R,hot=x=>slot(x.i
  const tk=mode=="p"?[-.9,-.75,-.5,-.25,0,.25,.5,1,2,4,8].map(q=>Math.log(1+q)).filter(v=>v>=sc.lo&&v<=sc.hi):ticks(sc.lo,sc.hi,6);
  let gy=1e9;let g="";for(const v of tk){const y=sc.y(v);if(gy-y<20&&v)continue;gy=y;g+=`<line x1="${x0}" x2="${x1}" y1="${y}" y2="${y}" stroke="${v==0?"#7fa3a5":"#204a4e"}"/><text x="${x0-8}" y="${y+4.5}" text-anchor="end">${mode=="p"?sg(v)+nf(Math.abs(Math.exp(v)-1)*100,0)+" %":(mode=="d"?sg(v):"")+nf(Math.abs(v)/1e6,Math.abs(v/1e6)%1>.001?1:0)}</text>`}
  const pb=Math.max(x0,Math.min(x1,sc.x(4.5)));
- const planned=B>4?`<rect x="${pb}" y="${T}" width="${x1-pb}" height="${H-T-Bt}" fill="#143b3f"/>`+(x1-pb>70?`<text x="${pb+8}" y="${T+17}">Planung</text>`:""):"";
+ const planned=B>4?`<rect x="${pb}" y="${T}" width="${Math.max(0,x1-pb)}" height="${H-T-Bt}" fill="#143b3f"/>`+(x1-pb>70?`<text x="${pb+8}" y="${T+17}">Planung</text>`:""):"";
  const step=(x1-x0)/(B-A),ax=J.map((j,i)=>i<A||i>B||(step<62&&i!=A&&i!=B&&(i==A+1||i==B-1||(i-A)%2))?"":`<text x="${sc.x(i)}" y="${H-8}" text-anchor="${i==A?"start":i==B&&R<50?"end":"middle"}" ${i==A||i==B?'style="fill:var(--on);font-weight:700"':""}>${step<62&&i!=A&&i!=B?"’"+String(j).slice(2):j}</text>`).join("");
  const unit=`<text x="0" y="14">${mode=="p"?"Veränderung seit "+J[A]:mode=="d"?"Mio. €, Veränderung seit "+J[A]:"Mio. € im Jahr"}</text>`;
  const lines=S.map(x=>{const p=cur[x.id],h=hot(x),c=hov==x.id&&slot(x.id)<0?"#e4f1f0":col(x.id),w=slot(x.id)>=0?3.5:h?3:1.7;
@@ -151,7 +151,7 @@ function draw(){const S=shown().filter(x=>cur[x.id]),x0=L,x1=W-R,hot=x=>slot(x.i
   +(mode=="p"?"":`<text x="${W-2}" y="14" text-anchor="end">${mode=="d"?J[A]+" bis "+J[B]:J[B]}, Mio. €</text>`)}
  const f=root.activeElement?.closest?.("#main [data-id]")?.dataset.id;
  const cx=hy!=null&&hy>=A&&hy<=B?`<line x1="${sc.x(hy)}" x2="${sc.x(hy)}" y1="${T}" y2="${H-Bt}" stroke="#b5cdcb"/>`:"";
- $("main").innerHTML=`<defs><clipPath id="cp"><rect x="${x0-2}" y="0" width="${x1-x0+3}" height="${H}"/></clipPath></defs>${planned}${g}${unit}${cx}<g clip-path="url(#cp)">${lines}</g>${dotsv}${ax}${labs}`;
+ $("main").innerHTML=`<defs><clipPath id="cp"><rect x="${x0-2}" y="0" width="${Math.max(0,x1-x0+3)}" height="${H}"/></clipPath></defs>${planned}${g}${unit}${cx}<g clip-path="url(#cp)">${lines}</g>${dotsv}${ax}${labs}`;
  if(f)$("main").querySelector(`[data-id="${f}"]`)?.focus()}
 // Zeitleiste mit zwei Griffen
 let drag=null;const cw=()=>$("strip").clientWidth/10;

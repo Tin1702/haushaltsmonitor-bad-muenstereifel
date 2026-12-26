@@ -104,7 +104,9 @@ function falten(id,titel,teile,offen){
 const faltPunkte=(host,id)=>host.querySelectorAll(".punkte li").forEach((li,n)=>falten(id+n,li.querySelector("h4"),[li.querySelector("p")]));
 /* Panel aus index.html: Überschrift bleibt, alles andere klappt */
 const faltPanel=(id,p,offen)=>{ if(!p||innerWidth>860) return; const h=p.querySelector("h3"); h.remove(); falten(id,h,[...p.children],offen); };
-const faltStil=r=>{ const s=document.createElement("style"); s.textContent=FALTCSS; r.append(s); };
+/* Auswahlknöpfe in den Grafiken: umbrechende Reihen werden auf dem Handy zu einzelnen Knöpfen */
+const SEGHANDY="@media screen and (max-width:860px){.seg{display:flex;flex-wrap:wrap;gap:6px;border:0;border-radius:0;overflow:visible}.seg button,.btn{border:1px solid #5a8a8b;border-radius:8px;min-height:44px;font-size:.95rem;padding:6px 13px}.basis,.cap{font-size:.84rem!important}.lite .seg button{border-color:var(--tot,#5a8a8b)}}@media screen and (min-width:385px) and (max-width:860px){.years button,.years small,.hist div{font-size:.8rem!important}}";
+const faltStil=r=>{ const s=document.createElement("style"); s.textContent=FALTCSS+SEGHANDY; r.append(s); };
 function faltZeit(host){
   const r=host.shadowRoot, q=i=>r.getElementById(i); if(q("alleP")) return; faltStil(r);
   const s=document.createElement("style"); s.textContent=`#alleP{display:none}@media screen and (max-width:680px){#pick:not(.auf) button[aria-pressed=false]{display:none}#alleP{display:block;margin:12px 0}}`; r.append(s);
@@ -327,7 +329,8 @@ function wGlossar(el){
     hell:`<div class="gsuche"><label for="gQ">Alle Begriffe durchsuchen</label><input id="gQ" type="search" placeholder="Begriff"></div><dl class="gloss" id="gList"></dl>`});
   const zeig=w=>{ el.querySelectorAll(".gw").forEach(x=>x.setAttribute("aria-pressed",x.dataset.w===w)); $id("gkT").innerHTML=`<h3>${esc(w)}</h3><p>${esc(GLOSS[w])}</p>`; };
   el.querySelector(".gk").onclick=e=>{ const x=e.target.closest(".gw"); if(x) zeig(x.dataset.w); };
-  const ks=Object.keys(GLOSS).sort((a,c)=>a.localeCompare(c,"de")), mal=()=>{ const q=norm($id("gQ").value); $id("gList").innerHTML=ks.filter(k=>!q||norm(k+" "+GLOSS[k]).includes(q)).map(k=>`<div><dt>${esc(k)}</dt><dd>${esc(GLOSS[k])}</dd></div>`).join("")||"<p>Kein Begriff gefunden.</p>"; };
+  const ks=Object.keys(GLOSS).sort((a,c)=>a.localeCompare(c,"de")), mal=()=>{ const q=norm($id("gQ").value); $id("gList").innerHTML=ks.filter(k=>!q||norm(k+" "+GLOSS[k]).includes(q)).map((k,_,A)=>amHandy()?`<details${A.length<3?" open":""}><summary>${esc(k)}</summary><p>${esc(GLOSS[k])}</p></details>`:`<div><dt>${esc(k)}</dt><dd>${esc(GLOSS[k])}</dd></div>`).join("")||"<p>Kein Begriff gefunden.</p>"; };
+  if(amHandy()) $id("gList").outerHTML='<div class="gloss" id="gList"></div>';
   const g0=hashTeil(); $id("gQ").oninput=mal; if(GLOSS[g0]) $id("gQ").value=g0; mal(); zeig(GLOSS[g0]?g0:"Fehlbetrag"); if(GLOSS[g0]&&!el.querySelector(`.gw[data-w="${CSS.escape(g0)}"]`)) spaeter(()=>$id("gQ").scrollIntoView({block:"start"}));
 }
 
@@ -414,4 +417,62 @@ function wEuro(el){
   $id("euG").oninput=e=>{ ziel=+e.target.value; zielZeigen(); }; $id("euA").onclick=spielen; $id("euW").onclick=()=>{ alle=!alle; liste(); };
   $id("euL").onclick=e=>{ const b=e.target.closest("button"); if(!b) return; nimm(b.dataset.n); $id("euL").querySelector("[aria-pressed=true]")?.focus({preventScroll:true}); };
   const ro=new ResizeObserver(()=>{ if(!cv.isConnected) return ro.disconnect(); malen(); karte(); }); ro.observe(cv); alles(true); document.fonts?.ready.then(()=>cv.isConnected&&t===1&&malen());
+}
+/* Handy (bis 860 px Breite): Suche im Kopf, Menü als Blatt, Tabellen als Karten, lange Texte zum Aufklappen.
+   handy(v,el) läuft nach jedem Seitenaufbau (Aufruf im Router von index.html). Am Computer ändert sich nichts. */
+const amHandy=()=>matchMedia("screen and (max-width:860px)").matches;
+
+/* ============ Suche im Kopf ============ */
+function suchBlatt(auf){
+  const b=$id("suchBlatt"), k=$id("suchBtn"); if(!b) return; if(auf==null) auf=b.hidden;
+  if(auf){ openMenu(false); if(!b.dataset.an){ b.dataset.an=1; sucheEin($id("sucheHandy"),true); } }
+  b.hidden=!auf; k.setAttribute("aria-expanded",auf); k.setAttribute("aria-label",auf?"Suche schließen":"Suchen"); document.documentElement.classList.toggle("blatt",auf||!!document.querySelector(".nav.open"));
+  if(auf) b.querySelector("input").focus();
+}
+document.addEventListener("keydown",e=>{ const b=$id("suchBlatt"); if(e.key==="Escape"&&b&&!b.hidden&&!b.querySelector("[role=listbox]:not([hidden])")){ suchBlatt(false); $id("suchBtn").focus(); } });
+document.addEventListener("click",e=>{ if(e.target.closest("#suchBlatt a")) suchBlatt(false); });
+
+/* ============ Tabellen als Karten ============
+   Jede Zeile wird ein Block: oben der Name, darunter die Werte mit ihrer Spaltenüberschrift. Sortierbare Spalten
+   bekommen ein Auswahlfeld, lange Tabellen zeigen zuerst 8 Zeilen. */
+const KT_ZEILEN=8;
+function karten(w){
+  const t=w.querySelector("table"); if(!t||!t.tHead||!t.tBodies.length||t.tBodies[0].dataset.kt) return;
+  const kopf=[...t.tHead.rows].at(-1); if(kopf.cells.length<4&&!(w.clientWidth&&t.scrollWidth>w.clientWidth+1)) return;
+  t.tBodies[0].dataset.kt=1; w.classList.add("kt");
+  const L=[...kopf.cells].map(c=>c.innerHTML.replace(/<br[^>]*>/g," ").replace(/<[^>]+>/g,"").replace(/\s+/g," ").trim());
+  const erste=[...kopf.cells].findIndex(c=>getComputedStyle(c).display!=="none");
+  for(const b of t.tBodies) for(const r of b.rows){ if(r.cells.length===1&&r.cells[0].colSpan>1){ r.classList.add("kt-voll"); continue; }
+    let i=0; for(const c of r.cells){ c.dataset.l=L[i]||""; const wort=c.classList.contains("l"); c.classList.toggle("kt-name",i===erste||(wort&&/^(Maßnahme|Posten|Konto|Kennzahl)$/.test(L[i]))); c.classList.toggle("kt-wort",wort&&!c.classList.contains("kt-name")); if(!c.textContent.trim()) c.classList.add("kt-leer"); i+=c.colSpan; } }
+  /* Zehn Jahre mit kurzen Zahlen passen in zwei Reihen zu fünf Werten */
+  const Q=[...t.tBodies[0].querySelectorAll("td:not(.l)")]; w.classList.toggle("kt-eng",L.length>=9&&Q.every(c=>c.textContent.trim().length<=7)&&/^\d{4}/.test(L.at(-1)));
+  /* Sortieren */
+  w.previousElementSibling?.classList.contains("kt-sort")&&w.previousElementSibling.remove();
+  const S=[...kopf.cells].filter(c=>c.dataset.s!=null&&typeof c.onclick==="function");
+  if(S.length){ const l=document.createElement("label"), s=document.createElement("select"); l.className="kt-sort"; l.append("Sortieren nach",s);
+    const an=S.find(c=>/ending/.test(c.getAttribute("aria-sort")||"")); s.innerHTML=(an?"":"<option value=''>wie im Haushaltsplan</option>")+S.map((c,i)=>`<option value="${i}"${c===an?" selected":""}>${esc(L[c.cellIndex])}</option>`).join(""); s.onchange=()=>{ if(s.value!=="") S[+s.value].onclick(); }; w.before(l); }
+  /* Kürzen */
+  w.nextElementSibling?.classList.contains("kt-mehr")&&w.nextElementSibling.remove();
+  const Z=[...t.tBodies].flatMap(b=>[...b.rows]).filter(r=>!r.classList.contains("kt-voll")); let n=KT_ZEILEN;
+  if(Z.length>n+3){ const b=document.createElement("button"); b.type="button"; b.className="kt-mehr";
+    const setz=()=>{ Z.forEach((r,i)=>r.classList.toggle("kt-zu",i>=n&&!r.classList.contains("sel"))); const o=Z.length-n; b.hidden=o<=0; b.textContent=`${Math.min(24,o)} weitere zeigen (noch ${nf0.format(o)})`; }; b.onclick=()=>{ n+=24; setz(); }; setz(); w.after(b); }
+}
+let ktRaf=0; const ktWacht=new MutationObserver(()=>{ if(!ktRaf) ktRaf=requestAnimationFrame(()=>{ ktRaf=0; if(amHandy()) document.querySelectorAll("#view .tbl-wrap").forEach(karten); }); });
+
+/* ============ Aufklappen je Seite ============ */
+const alsFalt=(id,h,offen)=>{ if(!h||h.closest(".falt-k")) return; const T=[]; for(let n=h.nextElementSibling;n&&!/^H[23]$/.test(n.tagName);n=n.nextElementSibling) T.push(n); falten(id,h,T,offen); };
+const HANDY={
+  start(el){ const k=el.querySelector(".f-kreis ul"); if(k) falten("h-kreis","Alle elf Kommunen zeigen",[k]);
+    el.querySelectorAll(".jahre span").forEach(s=>s.textContent="’"+s.textContent.slice(2)); },
+  cockpit(el){ faltPunkte(el,"h-ck"); },
+  ruecklage(el){ el.querySelectorAll(".zwei h3").forEach((h,i)=>alsFalt("h-rk"+i,h)); },
+  hsk(el){ [...el.querySelectorAll(".hellteil .panel:not([hidden])")].forEach((p,n)=>faltPanel("h-hs"+n,p,!!hashTeil()&&n===0)); },
+  quellen(el){ el.querySelectorAll(".hellteil h3").forEach((h,i)=>alsFalt("h-qu"+i,h,i===0)); }
+};
+function handy(v,el){
+  suchBlatt(false); document.documentElement.classList.remove("blatt");
+  const m=$id("moreBtn"); if(m) m.classList.toggle("hier",!document.querySelector("#bottombar [aria-current]"));
+  ktWacht.disconnect(); if(!amHandy()) return;
+  if(HANDY[v]) HANDY[v](el);
+  el.querySelectorAll(".tbl-wrap").forEach(karten); ktWacht.observe(el,{childList:true,subtree:true});
 }

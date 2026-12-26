@@ -5,7 +5,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Unabhängige, verständliche Auswertung der Haushaltspläne 2023–2027 der Stadt Bad Münstereifel: Einnahmen, Ausgaben, Steuern, Investitionen und besondere Fälle wie das eifelbad.">
-<meta name="theme-color" content="#1d5f63">
+<meta name="theme-color" content="#123c41">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta property="og:type" content="website">
@@ -511,6 +511,72 @@ button.los{margin-top:18px;border:1.5px solid #ffd98a;color:#ffd98a;background:n
 @media(max-width:899px){.eu{grid-template:"w" "k" "l"/minmax(0,1fr)}.eu-k{margin-top:16px}.eu-k svg{max-width:560px}.eu-bsp ol{grid-template-columns:repeat(2,minmax(0,1fr))}.eu-b canvas{height:330px}.eu-f{flex-direction:column;align-items:flex-start}}
 @media(max-width:620px){.eu-bsp ol{grid-template-columns:minmax(0,1fr);gap:20px}.eu-li button{grid-template-columns:minmax(0,1fr) auto}.eu-li i{grid-column:1/-1;grid-row:2;height:9px}}
 @media print{.eu-k .o.on{stroke:#174c50!important;filter:none!important}.eu-k text{fill:#000!important;stroke:#fff!important}.eu-k svg{max-width:420px}.eu-r,.eu-b,.eu-ziel,.eu-li~.mehrdetail{display:none!important}.eu-bsp li,.punkte li,.eu-zahl{break-inside:avoid}}
+/* ============ Handy ============ */
+.such-btn,#suchBlatt,.nur-handy{display:none}.kt-sort,.kt-mehr{display:none}
+@media screen and (max-width:860px){
+  :root{--unten:calc(58px + env(safe-area-inset-bottom,0px));--oben:calc(49px + env(safe-area-inset-top,0px))}
+  html.blatt{overflow:hidden}html,body{background:#123c41}#inhalt{background:var(--bg,#f2f5f4)}
+  /* Kopf */
+  body .nav{background:#123c41;color:#f3f7f5;border-bottom:1px solid #2c5d62;padding:env(safe-area-inset-top,0px) max(8px,env(safe-area-inset-right,0px)) 0 max(16px,env(safe-area-inset-left,0px))}
+  .nav .bar{height:48px;display:flex;align-items:center;justify-content:space-between}
+  .nav a.brand,.nav a.brand:hover{color:#f3f7f5;background:none;padding:0;min-height:44px;display:flex;align-items:center;gap:10px;border-radius:6px}.nav .brand h1{color:#f3f7f5;font-size:1.06rem}.brand .logo{width:30px;height:30px}.brand .logo rect{fill:#ffd98a}.brand .logo path{fill:#123c41}
+  .menu-btn{display:none}.such-btn{display:grid;place-items:center;width:48px;height:48px;border:0;background:none;color:#f3f7f5;cursor:pointer;border-radius:8px}.such-btn svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+  .such-btn .x{display:none}.such-btn[aria-expanded=true] .x{display:block}.such-btn[aria-expanded=true] .l{display:none}
+  .nav :focus-visible,.bottombar :focus-visible,#suchBlatt :focus-visible{outline:2px solid #ffd98a;outline-offset:-2px}
+  #suchBlatt:not([hidden]){display:block;position:fixed;inset:var(--oben) 0 var(--unten);z-index:24;background:#123c41;color:#f3f7f5;padding:14px 16px;overflow:auto;overscroll-behavior:contain}
+  #suchBlatt h2{font-size:1rem;margin:22px 0 4px;color:#ffd98a}#suchBlatt .wort{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}#suchBlatt .wort a{display:inline-flex;align-items:center;min-height:44px;padding:4px 16px;border:1px solid #5a8a8b;border-radius:22px;color:#f3f7f5;text-decoration:none}
+  #suchBlatt .suche{max-width:none}#suchBlatt .suche ul{color:var(--ink);max-height:calc(100dvh - var(--oben) - var(--unten) - 90px)}
+  /* Leiste unten */
+  .bottombar{background:#123c41;border-top:1px solid #2c5d62;padding-block:3px calc(3px + env(safe-area-inset-bottom,0px))}
+  .bottombar a,.bottombar button{color:#bfd6d3;font-size:.8rem;gap:3px;min-height:52px;font-family:inherit;padding-inline:0}.bottombar .ic{width:23px;height:23px}
+  .bottombar [aria-current=page],.bottombar [aria-expanded=true],.bottombar .hier{color:#ffd98a;font-weight:650}
+  /* Menü als Blatt */
+  body .nav.open{position:fixed;inset:0 0 var(--unten);height:auto;max-height:none;overflow:auto;overscroll-behavior:contain;z-index:24;display:block;border:0;padding-bottom:20px}.nav.open~main{margin-top:var(--oben)}
+  .nav.open ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 8px;padding:0;margin:0 0 0 -8px}
+  .nav .grp{grid-column:1/-1;color:#ffd98a;font:680 .95rem/1.3 var(--f-display);text-transform:none;letter-spacing:0;padding:14px 8px 4px;border:0}
+  .nav ul a,.nav ul a:hover{display:flex;align-items:center;gap:9px;min-height:44px;padding:4px 8px;color:#f3f7f5;background:none;font-size:.95rem;line-height:1.2;border-radius:8px}.nav ul a .ic{flex:none;color:#8fe0d6;width:20px;height:20px}
+  .nav ul a[aria-current=page]{background:#ffd98a;color:#14302f;font-weight:650}.nav ul a[aria-current=page] .ic{color:#14302f}
+  .nav.open .mode{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:center;padding:12px 8px 6px 0}.nav .mode>span{color:#d5e4e1;font-size:.9rem}.nav .mode .seg{border-color:#5a8a8b;background:none}.nav .mode .seg button{min-height:42px;background:none;color:#f3f7f5;font-size:.92rem;flex:1}.nav .mode .seg [aria-pressed=true]{background:#ffd98a;color:#14302f;font-weight:650}
+  .nav.open .foot{display:flex;flex-wrap:wrap;gap:8px;padding:18px 8px 0 0;margin-top:14px;border-top:1px solid #2c5d62;color:#bfd6d3;font-size:.84rem;line-height:1.5}.nav .foot>span{flex:1 0 100%}.nav .foot a{color:#ffd98a;padding:0;font-size:inherit}.nav .foot .foot-links{display:none}
+  .nav .foot .theme-btn,.nav .foot .nur-handy{display:inline-flex;align-items:center;min-height:44px;padding:6px 16px;border:1px solid #5a8a8b;border-radius:8px;background:none;color:#f3f7f5;font:inherit;font-size:.92rem;order:-1;cursor:pointer}
+  /* Seitenende */
+  body[data-view] main{padding-bottom:0}body[data-view] .tools-row{display:none}
+  .tief nav{display:none}body[data-view] .tief{padding:26px 20px calc(var(--unten) + 22px)}.tief .innen{padding-inline:0}.tief>div.innen{display:block}.tief h3{font-size:1.25rem;margin:0 0 6px}.tief h3 br{display:none}.tief .innen>div>p{font-size:.95rem;margin:0 0 14px}.tief .knopf{margin:0 8px 0 0}
+  .tief .nur-handy{display:inline-flex;align-items:center;min-height:48px;padding:8px 18px;border:1px solid #5a8a8b;border-radius:8px;background:none;color:#f3f7f5;font:600 1rem/1.2 var(--f-body,inherit);cursor:pointer}.tief .fuss{font-size:.84rem;margin-top:22px;padding-top:16px;border-top:1px solid #2c5d62}
+  /* Seitenwahl oben */
+  .leiste{padding-top:8px;gap:2px;-webkit-mask:linear-gradient(90deg,transparent,#000 18px calc(100% - 30px),transparent);mask:linear-gradient(90deg,transparent,#000 18px calc(100% - 30px),transparent)}.leiste a{padding:11px 14px;font-size:.95rem}
+  .unterseite .bh{padding-top:14px}.bh-text h2{font-size:1.8rem}.bh-text p{font-size:1.02rem;line-height:1.5}
+  /* Mindestgrößen */
+  .weiter{display:inline-flex;align-items:center;min-height:44px}.hellteil .small,.hellteil small,.hellteil .note,.hellteil .muted.small{font-size:.86rem}.hellteil .seg{display:flex;width:100%}.hellteil .seg button{flex:1 1 auto;min-height:44px;font-size:.92rem;padding-inline:8px}.nseg button,.reiter a{min-height:46px}
+  .hellteil .controls select,.hellteil .filter select,.hellteil .filter input,.hellteil input[type=search],.nacht select{min-height:48px;font-size:1rem}
+  .hellteil button:not(.falt-k>button):not(.seg button),.csvz{min-height:44px}.csvz{display:inline-flex;align-items:center}
+  .hellteil{padding-block:26px 30px}.hellteil>.innen{gap:26px;padding-block:0}.hellteil h3.abschnitt{font-size:1.35rem}
+  .zreihe{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 18px}.zreihe b{font-size:1.45rem}.zreihe span{font-size:.92rem;line-height:1.3}.zreihe>div:last-child:nth-child(odd){grid-column:1/-1}
+  .fa-zahlen{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 16px}
+  .hellteil .controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;width:100%}.hellteil .controls>*{min-width:0;width:100%}.hellteil .controls select,.hellteil .controls input{width:100%;min-width:0}.hellteil .controls>.seg,.hellteil .controls>:only-child{grid-column:1/-1}
+  /* Tabellen als Karten */
+  .tbl-wrap.kt{max-height:none!important;overflow:visible;border:0;background:none;border-radius:0}.kt,.kt table,.kt tbody,.kt tbody tr:not(.sel),.kt tbody td{background:none!important}.kt table,.kt tbody{display:block;width:100%;min-width:0}.kt thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .kt tbody tr{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:8px 12px;padding:14px 0;border-top:1px solid var(--line-strong);background:none}.kt tbody tr[hidden],.kt tbody tr.kt-zu{display:none}.kt tr.kt-voll{display:block}.kt tr.kt-voll[hidden]{display:none}
+  .kt tbody tr td,.kt tbody tr td.l{display:block;position:static;min-width:0!important;width:auto;max-width:none;padding:0!important;border:0;text-align:left;background:none;white-space:normal;font-size:.98rem;line-height:1.35;font-variant-numeric:tabular-nums}
+  .kt td::before{content:attr(data-l);display:block;color:var(--ink-3);font-size:.82rem;font-weight:400;line-height:1.3}.kt td.kt-name{grid-column:1/-1;font-size:1.02rem;font-weight:600}.kt td.kt-name::before,.kt td.kt-voll::before{display:none}.kt td.kt-name .small{font-weight:400;font-size:.86rem}.kt td.kt-wort{grid-column:span 2}.kt td.kt-leer{display:none!important}
+  .kt tr.sel{background:var(--accent-soft);margin-inline:-12px;padding-inline:12px}
+  #dT td:nth-child(2),#kTbl td:nth-child(2){display:none!important}#hTbl td:first-child{display:none!important}
+  .kt-sort{display:grid;gap:4px;font-weight:600;font-size:.92rem;margin:12px 0}.kt-sort select{min-height:48px;font:inherit;font-weight:400;font-size:1rem;border:1px solid var(--line-strong);border-radius:8px;background:var(--surface);color:var(--ink);padding:0 12px}
+  .kt-mehr:not([hidden]){display:block;width:100%;min-height:48px;margin:4px 0 10px;border:1.5px solid var(--accent);border-radius:8px;background:none;color:var(--accent);font:600 1rem/1.2 inherit;cursor:pointer}
+  /* Start */
+  .felder{gap:12px}.felder article{padding:20px 18px}.f-themen ul{display:flex;flex-wrap:wrap;gap:8px;columns:auto}.f-themen li{padding:0;border:0}.f-themen li a{display:inline-flex;align-items:center;min-height:44px;padding:4px 15px;border:1px solid var(--line-strong);border-radius:22px;font-size:.95rem;text-decoration:none}
+  .jahre b,.jahre span{font-size:.8rem}.jahre{gap:3px}
+  .fa-wahl{grid-template-columns:minmax(0,1fr)}.fa-wahl select{width:100%;min-width:0}.kk text{font-size:37px;letter-spacing:-.02em}.kk .w{font-size:40px}
+  .kt.kt-eng tbody tr{align-items:end;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px 6px}.kt.kt-eng tbody td:not(.kt-name){font-size:.95rem}
+  .filter label{font-size:.88rem}.tablebtn,.legend{font-size:.88rem}.falt-k h3{font-size:1.2rem}
+  /* Begriffe */
+  #gList details{border-top:1px solid var(--line)}#gList summary{display:flex;align-items:center;justify-content:space-between;min-height:48px;font:650 1.05rem/1.3 var(--f-display);cursor:pointer;list-style:none}#gList summary::-webkit-details-marker{display:none}#gList summary::after{content:"+";font:400 1.5rem/1 var(--f-body);padding-inline:12px 6px}#gList [open]>summary::after{content:"−"}#gList p{margin:0 0 14px;color:var(--ink-2)}
+  .gw{min-height:44px}.gk-t{gap:0 16px}#gList>div{padding:12px 0}
+  .po-alt .prod-list{display:none}
+}
+@media screen and (max-width:379px){.kt.kt-eng tbody td:not(.kt-name){font-size:.86rem}.kt.kt-eng td::before{font-size:.78rem}}
+@media screen and (max-width:345px){.nav.open ul{grid-template-columns:minmax(0,1fr)}.nav .brand h1{font-size:1rem}}
+@media screen and (max-height:430px) and (max-width:860px){:root{--unten:calc(46px + env(safe-area-inset-bottom,0px))}.bottombar a,.bottombar button{min-height:40px;flex-direction:row;gap:7px}}
 
 /* Druckfassung */
 @media print{
@@ -539,12 +605,12 @@ button.los{margin-top:18px;border:1.5px solid #ffd98a;color:#ffd98a;background:n
 <a class="sprung" href="#inhalt" id="sprung">Zum Inhalt springen</a>
 <div class="app">
   <nav class="nav" aria-label="Ansichten">
-    <div class="bar"><a class="brand" id="brand" href="#start" aria-label="Haushaltsmonitor Bad Münstereifel, zur Startseite"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="var(--accent)"/><path d="M6 29V6h4v4h4V6h4v4h4V6h4v23h-6v-7.5a4 4 0 0 0-8 0V29zM14.5 12.5h3v4h-3z" fill="var(--accent-ink)" fill-rule="evenodd" transform="translate(16 16.5) scale(.82) translate(-16 -17.5)"/></svg><span class="bt"><small>Bad Münstereifel</small><h1>Haushaltsmonitor</h1><em>unabhängig · nicht amtlich</em></span></a><button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="navlist">Menü</button></div>
+    <div class="bar"><a class="brand" id="brand" href="#start" aria-label="Haushaltsmonitor Bad Münstereifel, zur Startseite"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="var(--accent)"/><path d="M6 29V6h4v4h4V6h4v4h4V6h4v23h-6v-7.5a4 4 0 0 0-8 0V29zM14.5 12.5h3v4h-3z" fill="var(--accent-ink)" fill-rule="evenodd" transform="translate(16 16.5) scale(.82) translate(-16 -17.5)"/></svg><span class="bt"><small>Bad Münstereifel</small><h1>Haushaltsmonitor</h1><em>unabhängig · nicht amtlich</em></span></a><button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="navlist">Menü</button><button class="such-btn" id="suchBtn" type="button" aria-label="Suchen" aria-expanded="false" aria-controls="suchBlatt"><svg class="l" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.4-4.4"/></svg><svg class="x" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg></button></div>
     <div class="mode"><span>Wie viel Detail?</span><div class="seg" role="group" aria-label="Wie viel Detail?" id="modeSeg"><button type="button" data-m="einfach">Einfach</button><button type="button" data-m="experte">Erweitert</button></div></div>
     <ul id="navlist"></ul>
     <div class="foot">
       <span class="ki-foot">KI-gestützte Analyse. Angaben ohne Gewähr; maßgeblich ist der Haushaltsplan der Stadt.</span>
-      <button class="theme-btn" id="themeBtn" type="button">Darstellung: System</button>
+      <button class="theme-btn" id="themeBtn" type="button">Darstellung: System</button><button class="nur-handy" id="teilenHandy" type="button">Seite teilen</button>
       <span>Quelle: Haushaltspläne 2023–2027 (2027 = Entwurf vom 02.11.2026), Jahresabschlüsse 2022–2024</span>
       <span class="foot-links"><a href="#impressum">Impressum</a> · <a href="#impressum">Datenschutz</a></span>
     </div>
@@ -554,6 +620,7 @@ button.los{margin-top:18px;border:1.5px solid #ffd98a;color:#ffd98a;background:n
     <button class="tool-btn" id="printBtn" type="button"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 9V3h10v6M7 17H4v-7a1 1 0 0 1 1-1h14a1 1 0 0 1 1 1v7h-3M7 14h10v7H7z"/></svg>Drucken</button></div>
   <div class="wrap" id="view"><div class="loading">Daten werden geladen …</div></div></main>
 </div>
+<div id="suchBlatt" role="dialog" aria-label="Suche" hidden><div id="sucheHandy"></div><h2>Oft gesucht</h2><div class="wort"><a href="#faelle/bad">eifelbad</a><a href="#werkstatt/grundsteuer">Grundsteuer</a><a href="#faelle/kita">Kitas</a><a href="#investitionen">Hochwasserschutz</a></div></div>
 <nav class="bottombar" id="bottombar" aria-label="Schnellzugriff"></nav>
 
 <script src="chart.umd.js"></script>
@@ -592,8 +659,8 @@ const NAVT = {start:"Start",stadt:"Stadt und Dörfer",euroidee:"Die 1-€-Idee",
 const MENUE = [["Überblick",["start","geldfluss","werkstatt","stadt","euroidee"]],["Vertiefen",["cockpit","entwicklung","ruecklage","hsk","investitionen","personal","faelle","vergleich"]],["Nachschlagen",["produkte","daten","glossar","quellen","impressum"]]];
 const GROUPS = {einfach:MENUE,experte:MENUE};
 const ORDER = Object.fromEntries(Object.entries(GROUPS).map(([m,gs])=>[m,gs.flatMap(x=>x[1])]));
-const BOTTOM = {einfach:["start","geldfluss","faelle","werkstatt"],experte:["start","produkte","faelle","daten"]};
-const SHORT = {start:"Start",geldfluss:"Geldfluss",faelle:"Themen",werkstatt:"Ausgleichen",produkte:"Produkte",daten:"Daten"};
+const BOTTOM = {einfach:["start","geldfluss","werkstatt","stadt"],experte:["start","produkte","faelle","daten"]};
+const SHORT = {start:"Start",geldfluss:"Geldfluss",faelle:"Themen",werkstatt:"Ausgleichen",stadt:"Dörfer",produkte:"Produkte",daten:"Daten"};
 const SITE = "https://tin1702.github.io/haushaltsmonitor-bad-muenstereifel/";
 const ICONS = {
   start:'<path d="M3 11 12 4l9 7v8.5a1.5 1.5 0 0 1-1.5 1.5H15v-6H9v6H4.5A1.5 1.5 0 0 1 3 19.5z"/>',
@@ -723,8 +790,8 @@ function nav(){
   document.getElementById("navlist").innerHTML=GROUPS[MODE].map(([gn,ids])=>`<li class="grp">${gn}</li>`+ids.map(li).join("")).join("")+(order.includes(v)?"":`<li class="grp">Aktuelle Seite</li>`+li(v));
   document.getElementById("brand").setAttribute("href","#"+order[0]);
   document.getElementById("bottombar").innerHTML=BOTTOM[MODE].map(id=>`<a href="#${id}" ${id===v?'aria-current="page"':""}>${icon(id)}<span>${SHORT[id]}</span></a>`).join("")
-    +`<button type="button" id="moreBtn" aria-expanded="false" aria-controls="navlist"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>Mehr</span></button>`;
-  document.getElementById("moreBtn").onclick=()=>{ openMenu(true); window.scrollTo(0,0); };
+    +`<button type="button" id="moreBtn" aria-expanded="false" aria-controls="navlist"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>Menü</span></button>`;
+  document.getElementById("moreBtn").onclick=()=>{ suchBlatt(false); openMenu(); };
   document.querySelector(".nav").classList.remove("open"); document.getElementById("menuBtn").setAttribute("aria-expanded","false");
   killCharts(); grafikWeg();
   const el=document.getElementById("view");
@@ -738,6 +805,7 @@ function nav(){
   RENDER[v](el);
   if(MODE==="experte"){ const x=VIEWS.find(y=>y[0]===v), h2=el.querySelector("h2"); if(x&&x[1]&&x[3]&&h2&&v!=="start") h2.textContent=x[3]; }
   document.title=(v==="start"?"":NAVT[v]+" · ")+"Haushaltsmonitor Bad Münstereifel";
+  handy(v,el);
   window.scrollTo(0,0);
 }
 
@@ -1130,7 +1198,7 @@ function massHSK(body,M){
     <tr><td class="l"><b>Summe</b></td><td></td>${[0,1,2].map(i=>`<td><b>${teur(H.reduce((a,h)=>a+h.w27[i],0))}</b></td>`).join("")}<td><b>${teur(t27)}</b></td><td><b>${teur(t26)}</b></td><td><b>${sgn(t27-t26)}</b></td><td><b>${teur(t25)}</b></td><td></td></tr></tbody></table></div>
     <p class="note">Quelle: Maßnahmenlisten der HSK-Fortschreibungen in den Haushalten 2025, 2026 und 2027. „Höher“ heißt: die Maßnahme soll mehr zur Konsolidierung beitragen als im HSK 2026 angenommen.</p></section>`;
   yUnit="mio";
-  mk("cHskChg",{type:"bar",data:{labels:chg.map(h=>h.nr+" "+(h.name.length>32?h.name.slice(0,31)+"…":h.name)),datasets:[{label:"Veränderung ggü. HSK 2026",data:chg.map(h=>s(h,"w27")-s(h,"w26")),backgroundColor:chg.map(h=>s(h,"w27")-s(h,"w26")>=0?css("--pos"):css("--neg")),borderRadius:4,barPercentage:.75}]},
+  mk("cHskChg",{type:"bar",data:{labels:chg.map(h=>amHandy()?(h.name.length>21?h.name.slice(0,20)+"…":h.name):h.nr+" "+(h.name.length>32?h.name.slice(0,31)+"…":h.name)),datasets:[{label:"Veränderung ggü. HSK 2026",data:chg.map(h=>s(h,"w27")-s(h,"w26")),backgroundColor:chg.map(h=>s(h,"w27")-s(h,"w26")>=0?css("--pos"):css("--neg")),borderRadius:4,barPercentage:.75}]},
     options:baseOpts({indexAxis:"y",interaction:{mode:"index",axis:"y",intersect:false},plugins:{legend:{display:false},tooltip:{backgroundColor:css("--surface"),titleColor:css("--ink"),bodyColor:css("--ink-2"),borderColor:css("--line-strong"),borderWidth:1,callbacks:{label:c=>" "+sgn(c.raw,mio)}}},scales:{x:{grid:{color:css("--line")},ticks:{color:css("--ink-3"),callback:mioTick}},y:{grid:{display:false},ticks:{color:css("--ink-2"),font:{size:11}}}}})});
   document.querySelectorAll("#mhTbl tr.click").forEach(tr=>tr.onclick=()=>{ document.querySelectorAll("#mhTbl tr.sel").forEach(x=>x.classList.remove("sel")); tr.classList.add("sel");  const d=document.querySelector(`#mhTbl tr[data-d="${tr.dataset.nr}"]`); d.hidden=!d.hidden; tr.classList.toggle("sel",!d.hidden); });
 }
@@ -1830,8 +1898,10 @@ function start(data,full){
 /* Ansicht einfach / Fachleute, Menü auf dem Handy */
 document.querySelectorAll("#modeSeg button").forEach(b=>b.onclick=()=>{ MODE=b.dataset.m; store("hm-mode",MODE); if(!D) return;
   nav(); });
-function openMenu(o){ const n=document.querySelector(".nav"); if(o==null) o=!n.classList.contains("open"); n.classList.toggle("open",o); document.getElementById("menuBtn").setAttribute("aria-expanded",o); const m=document.getElementById("moreBtn"); if(m) m.setAttribute("aria-expanded",o); }
+function openMenu(o){ const n=document.querySelector(".nav"); if(o==null) o=!n.classList.contains("open"); n.classList.toggle("open",o); document.documentElement.classList.toggle("blatt",o&&innerWidth<=860); if(o) n.scrollTop=0; document.getElementById("menuBtn").setAttribute("aria-expanded",o); const m=document.getElementById("moreBtn"); if(m) m.setAttribute("aria-expanded",o); }
 document.getElementById("menuBtn").onclick=()=>openMenu();
+document.getElementById("suchBtn").onclick=()=>suchBlatt();
+document.getElementById("teilenHandy").onclick=e=>{ const b=e.currentTarget; document.getElementById("shareBtn").click(); setTimeout(()=>{ const t=document.getElementById("toolMsg").textContent; if(t){ b.textContent=t; setTimeout(()=>b.textContent="Seite teilen",2500); } },250); };
 sucheEin(document.getElementById("suche"));
 document.getElementById("sprung").onclick=e=>{ e.preventDefault(); document.getElementById("inhalt").focus(); };
 /* Teilen und Drucken */
