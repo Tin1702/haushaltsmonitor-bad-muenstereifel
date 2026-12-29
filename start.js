@@ -82,9 +82,9 @@ function lichtBuehne(box,cv,beiOrt){
 
 /* Kopfleiste und Fuß der neu gestalteten Seiten */
 function kopfHTML(v){ const l=(id,t)=>`<a href="#${id}"${id===v?' aria-current="page"':""}>${t}</a>`; return `<header class="kopf"><a class="marke" href="#start"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 29V6h4v4h4V6h4v4h4V6h4v23h-6v-7.5a4 4 0 0 0-8 0V29zM14.5 12.5h3v4h-3z" fill="currentColor" fill-rule="evenodd"/></svg><span>Haushaltsmonitor<small>Bad Münstereifel, unabhängig und nicht amtlich</small></span></a>
-      <nav aria-label="Wichtige Seiten">${l("geldfluss","Geldfluss")}${l("werkstatt","Selbst ausgleichen")}${l("stadt","Stadt und Dörfer")}${l("daten","Datenbank")}<button type="button" id="alleSeiten" aria-controls="navlist">Alle Seiten</button></nav></header>`; }
+      <nav aria-label="Wichtige Seiten">${l("geldfluss","Geldfluss")}${l("werkstatt","Selbst ausgleichen")}${l("stadt","Stadt und Dörfer")}${l("daten","Datenbank")}<button type="button" id="alleSeiten" aria-controls="navlist"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Menü</button></nav></header>`; }
 function kopfAn(){ const b=document.getElementById("alleSeiten"); b.onclick=e=>{ e.stopPropagation(); openMenu(true); document.querySelector("#navlist a").focus(); }; }
-function tiefHTML(){ return `<section class="tief"><div class="innen"><div><h3>Sie brauchen es genauer?</h3><p>Alle Konten und Produkte aus fünf Haushalten, durchsuchbar, mit PDF-Seite als Beleg und als CSV.</p><a class="knopf" href="#daten">Datenbank öffnen</a><button type="button" class="nur-handy" onclick="openMenu(true)">Alle Seiten</button></div>
+function tiefHTML(){ return `<section class="tief"><div class="innen"><div><h3>Sie brauchen es genauer?</h3><p>Alle Konten und Produkte aus fünf Haushalten, durchsuchbar, mit PDF-Seite als Beleg und als CSV.</p><a class="knopf" href="#daten">Datenbank öffnen</a><button type="button" class="nur-handy" onclick="openMenu(true)">Menü</button></div>
     <nav aria-label="Alle Seiten">${MENUE.map(([g,ids])=>`<div><h4>${g}</h4>${ids.filter(i=>i!=="start").map(i=>`<a href="#${i}">${NAVT[i]}</a>`).join("")}</div>`).join("")}</nav></div>
     <p class="innen fuss">Grundlage ist der Entwurf vom 02.11.2026. Diese Auswertung wurde mit Hilfe künstlicher Intelligenz erstellt und kann Fehler enthalten. Maßgeblich ist der Haushaltsplan der Stadt. Karte: Gebäudereferenzen Geobasis NRW, Stadtgrenze © GeoBasis-DE / BKG.</p></section>`; }
 
@@ -156,6 +156,8 @@ function vStart(el){
   const reg=()=>{ const v=+$("mR").value, plus=gB*(v/hb-1), r=fb-plus; $("mO").textContent=nf0.format(v)+" v.H."; $("mB").style.width=Math.min(100,plus/fb*100)+"%"; $("mT").textContent=r>5e3?`Es fehlen noch ${nf2.format(r/1e6)} Mio. €`:"Rechnerisch ausgeglichen"; $("mH").textContent=v>hb?`Wer heute 480 € im Jahr zahlt, müsste dann ${nf0.format(480*v/hb)} € zahlen.`:"Schieben Sie den Regler nach rechts."; };
   $("mR").oninput=reg; reg();
 }
+/* Kopf bleibt am Computer beim Scrollen stehen (kopf.css); auf der Startseite wird er dabei undurchsichtig */
+{ const roll=()=>document.body.classList.toggle("gerollt",scrollY>8); addEventListener("scroll",roll,{passive:true}); }
 /* Menü auf der Startseite: liegt als Leiste über der Seite */
 document.addEventListener("click",e=>{ const n=document.querySelector(".nav"); if(innerWidth>860&&n.classList.contains("open")&&!n.contains(e.target)) openMenu(false); });
 document.addEventListener("keydown",e=>{ if(e.key==="Escape"&&document.querySelector(".nav.open")){ openMenu(false); const b=document.getElementById("alleSeiten"); if(b) b.focus(); } });

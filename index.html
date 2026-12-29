@@ -511,6 +511,17 @@ button.los{margin-top:18px;border:1.5px solid #ffd98a;color:#ffd98a;background:n
 @media(max-width:899px){.eu{grid-template:"w" "k" "l"/minmax(0,1fr)}.eu-k{margin-top:16px}.eu-k svg{max-width:560px}.eu-bsp ol{grid-template-columns:repeat(2,minmax(0,1fr))}.eu-b canvas{height:330px}.eu-f{flex-direction:column;align-items:flex-start}}
 @media(max-width:620px){.eu-bsp ol{grid-template-columns:minmax(0,1fr);gap:20px}.eu-li button{grid-template-columns:minmax(0,1fr) auto}.eu-li i{grid-column:1/-1;grid-row:2;height:9px}}
 @media print{.eu-k .o.on{stroke:#174c50!important;filter:none!important}.eu-k text{fill:#000!important;stroke:#fff!important}.eu-k svg{max-width:420px}.eu-r,.eu-b,.eu-ziel,.eu-li~.mehrdetail{display:none!important}.eu-bsp li,.punkte li,.eu-zahl{break-inside:avoid}}
+/* ============ Kopf mit Menü bleibt beim Scrollen stehen (über 860 px Breite, auch Handy quer und Tablet) ============ */
+@media screen and (min-width:861px){
+  :root{--kopf:64px;scroll-padding-top:calc(var(--kopf) + 8px)}
+  .kopf,.unterseite .kopf{position:fixed;inset:0 0 auto;height:var(--kopf);padding-block:0;z-index:40;background:#123c41;border-bottom:1px solid transparent;transition:background .2s,border-color .2s}
+  body[data-view="start"]:not(.gerollt) .kopf{background:none}.gerollt .kopf{border-color:#2c5d62}
+  .unterseite{padding-top:var(--kopf)}
+  .kopf #alleSeiten{display:inline-flex;align-items:center;gap:9px;min-height:44px;font-weight:650}.kopf #alleSeiten svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+  .wz-bild{top:calc(var(--kopf) + 14px);height:min(calc(100vh - var(--kopf) - 40px),820px)}.vk-info,.gk-text{top:calc(var(--kopf) + 18px)}
+}
+@media screen and (min-width:861px) and (max-width:899px){.wz-bild,.buehne{top:var(--kopf)}.wz-bild{height:auto}}
+@media screen and (min-width:861px) and (max-height:500px){:root{--kopf:52px}.kopf small{display:none}.kopf svg{width:28px;height:28px}}
 /* ============ Handy ============ */
 .such-btn,#suchBlatt,.nur-handy{display:none}.kt-sort,.kt-mehr{display:none}
 @media screen and (max-width:860px){
