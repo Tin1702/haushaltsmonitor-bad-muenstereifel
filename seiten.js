@@ -227,7 +227,7 @@ function wInvest(el){
   const c=document.createElement("div"); c.className="vollgrafik"; c.id="gInvest"; el.querySelector(".nacht").append(c); grafik(c,"investitionen");
   altTeil("alt",h=>massInv(h,D.mass),[".kpis",".findings"]);
   const nr=hashTeil(); faltPunkte(el,"i-p"); [...$id("alt").querySelectorAll(".panel:not([hidden])")].forEach((p,n)=>faltPanel("i-a"+n,p,nr&&p.querySelector("#mTbl")));
-  if(nr){ $id("mArt").value="all"; $id("mQ").value=nr; $id("mQ").oninput(); [400,1200].forEach(t=>setTimeout(()=>{ const q=$id("mQ"); if(q&&q.value===nr) q.closest(".panel").scrollIntoView({block:"start"}); },t)); }
+  if(nr){ $id("mArt").value="all"; $id("mQ").value=nr; $id("mQ").oninput(); if(ZIEL==null) [400,1200].forEach(t=>setTimeout(()=>{ const q=$id("mQ"); if(q&&q.value===nr) q.closest(".panel").scrollIntoView({block:"start"}); },t)); }
 }
 
 /* ============ Personal: eine Figur steht für eine volle Stelle ============ */
@@ -471,8 +471,34 @@ const HANDY={
 };
 function handy(v,el){
   suchBlatt(false); document.documentElement.classList.remove("blatt");
+  $id("seitenname").textContent=v==="start"?"":NAVT[v]; document.body.classList.toggle("titelweg",false);
   const m=$id("moreBtn"); if(m) m.classList.toggle("hier",!document.querySelector("#bottombar [aria-current]"));
   ktWacht.disconnect(); if(!amHandy()) return;
   if(HANDY[v]) HANDY[v](el);
   el.querySelectorAll(".tbl-wrap").forEach(karten); ktWacht.observe(el,{childList:true,subtree:true});
 }
+
+/* ============ „Zurück“ führt an die alte Stelle ============
+   Jeder Eintrag im Verlauf bekommt einen Schlüssel, zu dem die letzte Scrollhöhe gemerkt wird (nur in diesem Tab). */
+let ZIEL=null, ortKey="", zielRaf=0; const POS=(()=>{ try{ return JSON.parse(sessionStorage.getItem("hm-pos"))||{}; }catch(e){ return {}; } })();
+const zustand=history.replaceState.bind(history); history.replaceState=(s,t,u)=>zustand({...s,k:ortKey},t,u);
+const posSichern=()=>{ try{ sessionStorage.setItem("hm-pos",JSON.stringify(Object.fromEntries(Object.entries(POS).slice(-60)))); }catch(e){} };
+function ortWechsel(){
+  const k=history.state&&history.state.k; ZIEL=null;
+  if(k){ ortKey=k; if(POS[k]>0) ZIEL=POS[k]; } else { ortKey="o"+Date.now().toString(36)+Math.random().toString(36).slice(2,6); zustand({k:ortKey},""); }
+  posSichern(); nav();
+}
+function stelle(){
+  cancelAnimationFrame(zielRaf); if(ZIEL==null) return scrollTo(0,0);
+  const t0=performance.now(); let h=0, ruhe=t0;
+  const lauf=t=>{ if(ZIEL==null) return; const H=document.documentElement.scrollHeight; if(H!==h){ h=H; ruhe=t; }
+    scrollTo({top:ZIEL,behavior:"instant"}); if(t-t0>4000||(t-ruhe>700&&Math.abs(scrollY-ZIEL)<2)){ ZIEL=null; POS[ortKey]=scrollY; return; } zielRaf=requestAnimationFrame(lauf); };
+  lauf(t0);
+}
+for(const e of ["wheel","touchstart","pointerdown","keydown"]) addEventListener(e,()=>{ ZIEL=null; },{passive:true,capture:true});
+addEventListener("scroll",()=>{ if(ZIEL==null&&ortKey) POS[ortKey]=scrollY; document.body.classList.toggle("titelweg",scrollY>110); },{passive:true});
+addEventListener("pagehide",posSichern);
+if("scrollRestoration" in history) history.scrollRestoration="manual";
+
+/* ============ Menü am PC: der Knopf im Kopf öffnet und schließt ============ */
+function menueKnopf(o){ document.documentElement.classList.toggle("menue",o&&innerWidth>860); const b=$id("alleSeiten"); if(b){ b.setAttribute("aria-expanded",o); b.lastChild.textContent=o?"Schließen":"Menü"; } }

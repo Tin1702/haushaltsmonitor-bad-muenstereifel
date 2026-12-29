@@ -9,7 +9,7 @@ const RUECKLAGE={2007:94099145.38,2008:93704768.28,2009:90025748.37,2010:8027842
 const norm=s=>String(s||"").toLowerCase().replace(/ä/g,"ae").replace(/ö/g,"oe").replace(/ü/g,"ue").replace(/ß/g,"ss").replace(/[–—-]/g," ").replace(/\s+/g," ").trim();
 const hashTeil=()=>{ const h=location.hash.slice(1), i=h.indexOf("/"); if(i<0) return ""; try{ return decodeURIComponent(h.slice(i+1)); }catch(e){ return ""; } };
 const hashSetzen=(v,t)=>{ if(curView()===v) history.replaceState(null,"","#"+v+(t?"/"+encodeURIComponent(t).replace(/%3D/g,"=").replace(/%26/g,"&"):"")); };
-const spaeter=f=>setTimeout(f,80);
+const spaeter=f=>{ const zurueck=ZIEL!=null; setTimeout(()=>zurueck||f(),80); };
 const sanft=()=>matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth";
 
 /* ============ Suche über alle Inhalte ============ */
@@ -66,7 +66,7 @@ function sucheEin(host,gross){
   ul.onclick=e=>{ const l=e.target.closest("[data-i]"); if(l) los(+l.dataset.i); };
 }
 document.addEventListener("keydown",e=>{ if(e.key!=="/"||e.ctrlKey||e.metaKey||e.altKey||/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName)) return;
-  const i=[...document.querySelectorAll(".suche input")].find(x=>x.offsetParent); if(i){ e.preventDefault(); i.focus(); } });
+  const i=[...document.querySelectorAll(".suche input")].find(x=>x.offsetParent&&getComputedStyle(x).visibility!=="hidden"); if(i){ e.preventDefault(); i.focus(); } });
 
 /* ============ Stadt und Dörfer ============ */
 function vStadt(el){

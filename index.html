@@ -520,6 +520,28 @@ button.los{margin-top:18px;border:1.5px solid #ffd98a;color:#ffd98a;background:n
   .kopf #alleSeiten{display:inline-flex;align-items:center;gap:9px;min-height:44px;font-weight:650}.kopf #alleSeiten svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
   .wz-bild{top:calc(var(--kopf) + 14px);height:min(calc(100vh - var(--kopf) - 40px),820px)}.vk-info,.gk-text{top:calc(var(--kopf) + 18px)}
 }
+/* Suche im Kopf */
+.seitenname{display:none}@media screen{.nav .foot .ki-foot{color:inherit}}
+@media screen and (max-width:860px){.titelweg .brand h1{display:none}.titelweg .seitenname:not(:empty){display:block;font:700 1.06rem/1.2 var(--f-display);color:#f3f7f5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.titelweg .seitenname:empty{display:none}body[data-view="start"].titelweg .brand h1{display:block}}
+@media screen and (max-width:860px),print{#kopfSuche{display:none}}
+@media screen and (min-width:861px){
+  .tools-row #suche{display:none}.tools-row{justify-content:flex-end}
+  #kopfSuche{width:clamp(170px,17vw,260px);margin-inline:8px}#kopfSuche input{min-height:44px;background:#1d4f54;border-color:#5a8a8b;color:#f3f7f5;border-radius:8px}#kopfSuche input::placeholder{color:#d5e4e1;opacity:1}#kopfSuche>.ic{color:#ffd98a}
+  #kopfSuche ul{left:auto;right:0;width:min(460px,70vw);color:var(--ink)}body[data-view="start"]:not(.gerollt) #kopfSuche{visibility:hidden}
+  /* Menü: dunkles Blatt unter dem Kopf, alle Seiten auf einen Blick */
+  body[data-view] .nav{inset:var(--kopf) 0 auto 0;width:auto;height:auto;max-height:calc(100vh - var(--kopf));z-index:39;background:#123c41;color:#f3f7f5;border:0;border-bottom:1px solid #2c5d62;padding:26px clamp(20px,4vw,64px) 30px;display:grid;grid-template-columns:minmax(0,3.4fr) minmax(230px,1fr);gap:20px clamp(28px,4vw,64px);align-content:start;transform:translateY(-14px);opacity:0}
+  body[data-view] .nav.open{transform:none;opacity:1;transition:transform .18s,opacity .18s;box-shadow:0 30px 60px rgba(0,0,0,.35)}
+  .nav .bar{display:none}.nav #navlist{display:block;columns:3;column-gap:clamp(16px,2.4vw,40px);grid-row:1/span 2}.nav #navlist li{break-inside:avoid}
+  .nav #navlist .grp{break-before:column;break-after:avoid;color:#ffd98a;font:680 1.05rem/1.3 var(--f-display);text-transform:none;letter-spacing:0;padding:0 12px 10px}.nav #navlist .grp:first-child{break-before:auto}
+  .nav #navlist a{display:flex;align-items:center;gap:12px;min-height:44px;padding:4px 12px;border-radius:8px;color:#f3f7f5;font-size:1.02rem;line-height:1.25}.nav #navlist a:hover{background:#1d4f54}.nav #navlist a .ic{color:#8fe0d6;width:21px;height:21px}
+  .nav #navlist a[aria-current=page]{background:#ffd98a;color:#14302f;font-weight:650}.nav #navlist a[aria-current=page] .ic{color:#14302f}.nav :focus-visible{outline-color:#ffd98a}
+  .nav .mode{padding:0;gap:8px;font-size:.92rem;color:#d5e4e1}.nav .mode .seg{border-color:#5a8a8b;background:none}.nav .mode .seg button{min-height:44px;background:none;color:#f3f7f5;font-size:.95rem}.nav .mode .seg [aria-pressed=true]{background:#ffd98a;color:#14302f;font-weight:650}
+  .nav .foot{margin:0;padding:0;gap:12px;font-size:.84rem;line-height:1.5;color:#bfd6d3}.nav .foot a{display:inline;padding:0;color:#ffd98a;font-size:inherit}.nav .foot .theme-btn{order:-1;min-height:44px;background:none;border:1px solid #5a8a8b;border-radius:8px;color:#f3f7f5;font-size:.92rem;text-align:left;padding:6px 14px}
+  .menue body::after{content:"";position:fixed;inset:0;background:rgba(6,24,27,.6);z-index:38}.menue body .kopf,.menue body[data-view="start"]:not(.gerollt) .kopf{background:#123c41;border-color:#2c5d62}
+  .menue #alleSeiten path{d:path("M5 5l14 14M19 5L5 19")}
+}
+@media screen and (min-width:861px){.kopf nav a,.kopf small,#alleSeiten{white-space:nowrap}#kopfSuche input::-webkit-search-cancel-button{filter:brightness(0) invert(1)}}
+@media screen and (min-width:861px) and (max-width:1400px){.kopf small{display:none}}
 @media screen and (min-width:861px) and (max-width:899px){.wz-bild,.buehne{top:var(--kopf)}.wz-bild{height:auto}}
 @media screen and (min-width:861px) and (max-height:500px){:root{--kopf:52px}.kopf small{display:none}.kopf svg{width:28px;height:28px}}
 /* ============ Handy ============ */
@@ -616,7 +638,7 @@ button.los{margin-top:18px;border:1.5px solid #ffd98a;color:#ffd98a;background:n
 <a class="sprung" href="#inhalt" id="sprung">Zum Inhalt springen</a>
 <div class="app">
   <nav class="nav" aria-label="Ansichten">
-    <div class="bar"><a class="brand" id="brand" href="#start" aria-label="Haushaltsmonitor Bad Münstereifel, zur Startseite"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="var(--accent)"/><path d="M6 29V6h4v4h4V6h4v4h4V6h4v23h-6v-7.5a4 4 0 0 0-8 0V29zM14.5 12.5h3v4h-3z" fill="var(--accent-ink)" fill-rule="evenodd" transform="translate(16 16.5) scale(.82) translate(-16 -17.5)"/></svg><span class="bt"><small>Bad Münstereifel</small><h1>Haushaltsmonitor</h1><em>unabhängig · nicht amtlich</em></span></a><button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="navlist">Menü</button><button class="such-btn" id="suchBtn" type="button" aria-label="Suchen" aria-expanded="false" aria-controls="suchBlatt"><svg class="l" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.4-4.4"/></svg><svg class="x" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg></button></div>
+    <div class="bar"><a class="brand" id="brand" href="#start" aria-label="Haushaltsmonitor Bad Münstereifel, zur Startseite"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="var(--accent)"/><path d="M6 29V6h4v4h4V6h4v4h4V6h4v23h-6v-7.5a4 4 0 0 0-8 0V29zM14.5 12.5h3v4h-3z" fill="var(--accent-ink)" fill-rule="evenodd" transform="translate(16 16.5) scale(.82) translate(-16 -17.5)"/></svg><span class="bt"><small>Bad Münstereifel</small><h1>Haushaltsmonitor</h1><b class="seitenname" id="seitenname" aria-hidden="true"></b><em>unabhängig · nicht amtlich</em></span></a><button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="navlist">Menü</button><button class="such-btn" id="suchBtn" type="button" aria-label="Suchen" aria-expanded="false" aria-controls="suchBlatt"><svg class="l" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.4-4.4"/></svg><svg class="x" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg></button></div>
     <div class="mode"><span>Wie viel Detail?</span><div class="seg" role="group" aria-label="Wie viel Detail?" id="modeSeg"><button type="button" data-m="einfach">Einfach</button><button type="button" data-m="experte">Erweitert</button></div></div>
     <ul id="navlist"></ul>
     <div class="foot">
@@ -803,7 +825,7 @@ function nav(){
   document.getElementById("bottombar").innerHTML=BOTTOM[MODE].map(id=>`<a href="#${id}" ${id===v?'aria-current="page"':""}>${icon(id)}<span>${SHORT[id]}</span></a>`).join("")
     +`<button type="button" id="moreBtn" aria-expanded="false" aria-controls="navlist"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>Menü</span></button>`;
   document.getElementById("moreBtn").onclick=()=>{ suchBlatt(false); openMenu(); };
-  document.querySelector(".nav").classList.remove("open"); document.getElementById("menuBtn").setAttribute("aria-expanded","false");
+  document.querySelector(".nav").classList.remove("open"); document.documentElement.classList.remove("menue","blatt"); document.getElementById("menuBtn").setAttribute("aria-expanded","false");
   killCharts(); grafikWeg();
   const el=document.getElementById("view");
   el.innerHTML="";
@@ -817,7 +839,7 @@ function nav(){
   if(MODE==="experte"){ const x=VIEWS.find(y=>y[0]===v), h2=el.querySelector("h2"); if(x&&x[1]&&x[3]&&h2&&v!=="start") h2.textContent=x[3]; }
   document.title=(v==="start"?"":NAVT[v]+" · ")+"Haushaltsmonitor Bad Münstereifel";
   handy(v,el);
-  window.scrollTo(0,0);
+  stelle();
 }
 
 /* ============ Cockpit 2027 ============ */
@@ -1903,13 +1925,13 @@ function start(data,full){
   D=data; D.full=full; reindex();
   if(window.Chart){ Chart.defaults.font.family='"Public Sans","Segoe UI",system-ui,sans-serif'; if(document.fonts) document.fonts.ready.then(()=>charts.forEach(c=>{ try{c.update("none");}catch(e){} })); }
   if(noChart()) console.warn("Chart.js nicht geladen – Diagramme werden ausgeblendet.");
-  window.addEventListener("hashchange",nav); nav();
+  window.addEventListener("hashchange",ortWechsel); ortWechsel();
   if(!full && !/[?&]nofull/.test(location.search)) setTimeout(()=>loadFull().catch(()=>{}),600);
 }
 /* Ansicht einfach / Fachleute, Menü auf dem Handy */
 document.querySelectorAll("#modeSeg button").forEach(b=>b.onclick=()=>{ MODE=b.dataset.m; store("hm-mode",MODE); if(!D) return;
   nav(); });
-function openMenu(o){ const n=document.querySelector(".nav"); if(o==null) o=!n.classList.contains("open"); n.classList.toggle("open",o); document.documentElement.classList.toggle("blatt",o&&innerWidth<=860); if(o) n.scrollTop=0; document.getElementById("menuBtn").setAttribute("aria-expanded",o); const m=document.getElementById("moreBtn"); if(m) m.setAttribute("aria-expanded",o); }
+function openMenu(o){ const n=document.querySelector(".nav"); if(o==null) o=!n.classList.contains("open"); n.classList.toggle("open",o); document.documentElement.classList.toggle("blatt",o&&innerWidth<=860); if(o) n.scrollTop=0; menueKnopf(o); document.getElementById("menuBtn").setAttribute("aria-expanded",o); const m=document.getElementById("moreBtn"); if(m) m.setAttribute("aria-expanded",o); }
 document.getElementById("menuBtn").onclick=()=>openMenu();
 document.getElementById("suchBtn").onclick=()=>suchBlatt();
 document.getElementById("teilenHandy").onclick=e=>{ const b=e.currentTarget; document.getElementById("shareBtn").click(); setTimeout(()=>{ const t=document.getElementById("toolMsg").textContent; if(t){ b.textContent=t; setTimeout(()=>b.textContent="Seite teilen",2500); } },250); };
